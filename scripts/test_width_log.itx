@@ -1,0 +1,13 @@
+IGOR
+X Print "Use a fresh copy of the rqScope template. These tests inspect log suggestions without executing them."
+X NewDataFolder/S root:rqWidthLogTest
+X Variable/G rqWidthFailures=0
+X rqWidthFailures+=(cmpstr(RQL_Example("args","t2dlockin","avedia=40"),"t2dlockin(40)")!=0)
+X rqWidthFailures+=(cmpstr(RQL_Example("args","FTc","avedia=40"),"FTc(40)")!=0)
+X rqWidthFailures+=(cmpstr(RQL_Example("args","t2dlockinandFilter","name=\"test\", avedia=40, sel=1"),"t2dlockinandFilter(\"test\", 40, 1)")!=0)
+X rqWidthFailures+=(cmpstr(RQL_Example("args","STSFiTDyne","mat=\"sts\", Db=0.1, gap=1, tem=4, gradient_tip=0, offset_tip=1"),"STSFiTDyne(\"sts\", 0.1, 1, 4, 0, 1)")!=0)
+X rqWidthFailures+=(cmpstr(RQL_Example("args","STSFiTDyneS","mat=\"sts\", Db=0.1, gap=1, gapt=1, tem=5, gradient_tip=0, offset_tip=1"),"STSFiTDyneS(\"sts\", 0.1, 1, 1, 5, 0, 1)")!=0)
+X rqWidthFailures+=(strlen(RQL_Example("call","lockinpnew","avedia=40, FWHM_real=12.7324"))>0)
+X rqWidthFailures+=(strlen(RQL_Example("button","ButtonProc_DyneFit","ctrlName=\"Normline2p1\", model=empirical_real_numerator"))>0)
+X fprintf 0,"Width and fit log failures %d/7 (expect 0)\r",rqWidthFailures
+X SetDataFolder root:

@@ -1,0 +1,19 @@
+IGOR
+X SetDataFolder root:
+X Print "Disposable template only. This test creates root waves, graphs and a scan."
+X Variable/G rqLineFailures=0
+X Make/O/N=(128,121) Data1=2+0.01*p+exp(-((q-60-0.03*p)/14)^2)
+X SetScale/P y,-6,0.1,"mV",Data1
+X autodisplay("data",1,4,32,-4,4,0,4,1)
+X Make/O/D/N=121 residual=abs(addsts-(Data1[124][p]+Data1[125][p]+Data1[126][p]+Data1[127][p])/4)
+X WaveStats/Q residual
+X rqLineFailures+=(V_npnts!=121 || V_max>1e-6 || DimSize(linedata1,1)!=249 || Exists("File_Name")!=0)
+X Make/O/D/N=121 edge=abs(linedata1[p][248]-dest1_32[p])
+X WaveStats/Q edge
+X rqLineFailures+=(V_npnts!=121 || V_max!=0)
+X Make/O/N=10 stv1=p,stv2=p*3,stv3=p*5
+X interpsts("stv",3,3)
+X Make/O/D/N=(10,17) itest=abs(mapsts-p*(1+q/4))
+X WaveStats/Q itest
+X rqLineFailures+=(V_npnts!=170 || DimSize(mapsts,1)!=17 || V_max!=0)
+X Print "Line-scan failures "+num2str(rqLineFailures)+"/3"

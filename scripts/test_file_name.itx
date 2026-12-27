@@ -1,0 +1,103 @@
+IGOR
+X Print "Load once as Igor Text in a disposable rqScope experiment. This test opens graphs and a table."
+X NewDataFolder/S root:rqScopeFileNameTest
+X Variable/G rqFnFailures=0, rqFnTol=1e-5
+X Print "Three spectra have peaks at points 51, 63 and 73. No file table is present."
+X Make/D/N=121 sts1,sts2,sts3
+X SetScale/P x,-3,0.05,"mV",sts1,sts2,sts3
+X SetScale d,0,0,"pA",sts1,sts2,sts3
+X sts1=0.15+1.2*exp(-((x+0.45)/0.32)^2)
+X sts2=0.20+1.3*exp(-((x-0.15)/0.40)^2)
+X sts3=0.10+1.5*exp(-((x-0.65)/0.35)^2)
+X Duplicate sts1,rqFnRaw1
+X Duplicate sts2,rqFnRaw2
+X Duplicate sts3,rqFnRaw3
+X Make/D/N=3 rqFnCenters={-0.45,0.15,0.65},rqFnHeights={1.35,1.50,1.60}
+X Make/D/N=5 stsCL8=0,sts4copy=0,fit_sts7=0,rqFnGap3=p,rqFnGap5=p
+X Make/D/N=5 rqFnIndex0=p,rqFnIndex1=p+1,rqFnIndex2=p+2
+X Make/D/N=(3,2) Data1=10,Data2=20,Data3=30
+X Make/D/N=3 rqFnNorm={2,4,5}
+X rqFnFailures += (RQS_BatchCount("sts",1,1)!=3 || RQS_BatchCount("Data",1,2)!=3)
+X rqFnFailures += (RQS_BatchCount("rqFnIndex",0,1)!=3 || RQS_RangeOK("rqFnIndex",0,3,1)!=1)
+X rqFnFailures += (RQS_BatchCount("rqFnGap",3,1)!=-1 || RQS_BatchCount("rqFnMissing",1,1)!=0)
+X rqFnFailures += (RQS_RangeOK("sts",1,3,1)!=1 || RQS_RangeOK("Data",2,2,2)!=1)
+X rqFnFailures += (RQS_RangeOK("sts",1,3,2)!=0 || RQS_RangeOK("Data",1,3,1)!=0)
+X rqFnFailures += (RQS_RangeOK("rqFnGap",3,3,1)!=0 || RQS_RangeOK("rqFnGap",3,1,1)!=1)
+X rqFnFailures += (RQS_RangeOK("sts",1,4,1)!=0 || RQS_RangeOK("sts",1,0,1)!=0)
+X fprintf 0,"Batch counts and ranges, failures so far %d\r",rqFnFailures
+X normlizeformap("rqFnNorm")
+X Make/D/N=(3,2) rqFnMapErr=abs(Data1-5)+abs(Data2-5)+abs(Data3-6)
+X WaveStats/Q rqFnMapErr
+X rqFnFailures += (V_npnts!=6 || V_max!=0 || Exists("File_Name")!=0)
+X findmaxBatch("sts",-2,2)
+X Make/D/N=3 rqFnErr=abs(maxinten-rqFnHeights)
+X WaveStats/Q rqFnErr
+X rqFnFailures += (numpnts(maxinten)!=3 || V_npnts!=3 || V_max>rqFnTol || Exists("File_Name")!=0)
+X fprintf 0,"Max in Batch without a table, expected 1.35 1.50 1.60, got %.7g %.7g %.7g\r",maxinten[0],maxinten[1],maxinten[2]
+X Display sts1,sts2,sts3
+X Cursor/P A sts1 10
+X Cursor/P B sts1 110
+X autoclbzero("sts",3,10,110)
+X rqFnErr=abs(peakpclb-rqFnCenters)+abs(peakhclb-rqFnHeights)
+X WaveStats/Q rqFnErr
+X rqFnFailures += (numpnts(peakpclb)!=3 || numpnts(peakhclb)!=3 || V_npnts!=3 || V_max>rqFnTol)
+X fprintf 0,"Individual Shift centers %.7g %.7g %.7g, max combined fit error %.7g\r",peakpclb[0],peakpclb[1],peakpclb[2],V_max
+X Variable/G rqFnZero=abs(pnt2x(stsCL1,51))+abs(pnt2x(stsCL2,63))+abs(pnt2x(stsCL3,73))
+X rqFnFailures += (numtype(rqFnZero)!=0 || rqFnZero>rqFnTol)
+X rqFnFailures += (DimDelta(stsCL1,0)!=0.05 || DimDelta(stsCL2,0)!=0.05 || DimDelta(stsCL3,0)!=0.05)
+X rqFnFailures += (cmpstr(WaveUnits(stsCL1,0),"mV") || cmpstr(WaveUnits(stsCL2,0),"mV") || cmpstr(WaveUnits(stsCL3,0),"mV"))
+X rqFnFailures += (cmpstr(WaveUnits(stsCL1,-1),"pA") || cmpstr(WaveUnits(stsCL2,-1),"pA") || cmpstr(WaveUnits(stsCL3,-1),"pA"))
+X rqFnFailures += (numpnts(stsCL1)!=121 || numpnts(stsCL2)!=121 || numpnts(stsCL3)!=121)
+X Make/D/N=121 rqFnSampleErr=abs(stsCL1-rqFnRaw1)+abs(stsCL2-rqFnRaw2)+abs(stsCL3-rqFnRaw3)
+X rqFnSampleErr+=abs(sts1-rqFnRaw1)+abs(sts2-rqFnRaw2)+abs(sts3-rqFnRaw3)
+X WaveStats/Q rqFnSampleErr
+X rqFnFailures += (V_npnts!=121 || V_max!=0 || DimOffset(sts1,0)!=-3 || DimOffset(sts2,0)!=-3 || DimOffset(sts3,0)!=-3)
+X fprintf 0,"Total distance from zero %.7g mV, max sample change %.7g, failures so far %d\r",rqFnZero,V_max,rqFnFailures
+X Make/D/N=5 rqFnAxis1=p,rqFnAxis2=p+1,rqFnAxis3=p+2
+X SetScale/P x,-3,0.05,"mV",rqFnAxis1,rqFnAxis2,rqFnAxis3
+X rescalex_plus("rqFnAxis",2,2)
+X rqFnFailures += (DimOffset(rqFnAxis1,0)!=-1 || DimOffset(rqFnAxis2,0)!=-1 || DimOffset(rqFnAxis3,0)!=-3)
+X rqFnFailures += (Exists("File_Name")!=0 || RQS_BatchCount("sts",1,1)!=3)
+X Print "A stale one-file table must stay intact. Automatic counts are three, explicit counts are two."
+X Make/T/N=2 File_Name={"","old.dat"}
+X rqFnFailures += (RQS_BatchCount("sts",1,1)!=3 || RQS_BatchCount("Data",1,2)!=3)
+X Data1=10
+X Data2=20
+X Data3=30
+X normlizeformap("rqFnNorm")
+X rqFnMapErr=abs(Data1-5)+abs(Data2-5)+abs(Data3-6)
+X WaveStats/Q rqFnMapErr
+X rqFnFailures += (V_npnts!=6 || V_max!=0)
+X maxinten=NaN
+X findmaxBatch("sts",-2,2)
+X rqFnErr=abs(maxinten-rqFnHeights)
+X WaveStats/Q rqFnErr
+X rqFnFailures += (numpnts(maxinten)!=3 || V_npnts!=3 || V_max>rqFnTol)
+X rescalexmultiwhat("rqFnAxis",2,2)
+X rqFnFailures += (DimOffset(rqFnAxis1,0)!=-2 || DimOffset(rqFnAxis2,0)!=-2 || DimOffset(rqFnAxis3,0)!=-3)
+X rqFnFailures += (DimDelta(rqFnAxis1,0)!=0.1 || DimDelta(rqFnAxis2,0)!=0.1 || DimDelta(rqFnAxis3,0)!=0.05)
+X Display rqFnRaw1,rqFnRaw2,rqFnRaw3
+X Print "The new graph has no cursors. The explicit fit window is 10 through 110."
+X autoclbzero2("rqFnRaw",2,10,110)
+X rqFnFailures += (numpnts(peakpclb)!=2 || numpnts(peakhclb)!=2 || Exists("rqFnRawCL3")!=0)
+X rqFnZero=abs(pnt2x(rqFnRawCL1,51))+abs(pnt2x(rqFnRawCL2,63))
+X rqFnFailures += (numtype(rqFnZero)!=0 || rqFnZero>rqFnTol || cmpstr(WaveUnits(rqFnRawCL2,0),"mV"))
+X rqFnSampleErr=abs(rqFnRawCL1-sts1)+abs(rqFnRawCL2-sts2)
+X WaveStats/Q rqFnSampleErr
+X rqFnFailures += (V_npnts!=121 || V_max!=0)
+X rqFnFailures += (numpnts(File_Name)!=2 || cmpstr(File_Name[0],"") || cmpstr(File_Name[1],"old.dat"))
+X fprintf 0,"Stale table, explicit fit count %d, file rows %d, failures so far %d\r",numpnts(peakpclb),numpnts(File_Name),rqFnFailures
+X Print "The loader may start at row zero, reserve a row, or list more files than loaded spectra."
+X Make/O/T/N=3 File_Name={"a.dat","b.dat","c.dat"}
+X rqFnFailures += (RQS_BatchCount("sts",1,1)!=3 || numpnts(File_Name)!=3 || cmpstr(File_Name[0],"a.dat"))
+X Make/O/T/N=4 File_Name={"","a.dat","b.dat","c.dat"}
+X maxinten=NaN
+X findmaxBatch("sts",-2,2)
+X rqFnErr=abs(maxinten-rqFnHeights)
+X WaveStats/Q rqFnErr
+X rqFnFailures += (numpnts(maxinten)!=3 || V_npnts!=3 || V_max>rqFnTol || numpnts(File_Name)!=4 || cmpstr(File_Name[3],"c.dat"))
+X Make/O/T/N=5 File_Name={"","a.dat","b.dat","c.dat","extra.dat"}
+X rqFnFailures += (RQS_BatchCount("sts",1,1)!=3 || numpnts(File_Name)!=5 || cmpstr(File_Name[4],"extra.dat"))
+X Print "File_Name failures "+num2str(rqFnFailures)+"/30 (expect 0)"
+X fprintf 0,"File_Name failures %d/30 (expect 0)\r",rqFnFailures
+X SetDataFolder root:

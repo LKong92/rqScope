@@ -1,0 +1,77 @@
+IGOR
+X Print "Load once as Igor Text in a disposable rqScope experiment. Expect zero failures."
+X NewDataFolder/O/S root:rqScopePRTest
+X Variable/G rqFailures=0, rqTol=1e-5
+X Print "A moving impulse has amplitude r+1 and a known phase difference at every Fourier bin."
+X Make/O/N=(16,16,5) rqSquare=(p==1+r && q==2+2*r) ? (1+r) : 0
+X SetScale/P z,-2,1,"mV",rqSquare
+X Make/O/D/N=(16,16,5) rqIdeal=(1+r)*cos(2*pi*(2*r-4)*((p-8)+2*(q-8))/16)
+X DBD_PRQPI_FP_w(rqSquare)
+X Duplicate/O rqSquare_PR_QPI,rqMode1
+X DBD_PRQPI_FP_wo(rqSquare)
+X Duplicate/O rqSquare_PR_QPI,rqMode2
+X DBD_PRQPI_cP_w(rqSquare)
+X Duplicate/O rqSquare_PR_QPI,rqMode3
+X DBD_PRQPI_cP_wo(rqSquare)
+X Duplicate/O rqSquare_PR_QPI,rqMode4
+X Make/O/D/N=(16,16,5) rqC4=(rqIdeal[p][q][r]+rqIdeal[mod(16-q,16)][p][r]+rqIdeal[mod(16-p,16)][mod(16-q,16)][r]+rqIdeal[q][mod(16-p,16)][r])/4
+X Make/O/D/N=(16,16,5) rqError=abs(rqMode1-rqIdeal)
+X WaveStats/Q rqError
+X fprintf 0,"M1 max error %.7g, finite %d/1280\r",V_max,V_npnts
+X rqFailures += (V_npnts!=1280 || V_max>rqTol)
+X rqError=abs(rqMode2-rqIdeal)
+X WaveStats/Q rqError
+X fprintf 0,"M2 max error %.7g, finite %d/1280\r",V_max,V_npnts
+X rqFailures += (V_npnts!=1280 || V_max>rqTol)
+X rqError=abs(rqMode3-rqIdeal)
+X WaveStats/Q rqError
+X fprintf 0,"M3 max error %.7g, finite %d/1280\r",V_max,V_npnts
+X rqFailures += (V_npnts!=1280 || V_max>rqTol)
+X rqError=abs(rqMode4-rqC4)
+X WaveStats/Q rqError
+X fprintf 0,"M4 vs analytic C4 max error %.7g, finite %d/1280\r",V_max,V_npnts
+X rqFailures += (V_npnts!=1280 || V_max>rqTol)
+X Make/O/N=(16,16) rqDot=(p==8 && q==8) ? 8 : ((p==11 && q==9) ? 4 : 0)
+X SetScale/P x,-8,1,"",rqDot
+X SetScale/P y,-8,1,"",rqDot
+X C4sym_PRQPI(rqDot)
+X Make/O/N=(16,16) rqOrbit=(p==8 && q==8) ? 8 : ((p==11 && q==9) || (p==7 && q==11) || (p==5 && q==7) || (p==9 && q==5))
+X rqOrbit=abs(rqDot-rqOrbit)
+X WaveStats/Q rqOrbit
+X fprintf 0,"C4 center and orbit max error %.7g, finite %d/256\r",V_max,V_npnts
+X rqFailures += (V_npnts!=256 || V_max!=0)
+X Print "Rectangular grid with a half-step bias axis. Only the last layer lacks a partner."
+X Make/O/N=(12,8,5) rqRect=(p==1+r && q==1+r) ? (1+r) : 0
+X SetScale/P x,0,0.5,"nm",rqRect
+X SetScale/P y,0,1,"nm",rqRect
+X SetScale/P z,-1.5,1,"mV",rqRect
+X Make/O/D/N=(12,8,5) rqPair=(1+r)*cos(2*pi*(2*r-3)*((p-6)/12+(q-4)/8))
+X DBD_PRQPI_FP_w(rqRect)
+X Duplicate/O rqRect_PR_QPI,rqRect1
+X DBD_PRQPI_FP_wo(rqRect)
+X Duplicate/O rqRect_PR_QPI,rqRect2
+X DBD_PRQPI_cP_w(rqRect)
+X Duplicate/O rqRect_PR_QPI,rqRect3
+X Make/O/N=(12,8,5) rqBad=(r==4) ? (numtype(rqRect1)!=2 || numtype(rqRect2)!=2 || numtype(rqRect3)!=2) : (numtype(rqRect1+rqRect2+rqRect3)!=0 || abs(rqRect1-rqPair)>rqTol || abs(rqRect2-rqPair)>rqTol || abs(rqRect3-rqPair)>rqTol)
+X WaveStats/Q rqBad
+X fprintf 0,"M1-M3 rectangular grid, wrong bins %d/480\r",V_sum
+X rqFailures += (V_sum!=0 || V_npnts!=480)
+X Variable/G rqAxes=abs(DimOffset(rqRect2,0)+1)+abs(DimDelta(rqRect2,0)-1/6)+abs(DimOffset(rqRect2,1)+0.5)+abs(DimDelta(rqRect2,1)-1/8)+abs(DimOffset(rqRect2,2)+1.5)+abs(DimDelta(rqRect2,2)-1)
+X fprintf 0,"M2 rectangular axes total error %.7g\r",rqAxes
+X rqFailures += (numtype(rqAxes)!=0 || rqAxes>rqTol)
+X Make/O/N=(8,8,2) rqZero=(p==1 && q==2 && r==0) ? 1 : 0
+X SetScale/P z,-0.5,1,"mV",rqZero
+X DBD_PRQPI_cP_w(rqZero)
+X Make/O/N=(8,8,2) rqZeroBad=(r==0) ? (numtype(rqZero_PR_QPI)!=2) : (numtype(rqZero_PR_QPI)!=0 || rqZero_PR_QPI!=0)
+X WaveStats/Q rqZeroBad
+X fprintf 0,"M3 zero reference (NaN) and zero target (0), wrong bins %d/128\r",V_sum
+X rqFailures += (V_sum!=0 || V_npnts!=128)
+X Make/O/N=9 rqLine3=p+2,rqLine4=p+4,rqLine5=p+12
+X SetScale/P x,-2,0.5,"mV",rqLine3,rqLine4,rqLine5
+X summul("rqLine",3,5)
+X Make/O/N=9 rqLineErr=abs(addsts-(p+6))
+X WaveStats/Q rqLineErr
+X fprintf 0,"summul 3 through 5 max error %.7g, finite %d/9\r",V_max,V_npnts
+X rqFailures += (V_npnts!=9 || V_max!=0 || numpnts(addsts)!=9 || DimOffset(addsts,0)!=-2 || DimDelta(addsts,0)!=0.5)
+X fprintf 0,"PR-QPI and summul failures %d/9 (expect 0)\r",rqFailures
+X SetDataFolder root:

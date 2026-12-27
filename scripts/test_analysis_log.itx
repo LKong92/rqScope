@@ -1,0 +1,31 @@
+IGOR
+X Print "Use a fresh copy of the rqScope template. This creates a folder, test log and graphs."
+X NewDataFolder/S root:rqLogTest
+X Variable/G originalMode=RQL_Mode(),nLog=0,logFailures=0,modeResult=RQL_Set(0)
+X Make/D/N=(4,3,5) cube=2*r+10*p+100*q
+X SetScale/P z,-2,1,"mV",cube
+X SetScale d,0,0,"pA",cube
+X nLog=DimSize(root:Packages:rqScope:AnalysisLog:Events,0)
+X RQS_MeanLayers(cube,1,-1,2)
+X logFailures+=(RQL_Mode()!=0 || nLog!=DimSize(root:Packages:rqScope:AnalysisLog:Events,0))
+X Duplicate cube_integ,reference
+X modeResult=RQL_Set(1)
+X RQS_MeanLayers(cube,1,-1,2)
+X logFailures+=(RQL_Mode()!=1 || nLog+4!=DimSize(root:Packages:rqScope:AnalysisLog:Events,0))
+X logFailures+=(WaveCRC(0,reference,0)!=WaveCRC(0,cube_integ,0) || cube_integ[0][0]!=4 || cube_integ[3][2]!=234 || cmpstr(WaveUnits(cube_integ,-1),"pA")!=0)
+X logFailures+=(cmpstr(GetDataFolder(1),"root:rqLogTest:")!=0 || cmpstr(root:Packages:rqScope:AnalysisLog:Events[nLog][4],GetDataFolder(1))!=0)
+X logFailures+=(cmpstr(root:Packages:rqScope:AnalysisLog:Events[nLog+2][2],"axis")!=0 || strsearch(root:Packages:rqScope:AnalysisLog:Events[nLog+2][5],"layers=3",0)<0)
+X logFailures+=(cmpstr(root:Packages:rqScope:AnalysisLog:Events[nLog][8],root:Packages:rqScope:AnalysisLog:Events[nLog+3][8])!=0)
+X modeResult=RQL_Set(2)
+X RQS_MeanLayers(cube,2,1,2)
+X logFailures+=(RQL_Mode()!=2 || cube_integ[0][0]!=7 || RQL_Previous(nLog+6)!=nLog+2)
+X logFailures+=(cmpstr(root:Packages:rqScope:AnalysisLog:Events[nLog+1][5],root:Packages:rqScope:AnalysisLog:Events[nLog+5][5])!=0)
+X cube[0][0][0]+=1
+X RQS_MeanLayers(cube,2,1,2)
+X logFailures+=(!cmpstr(root:Packages:rqScope:AnalysisLog:Events[nLog+1][5],root:Packages:rqScope:AnalysisLog:Events[nLog+9][5]))
+X logFailures+=(RQL_Set(3)!=-1 || RQL_Mode()!=2)
+X logFailures+=(cmpstr(RQL_Example("args","example","a=2, b=-1.5"),"example(2, -1.5)")!=0 || strlen(RQL_Example("args","example","a=2, b=x()"))>0)
+X logFailures+=(strlen(RQL_Example("args","ButtonProc_SumlayerFFT3Dc","a=2"))>0 || strlen(RQL_Example("args","makeshearXimagec","a=2"))>0)
+X modeResult=RQL_Set(originalMode)
+X fprintf 0,"Analysis Log failures %d/12 (expect 0)\r",logFailures
+X SetDataFolder root:

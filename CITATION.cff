@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the version of rqScope used for your analysis."
+type: software
+title: rqScope
+authors:
+  - family-names: Kong
+    given-names: Lingyuan
+    website: "https://www.westlake.edu.cn/faculty/lingyuan-kong.html"
+version: "9.04.42"
+date-released: 2026-12-27
+repository-code: "https://github.com/LKong92/rqScope"
+license: MIT
+abstract: >-
+  rqScope is an Igor Pro package for scanning tunneling microscopy and
+  spectroscopy. It supports real-space and Fourier analysis of images and
+  spectroscopic maps, fitting, lattice and strain analysis, and model simulations.
+keywords:
+  - Igor Pro
+  - scanning tunneling microscopy
+  - scanning tunneling spectroscopy
+  - Fourier analysis
+  - quasiparticle interference
+  - lattice strain
+  - model simulation

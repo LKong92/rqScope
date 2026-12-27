@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pxp
+!templates/rqScope_Template_20261227_v90442.pxp
+*.pxp~
+*.uxp
+*.ibw
+*.3ds
+*.sxm
+*.nsp
+*.mtrx
+*_mtrx
+*.zip
+*.log

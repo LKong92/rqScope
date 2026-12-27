@@ -1,0 +1,14 @@
+IGOR
+X Print "Run once in a disposable 9.04.42 template with P(E) closed."
+X SetDataFolder root:
+X ButtonProc_CalculateP0Ec("SMap0")
+X Variable/G rqPEFailures=0
+X Variable/G rqG65=1e9*dIdV_pe[4000]
+X rqPEFailures+=(numpnts(dIdV_pe)!=8001 || abs(DimOffset(dIdV_pe,0)+4000*DimDelta(dIdV_pe,0))>1e-14)
+X rqPEFailures+=(numtype(rqG65)!=0 || abs(rqG65-179.693466)>0.001)
+X T_pe=0.130
+X CalculateP0E_auto()
+X Variable/G rqG130=1e9*dIdV_pe[4000]
+X rqPEFailures+=(numtype(rqG130)!=0 || abs(rqG130-103.808160)>0.001)
+X Print "Zero-bias conductance at 65 and 130 mK (nS)",rqG65,rqG130
+X Print "Junction failures (expect 0)",rqPEFailures

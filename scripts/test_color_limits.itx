@@ -1,0 +1,30 @@
+IGOR
+X Print "Run once in a disposable 9.04.42 template with the main panel open."
+X SetDataFolder root:
+X Variable/G rqRangeFailed=0
+X Make/O/D/N=(128,128) rqRangeTest=gnoise(1)
+X rqRangeTest[0][0]=-10
+X rqRangeTest[127][127]=10
+X Variable/G rqRangeCRC=WaveCRC(0,rqRangeTest,0)
+X Display/N=rqRangeGraph
+X AppendImage rqRangeTest
+X ModifyImage rqRangeTest ctab={*,*,VioletOrangeYellow,0}
+X DoUpdate
+X DoWindow/F Kong_Igor_panel
+X topgraphnum=0
+X ButtonProc_Capturename("button74")
+X Slider topimagetop,win=Kong_Igor_panel,value=0.75
+X SliderProc_topmax("topimagetop",0.75,5)
+X Slider topimagebot,win=Kong_Igor_panel,value=0.25
+X SliderProc_topmin("topimagebot",0.25,5)
+X DoUpdate
+X rqRangeFailed+=!StringMatch(ImageInfo("rqRangeGraph","rqRangeTest",0),"*{-5,5,VioletOrangeYellow,0}*")
+X Button_image_auto_both("button_a_both")
+X Slider topimagebot,win=Kong_Igor_panel,value=0.25
+X SliderProc_topmin("topimagebot",0.25,5)
+X Slider topimagetop,win=Kong_Igor_panel,value=0.75
+X SliderProc_topmax("topimagetop",0.75,5)
+X DoUpdate
+X rqRangeFailed+=!StringMatch(ImageInfo("rqRangeGraph","rqRangeTest",0),"*{-5,5,VioletOrangeYellow,0}*")
+X rqRangeFailed+=(WaveCRC(0,rqRangeTest,0)!=rqRangeCRC)
+X Print "Matrix color failures (expect 0)",rqRangeFailed
