@@ -30,7 +30,7 @@
   }
   function apply() {
     const raw = filter.value.trim().toLowerCase();
-    const version = raw.match(/^v?(\d+\.\d{1,2}(?:\.\d{0,2})?(?:-web)?)$/);
+    const version = raw.match(/^v?(\d+\.\d{1,2}(?:\.\d{0,2})?(?:-[a-z]+)?)$/);
     const byDate = /^\d{4}(-\d{1,2}(-\d{1,2})?)?$/.test(raw);
     const query = normalize(raw.replace(/\bv(?=\d+\.)/i, ''));
     const tokens = query.split(' '), squeezed = tokens.join('');
