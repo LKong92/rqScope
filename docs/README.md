@@ -1,6 +1,8 @@
-# rqScope user guide
+# [Open the rqScope online manual](https://lkong92.github.io/rqScope/)
 
-[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [Getting started](../README.md#getting-started) · [Complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip) · [Source](../src/) · [Update log](CHANGELOG.md)
+[**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [Getting started](../README.md#getting-started) · [Complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip) · [Source](../src/) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
+
+If you arrived here from **Documentation** in the original 9.04.42 package, choose [**Online manual**](https://lkong92.github.io/rqScope/). The [web manual build](https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web) opens the same site directly. Both packages use the same analysis routines.
 
 ## Choosing a tool
 

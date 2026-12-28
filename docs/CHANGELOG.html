@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Update log · rqScope</title>
-<meta name="description" content="Update log for rqScope 9.04.42 in Igor Pro.">
+<meta name="description" content="Browse the history of the Igor Pro control panel from its beginnings in 2016 through Kong Panel and rqScope. Search by version, date, procedure or feature.">
 <link rel="canonical" href="https://lkong92.github.io/rqScope/CHANGELOG.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/manual.css">
 <script defer src="assets/manual.js"></script>
+<link rel="stylesheet" href="assets/history.css">
+<script defer src="assets/history.js"></script>
 </head>
 <body class="guide">
 <a href="#main" class="skip">Skip to content</a>
@@ -20,29 +22,945 @@
 </div></header>
 <main id="main" class="span layout">
 <aside class="side"><div class="sidebox"><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div><button id="jump" type="button" aria-expanded="false" aria-controls="chapters">On this page <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-<div id="chapters"><div class="side-title">On this page</div><nav aria-label="Contents"><a href="#90442--web-manual-build" class="major">9.04.42 · Web manual build</a><a href="#90442--27-december-2026" class="major">9.04.42 · 27 December 2026</a><a href="#main-panel-and-viewers" class="sub">Main panel and viewers</a><a href="#c4-amplitude-calibration" class="sub">C4 amplitude calibration</a></nav>
+<div id="chapters"><div class="side-title">Browse by period</div>
+<div role="navigation" aria-label="Update periods" id="periods"><a class="major" href="#year-rqscope">2026 · rqScope</a>
+<a class="major" href="#year-kong-panel">2026 · Kong Panel</a>
+<a class="major" href="#year-2025">2025 · Junction models</a>
+<a class="major" href="#year-2024">2024 · Strain and lattices</a>
+<a class="major" href="#year-versions">2023 · First Kong Panel versions</a>
+<a class="major" href="#year-autumn">2023 · September to November</a>
+<a class="major" href="#year-summer">2023 · July and August</a>
+<a class="major" href="#year-spring">2023 · April to June</a>
+<a class="major" href="#year-2022">2022 · Imaging and spectroscopy</a>
+<a class="major" href="#year-2021">2021 · First log entry</a>
+<a class="major" href="#year-2016">2016 · Origins</a>
+<a class="major" href="#sources">About this history</a></div>
 <div class="side-title">Browse the manual</div><nav aria-label="Related"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Analysis workflows</a><a href="PANEL_GUIDE.html">Panel guide</a><a href="FUNCTION_BOOK.html">Function book</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="VALIDATION.html">Validation</a></nav></div></div></aside>
-<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.42 </div><h1>Update log</h1>
-<h2 id="90442--web-manual-build">9.04.42 · Web manual build</h2>
+<article class="prose history">
+<div class="crumb"><a href="index.html">Manual</a> / Project history</div>
+<div class="log-head"><h1>Update log</h1>
+<a class="rtf" download href="rqScope-update-log.rtf"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download RTF</a></div>
+<p class="history-lead">Work on the Igor procedures began in <a href="#update-2016-04-15">April 2016</a>. The control panel took the name <a href="#v9-01-01">Kong Panel</a> in November 2023 and became <a href="#v9-04-19">rqScope</a> in December 2026.</p>
+<div class="filters" hidden>
+<label class="local-find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input id="filter" type="search" placeholder="Filter by version, feature or file" aria-label="Filter update log" autocomplete="off" spellcheck="false"></label>
+<div class="order" role="group" aria-label="Sort updates"><button type="button" id="newest" aria-pressed="true">Newest first</button><button type="button" id="oldest" aria-pressed="false">Oldest first</button></div></div>
+<div class="match-line"><span id="total" role="status">216 entries</span><button type="button" id="reset" hidden>Clear filter</button></div>
+<div id="timeline">
+<section class="period" id="year-rqscope"><h2>2026 · rqScope <span>25</span></h2>
+<div class="changes">
+<div class="change" id="v9-04-42-web"><span id="90442--web-manual-build" class="old-target"></span><div class="when"><a class="stamp" href="#v9-04-42-web" aria-label="Link to Direct access to the web manual on 28 Dec 2026"><b>9.04.42-web</b><time datetime="2026-12-28">28 Dec 2026</time></a><span class="status">Manual build</span></div>
+<div class="what"><h3>Direct access to the web manual</h3>
 <ul>
-<li><strong>rqScope → About rqScope… → Documentation</strong> opens the <a href="https://lkong92.github.io/rqScope/">online manual</a> from the source installation and the packaged experiment.</li>
-<li>The <a href="https://lkong92.github.io/rqScope/explorer.html">interactive panel map</a> links visible controls to their procedures. Search includes workflows, instrument guides, the panel guide and the function book.</li>
-<li>The <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web">web manual package</a> also includes the offline site. The analysis code is unchanged. The original 9.04.42 release remains available for reproducibility.</li>
-</ul>
-<h2 id="90442--27-december-2026">9.04.42 · 27 December 2026</h2>
-<h3 id="main-panel-and-viewers">Main panel and viewers</h3>
+<li>In the web manual build, <strong>About rqScope → Documentation</strong> opens the <a href="https://lkong92.github.io/rqScope/">online manual</a> directly. The <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42">original 9.04.42 package</a> opens the GitHub docs folder. Choose <strong>Online manual</strong> there to reach the same site.</li>
+<li>The <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web">web manual package</a> includes an offline copy of the manual. The <a href="https://lkong92.github.io/rqScope/explorer.html">interactive panel map</a> connects controls to their procedures. Search covers workflows, instrument guides, the panel guide and the function book.</li>
+<li>The analysis routines are identical in both packages.</li>
+</ul><details class="files"><summary>File changed (1)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-42"><span id="90442--27-december-2026" class="old-target"></span><div class="when"><a class="stamp" href="#v9-04-42" aria-label="Link to Compact panel and linked C4 calibration on 27 Dec 2026"><b>9.04.42</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Compact panel and linked C4 calibration</h3>
 <ul>
-<li>The six-column panel opens on the right and measures 1,104 × 830 logical points. The five tabs, 431 control IDs and 420 callback bindings are preserved.</li>
+<li id="main-panel-and-viewers">The six-column panel now opens on the right at 1,104 × 830 logical points. It retains the five tabs, 431 control IDs and 420 callback bindings.</li>
 <li><strong>Launch Linecut</strong> places the cut beside the 3D viewer on the same screen. Move the cursors on the original map to adjust <strong>2Point</strong> and <strong>Circular</strong> paths. For <strong>FreeHand</strong>, draw the path and click <strong>Go</strong>.</li>
-</ul>
-<h3 id="c4-amplitude-calibration">C4 amplitude calibration</h3>
+<li id="c4-amplitude-calibration"><strong>Correct Amp</strong> overlays the moving-window and calibrated lock-in distributions for each direction on common axes with 80 shared bins. The two amplitude maps share adjustable color limits.</li>
+<li>Each plot reports its effective angle and scale factor. <strong>Gain</strong> is the mean of the two factors, applied once to each amplitude map.</li>
+<li>Editing W or either Q vector in <strong>C4 Lckin/Ftd</strong> refreshes the linked calibration. <strong>Offset (°)</strong> rotates both sampling directions while preserving the selected vectors and periods. The standalone <strong>Cr</strong> window accepts a QA angle.</li>
+</ul><p class="see"><a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42">Original release</a> · <a href="WORKFLOWS.html">Workflow guide</a> · <a href="VALIDATION.html">Validation</a></p><details class="files"><summary>Files changed (6)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-41"><div class="when"><a class="stamp" href="#v9-04-41" aria-label="Link to C4 peak calibration and signed contrast on 27 Dec 2026"><b>9.04.41</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>C4 peak calibration and signed contrast</h3>
 <ul>
-<li><strong>Correct Amp</strong> overlays the moving-window and calibrated lock-in distributions for each direction. Both plots use common axes and 80 shared bins. The two amplitude maps share adjustable color limits.</li>
-<li>Each plot reports its effective angle and scale factor. <strong>Gain</strong> reports the mean of the two factors, applied once to each amplitude map.</li>
-<li>Editing W or either Q vector in <strong>C4 Lckin/Ftd</strong> refreshes the linked calibration. <strong>Offset (°)</strong> rotates the two sampling directions together while preserving the selected vectors and periods. The standalone <strong>Cr</strong> window accepts a QA angle.</li>
-</ul>
-<p><a href="WORKFLOWS.html">Workflow guide</a> · <a href="VALIDATION.html">Validation</a> · <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42">Release files</a></p>
-
-<div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
+<li><strong>Correct Amp</strong> began using each selected vector’s own angle and period, accounting for pixel spacing. Calibration skips invalid and flat windows, keeps usable edge windows and uses finite samples for the lock-in means and histogram ranges. Recheck earlier C4 calibrations.</li>
+<li>Signed contrast in C4 and C6 lock-in and calibration views now uses symmetric limits from the largest finite magnitude in each map. Blue indicates negative values, white zero and red positive values.</li>
+<li>Removed the old cursor callback when switching from <strong>2Point</strong> to <strong>Circular</strong> to prevent an out-of-range FFT access.</li>
+</ul><details class="files"><summary>Files changed (7)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/rqScope_C6.ipf">rqScope_C6.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-40"><div class="when"><a class="stamp" href="#v9-04-40" aria-label="Link to Linked maps, circular linecuts and drift correction on 27 Dec 2026"><b>9.04.40</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Linked maps, circular linecuts and drift correction</h3>
+<ul>
+<li><strong>Multi-map</strong> linked g, I, T, Z, signed R, ρ and L maps and their FFTs to the viewer bias. Older grids without an L cube use the displayed g and I layers.</li>
+<li>Aligned the 2D profiles with the image and separated the 3D linecuts from their transforms. Fixed circular paths that overwrote an interior spectrum when the path and bias counts differed. Re-extract affected cuts from the original grid.</li>
+<li>Both Lawler–Fujita windows opened on <strong>Results</strong> with intermediate data in separate tabs. C4 retained the selected Q and <strong>Cond B</strong>, handled conjugate peak pairs and preserved source NaNs. C6 checked vector units and sampling limits.</li>
+<li>Separated the two sets of lattice contour controls and corrected the Fe Y trace.</li>
+</ul><details class="files"><summary>Files changed (10)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/FFT.ipf">FFT.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lattice%20Segregation.ipf">Lattice Segregation.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/rqScope_C6.ipf">rqScope_C6.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-39"><div class="when"><a class="stamp" href="#v9-04-39" aria-label="Link to Independent sixfold analysis on 27 Dec 2026"><b>9.04.39</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Independent sixfold analysis</h3>
+<ul>
+<li>Added <strong>Launch C6</strong> beside <strong>Launch C4</strong>. Select A and B to determine C or measure a third peak to constrain all three directions. Editing QC redistributes the change between QA and QB.</li>
+<li>Added C6 Fourier filtering, lock-in, amplitude correction, drift correction for images and stacks, tensor maps, shear, C6 and D6 averages and six mirror axes. C6 keeps its own vectors and output waves.</li>
+<li>Added 24 controls while retaining all 407 existing control IDs and 396 callback bindings.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/rqScope_C6.ipf">rqScope_C6.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li></ul></details></div></div>
+<div class="change" id="v9-04-38"><div class="when"><a class="stamp" href="#v9-04-38" aria-label="Link to Faster lock-in and Fourier displays on 27 Dec 2026"><b>9.04.38</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Faster lock-in and Fourier displays</h3>
+<ul>
+<li>Grouped redraws on launch and when W or Q changes. The scale bar stays visible as the reference circle updates.</li>
+<li>Applied Gaussian weights in parallel for two lock-in channels and three Fourier filters. The full-resolution FFT display reuses interpolation weights.</li>
+</ul><details class="files"><summary>Files changed (8)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/FFT.ipf">FFT.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lattice%20Segregation.ipf">Lattice Segregation.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-37"><div class="when"><a class="stamp" href="#v9-04-37" aria-label="Link to Bias interpolation within each gate trace on 27 Dec 2026"><b>9.04.37</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Bias interpolation within each gate trace</h3>
+<ul>
+<li>Restricted <strong>Fix Gate Leak</strong> to one-dimensional Keys cubic interpolation along bias within each row. Each output row stays at its original gate voltage.</li>
+<li>Rebuild 2D maps corrected in 9.04.35 or 9.04.36 if row correspondence matters. The individual <code>crt_</code> spectra were unaffected.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li></ul></details></div></div>
+<div class="change" id="v9-04-36"><div class="when"><a class="stamp" href="#v9-04-36" aria-label="Link to Parallel Lawler–Fujita processing on 27 Dec 2026"><b>9.04.36</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Parallel Lawler–Fujita processing</h3>
+<ul>
+<li>Parallelized all five Gaussian weighting operations, removal of padding and threshold corrections to the phase. Tracking the next free position in each row accelerated phase unwrapping.</li>
+<li>Kept the phase thresholds, four inverse updates and bicubic sampling unchanged.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li></ul></details></div></div>
+<div class="change" id="v9-04-35"><div class="when"><a class="stamp" href="#v9-04-35" aria-label="Link to Inverse mapping and bicubic sampling on 27 Dec 2026"><b>9.04.35</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Inverse mapping and bicubic sampling</h3>
+<ul>
+<li>Changed <code>LF</code> and <code>LFt</code> to use four fixed-point updates and a single bicubic interpolation per output pixel. The displacement convention and output endpoints stayed the same.</li>
+<li>Rotation, shear and zero-bias correction adopted the same sampler with their own inverse geometry. Sparse lattice segregation retained Voronoi interpolation.</li>
+</ul><details class="files"><summary>Files changed (7)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Shear%20Correction%20for%20C4.ipf">Shear Correction for C4.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-34"><div class="when"><a class="stamp" href="#v9-04-34" aria-label="Link to Gaussian widths and fit labels on 27 Dec 2026"><b>9.04.34</b><time datetime="2026-12-27">27 Dec 2026</time></a><span class="status">Review build</span></div>
+<div class="what"><h3>Gaussian widths and fit labels</h3>
+<ul>
+<li>The review build displayed W as the reference diameter and W/π as the real-space FWHM in the interactive drift correction and combined lock-in windows.</li>
+<li>The empirical SC and SC–SC fit dialogs identified the real-numerator model. The SC–SC dialog marked fixed gaps and the initial temperature. The separate <code>DyneS</code> function retained the complex numerator.</li>
+<li>Selected Analysis Log events began recording width and model information without changing the arguments in suggested commands.</li>
+</ul><details class="files"><summary>Files changed (9)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/FFT.ipf">FFT.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_width_log.itx">scripts/test_width_log.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-33"><div class="when"><a class="stamp" href="#v9-04-33" aria-label="Link to Junction models, band readouts and color limits on 27 Dec 2026"><b>9.04.33</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Junction models, band readouts and color limits</h3>
+<ul>
+<li>Updated P(E) to use the analytic DC impedance and pair phase correlator. Temperature sweeps stopped at the specified endpoint. The dynamical Coulomb blockade calculation grouped the sum by energy difference.</li>
+<li>Corrected the starting signs of retarded self-energies in Haldane, QWZ and FeSC. Separated the two Chern readouts and preserved the active band maps during a QWZ sweep.</li>
+<li>Realigned the matrix color controls and set the initial σ to 3 in blank templates. Capture targets the requested image. Fitted values persist and each slider preserves the other manual limit.</li>
+</ul><details class="files"><summary>Files changed (9)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/ModelingTunneling.ipf">ModelingTunneling.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Models.ipf">Models.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Pierre%27s%20Template.ipf">Pierre&#x27;s Template.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_color_limits.itx">scripts/test_color_limits.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_junction.itx">scripts/test_junction.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-32"><div class="when"><a class="stamp" href="#v9-04-32" aria-label="Link to Pairing symmetry and slab spectra on 27 Dec 2026"><b>9.04.32</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Pairing symmetry and slab spectra</h3>
+<ul>
+<li>In Qi–Hughes–Zhang calculations, the three odd-parity choices use a triplet with spin projection zero and d parallel to z in bulk and slab. The five even-parity choices remain singlets.</li>
+<li>Slab spectra and layer weights follow the selected pairing. LDOS and eigenstate averages use squared magnitudes and count each momentum once. Corrected strip selection, scripted parameters and the sign of spectral intensities.</li>
+<li>Updated RCSJ phase integration to double precision, corrected the reverse sweep endpoint and preserved the selected drive current. Resolved a dSC naming conflict.</li>
+<li>Shortened panel buttons, adjusted the FFT filter row and corrected labels and momentum units while keeping the same control IDs and callbacks.</li>
+</ul><details class="files"><summary>Files changed (4)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/ModelingTunneling.ipf">ModelingTunneling.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Models.ipf">Models.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-31"><div class="when"><a class="stamp" href="#v9-04-31" aria-label="Link to Analysis history preview on 27 Dec 2026"><b>9.04.31</b><time datetime="2026-12-27">27 Dec 2026</time></a><span class="status">Research preview</span></div>
+<div class="what"><h3>Analysis history preview</h3>
+<p>A research preview explored saving selected results and replaying layer means and two-window gap maps. This experimental workflow was separate from the standard Analysis Log. Development of 9.04.32 continued from 9.04.30.</p></div></div>
+<div class="change" id="v9-04-30"><div class="when"><a class="stamp" href="#v9-04-30" aria-label="Link to Six-column control panel on 27 Dec 2026"><b>9.04.30</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Six-column control panel</h3>
+<ul>
+<li>Grouped 259 fixed controls into 44 sections across Workspace, Spectroscopy, Matrices, Fourier analysis, Imaging and plots, and Models. Kept the five tabs, all 407 control IDs and 396 callback bindings.</li>
+<li>Aligned the 2D cross sections with the image axes and separated the 3D image, spectrum and controls. Reorganized FFT, Point Reader, curvature and legacy panels.</li>
+<li>Prevented extra controls from appearing during startup and tab changes.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Pierre%27s%20Template.ipf">Pierre&#x27;s Template.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-29"><div class="when"><a class="stamp" href="#v9-04-29" aria-label="Link to Analysis Log in each experiment on 27 Dec 2026"><b>9.04.29</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Analysis Log in each experiment</h3>
+<ul>
+<li>Added <strong>rqScope → Analysis Log</strong>. Standard records events silently. Detailed also records frequent changes such as slider movements. Off stops recording and preserves existing entries.</li>
+<li>Added a view of the latest 1,000 events, comparison by procedure and stage, suggested commands and full CSV export. Selected records include input waves, axis information, GapMap pixel counts and layer endpoints.</li>
+<li>Saving the PXP preserves the log and recording level.</li>
+</ul><details class="files"><summary>Files changed (26)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/FFT.ipf">FFT.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/General_Simu.ipf">General_Simu.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_NanonisLoaders.ipf">KP_NanonisLoaders.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lattice%20Segregation.ipf">Lattice Segregation.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Map_the_phase_difference_between_two_image.ipf">Map_the_phase_difference_between_two_image.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/MatrixCalculation.ipf">MatrixCalculation.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/ModelingTunneling.ipf">ModelingTunneling.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Models.ipf">Models.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Moire_STM_Topography_Simulator.ipf">Moire_STM_Topography_Simulator.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/MultipeakforLinecut.ipf">MultipeakforLinecut.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/OmicronMatrixLoader.ipf">OmicronMatrixLoader.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Pierre%27s%20Template.ipf">Pierre&#x27;s Template.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/PR_QPI.ipf">PR_QPI.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Procedure.ipf">Procedure.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_analysis_log.itx">scripts/test_analysis_log.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Shear%20Correction%20for%20C4.ipf">Shear Correction for C4.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Symmetrization.ipf">Symmetrization.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Triangle%20Lattice_Graphene_like.ipf">Triangle Lattice_Graphene_like.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/UNISOKU3dscutextract.ipf">UNISOKU3dscutextract.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-28"><div class="when"><a class="stamp" href="#v9-04-28" aria-label="Link to Gap map diagnostics for each pixel on 27 Dec 2026"><b>9.04.28</b><time datetime="2026-12-27">27 Dec 2026</time></a></div>
+<div class="what"><h3>Gap map diagnostics for each pixel</h3>
+<ul>
+<li>Isolated temporary spectra and fit coefficients and fixed a repeated cleanup step that could interrupt GapMap. All five modes leave all-zero spectra and spectra without finite samples as <code>NaN</code> in the map.</li>
+<li>Added <code>_Gap_QC</code> to identify each pixel’s estimate and <code>_Gap_fit</code> to record input conditions, fit errors, termination codes and Gaussian parameters.</li>
+<li>Skipped the automatic histogram fit for incomplete, constant or undersized maps.</li>
+</ul><details class="files"><summary>Files changed (4)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_gapmap.itx">scripts/test_gapmap.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-27"><div class="when"><a class="stamp" href="#v9-04-27" aria-label="Link to Layer means, FFT axes and Y normalization on 26 Dec 2026"><b>9.04.27</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Layer means, FFT axes and Y normalization</h3>
+<ul>
+<li><strong>It3/2</strong> and <strong>Sum(E)</strong> now include both endpoints and count finite samples at each pixel. The output keeps the spatial scales and units. <code>SumlayerFFT3D</code> accepts either endpoint order and numeric layer labels.</li>
+<li>Corrected Fourier bins for grids with energy along dimension 0 or 1. FFT stacks retain the energy axis, use reciprocal spatial units and report phase in radians.</li>
+<li><strong>Norm Matrix → along Y</strong> checks every column before changing the matrix, preserves earlier backups and clears the unit of normalized values.</li>
+</ul><details class="files"><summary>Files changed (4)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_means.itx">scripts/test_means.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-26"><div class="when"><a class="stamp" href="#v9-04-26" aria-label="Link to Batch sizes, peak alignment and final spectra on 26 Dec 2026"><b>9.04.26</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Batch sizes, peak alignment and final spectra</h3>
+<ul>
+<li><strong>Max in Batch</strong> began measuring the final spectrum. <strong>Individual Shift</strong> and <code>autoclbzero2</code> preserve the x unit and accept explicit point limits.</li>
+<li>Numbered-wave operations count consecutive waves in the active folder. Normalization checks divisors and promotes integer targets to double precision. Cropping validates every matrix before the first cut.</li>
+<li>Corrected temperature and gate file counts, gate stacking, the final layer scale of rotated maps, and the matrix and temperature selection in reference fits.</li>
+</ul><details class="files"><summary>Files changed (7)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/FFT.ipf">FFT.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Pierre%27s%20Template.ipf">Pierre&#x27;s Template.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_file_name.itx">scripts/test_file_name.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/UNISOKU3dscutextract.ipf">UNISOKU3dscutextract.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-25"><div class="when"><a class="stamp" href="#v9-04-25" aria-label="Link to Spectrum groups and line-scan endpoints on 26 Dec 2026"><b>9.04.25</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Spectrum groups and line-scan endpoints</h3>
+<ul>
+<li>Updated <code>summul2</code> to include both endpoints and inherit the first selected spectrum’s units and scaling. <strong>AverSlice (R9)</strong> reads exactly the requested group. Short final groups use the actual count.</li>
+<li>Added range, count and unit checks for group means and display. Corrected <code>interpsts</code> and <code>interpsts00</code> to include the last spectrum and stop at the final pair.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_linescan.itx">scripts/test_linescan.itx</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_summul2.itx">scripts/test_summul2.itx</a></li></ul></details></div></div>
+<div class="change" id="v9-04-24"><div class="when"><a class="stamp" href="#v9-04-24" aria-label="Link to Phase-referenced QPI and batch means on 26 Dec 2026"><b>9.04.24</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Phase-referenced QPI and batch means</h3>
+<ul>
+<li>Restored the full Fourier grid with one DC and one Nyquist bin per line in PR-QPI modes 2 and 4. Modes 3 and 4 use the full opposite-bias reference modulus and return <code>NaN</code> for a zero reference.</li>
+<li>Mode 4 averages periodic quarter turns around zero frequency on a square grid with equal spacing. The default calculation and four menu positions stayed unchanged.</li>
+<li>Updated <code>summul</code> to average both endpoints inclusively and check lengths, scales and units before replacing the result.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/PR_QPI.ipf">PR_QPI.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_prqpi.itx">scripts/test_prqpi.itx</a></li></ul></details></div></div>
+<div class="change" id="v9-04-23"><div class="when"><a class="stamp" href="#v9-04-23" aria-label="Link to Opposite-bias pairing and missing layers on 26 Dec 2026"><b>9.04.23</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Opposite-bias pairing and missing layers</h3>
+<ul>
+<li>Paired measured opposite biases on any dimension, including numeric labels on multi-segment sweeps. Missing partners leave Z, signed R and ρ undefined. L uses the current layer alone.</li>
+<li>All four PR-QPI modes accepted uniform sweeps with zero between opposite samples. The viewer averaged finite pixels and preserved missing layers in Fourier previews.</li>
+<li>Added 25 synthetic tests for map values, scales, units, repeatability and input preservation.</li>
+</ul><details class="files"><summary>Files changed (7)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/PR_QPI.ipf">PR_QPI.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_grid_maps.ipf">scripts/test_grid_maps.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/UNISOKU3dscutextract.ipf">UNISOKU3dscutextract.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-22"><div class="when"><a class="stamp" href="#v9-04-22" aria-label="Link to Channel calibration and repeat grid imports on 26 Dec 2026"><b>9.04.22</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Channel calibration and repeat grid imports</h3>
+<ul>
+<li><strong>Auto GridMp</strong> preserved existing results by assigning a common prefix to all seven new waves on a name collision. Added <code>KP_ImportGridMaps</code> for scripted imports without a viewer.</li>
+<li>Nanonis conversion began reading channel scales from the header. Imports now find the raw waves even when Igor adds a folder suffix. Incomplete channel sets remain available for inspection.</li>
+<li>Corrected handling of filenames containing <code>_G</code>, signed R labels and units on derived maps.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_NanonisLoaders.ipf">KP_NanonisLoaders.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/UNISOKU3dscutextract.ipf">UNISOKU3dscutextract.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-21"><div class="when"><a class="stamp" href="#v9-04-21" aria-label="Link to Rectangular grids and the first spectrum on 26 Dec 2026"><b>9.04.21</b><time datetime="2026-12-26">26 Dec 2026</time></a></div>
+<div class="what"><h3>Rectangular grids and the first spectrum</h3>
+<ul>
+<li>Restored the topograph and surviving spectral channels in file order from Nanonis <code>.3ds</code> files. Preserved the forward and backward means and differences.</li>
+<li>Corrected site indexing for rectangular grids and single rows. The 3D viewer selects the whole field before computing the initial spectrum.</li>
+</ul><details class="files"><summary>Files changed (5)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_NanonisLoaders.ipf">KP_NanonisLoaders.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_grid.ipf">scripts/test_grid.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-20"><div class="when"><a class="stamp" href="#v9-04-20" aria-label="Link to Drift correction coordinates and strain boundaries on 25 Dec 2026"><b>9.04.20</b><time datetime="2026-12-25">25 Dec 2026</time></a></div>
+<div class="what"><h3>Drift correction coordinates and strain boundaries</h3>
+<ul>
+<li>Changed Lawler–Fujita registration of measured points to <code>r − u(r)</code> while retaining the displacement signs. Regenerate older <code>xx_</code> and <code>yy_</code> coordinate waves before correcting more data.</li>
+<li>Applied the same coordinate map to every slice of an XYZ stack and preserved input endpoints on denser grids.</li>
+<li>Retained signed strain derivatives, added one-sided estimates at boundaries and marked unavailable values with <code>NaN</code>. Corrected the YY prompt and LF parameter storage.</li>
+</ul><details class="files"><summary>Files changed (4)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/scripts/test_lf.ipf">scripts/test_lf.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-19"><div class="when"><a class="stamp" href="#v9-04-19" aria-label="Link to Kong Panel becomes rqScope on 25 Dec 2026"><b>9.04.19</b><time datetime="2026-12-25">25 Dec 2026</time></a></div>
+<div class="what"><h3>Kong Panel becomes rqScope</h3>
+<ul>
+<li>Renamed the package <strong>rqScope</strong> and added an About window, software citation metadata, the <code>Load_rqScope</code> include and the <code>rqScope()</code> command.</li>
+<li>Preserved the Kong Panel loaders, existing procedure names, control IDs, startup objects and color tables. Updated the 3D viewer to target the named slice and spectrum windows.</li>
+<li>Removed fixed acquisition conditions from automatic linecut labels and supplied a self-contained rqScope template.</li>
+</ul><details class="files"><summary>Files changed (10)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KongPanel.ipf">KongPanel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_ColorTables.ipf">KP_ColorTables.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_NanonisLoaders.ipf">KP_NanonisLoaders.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_KongPanel.ipf">Load_KongPanel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_rqScope.ipf">Load_rqScope.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/rqScope_Legacy.ipf">rqScope_Legacy.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/UNISOKU3dscutextract.ipf">UNISOKU3dscutextract.ipf</a></li></ul></details></div></div>
+</div></section>
+<section class="period" id="year-kong-panel"><h2>2026 · Kong Panel <span>6</span></h2>
+<div class="changes">
+<div class="change" id="v9-04-18"><div class="when"><a class="stamp" href="#v9-04-18" aria-label="Link to Native OMICRON MATRIX import on 20 Nov 2026"><b>9.04.18</b><time datetime="2026-11-20">20 Nov 2026</time></a></div>
+<div class="what"><h3>Native OMICRON MATRIX import</h3>
+<ul>
+<li>Added an Igor Pro 9 loader for voltage grids, folders of Z topographs and independent voltage spectra. It reads MATRIX parameter chains directly and runs without Python.</li>
+<li>Added calibrated axes, units, channel and source tables, trace and retrace direction and reports of incomplete acquisitions. Preserved earlier <code>File_Name</code> lists when importing topographs.</li>
+<li>Included the MATRIX guide and an updated self-contained experiment.</li>
+</ul><details class="files"><summary>Files changed (2)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/OmicronMatrixLoader.ipf">OmicronMatrixLoader.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-17"><div class="when"><a class="stamp" href="#v9-04-17" aria-label="Link to Interactive moiré topographs on 4 Aug 2026"><b>9.04.17</b><time datetime="2026-08-04">4 Aug 2026</time></a></div>
+<div class="what"><h3>Interactive moiré topographs</h3>
+<ul>
+<li>Added <strong>Moiré STM</strong> to General Simu. Each layer could be square, honeycomb, triangular or kagome with independent lattice settings.</li>
+<li>Linked the real-space image and FFT to controls for sampling, field of view, twist, orientation, atomic width, stacking contrast and moiré amplitude. Annotated the expected lattice and moiré peaks.</li>
+</ul><details class="files"><summary>Files changed (2)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Moire_STM_Topography_Simulator.ipf">Moire_STM_Topography_Simulator.ipf</a></li></ul></details></div></div>
+<div class="change" id="update-2026-05-22"><div class="when"><a class="stamp" href="#update-2026-05-22" aria-label="Link to Color table lookup on 22 May 2026"><time datetime="2026-05-22">22 May 2026</time></a></div>
+<div class="what"><h3>Color table lookup</h3>
+<p>Merged the 21 May fix for <code>KP_ColorTables</code>. The loader also checked the folder containing the procedure and verified that the color table file existed before loading it.</p><details class="files"><summary>File changed (1)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_ColorTables.ipf">KP_ColorTables.ipf</a></li></ul></details></div></div>
+<div class="change" id="update-2026-05-20"><div class="when"><a class="stamp" href="#update-2026-05-20" aria-label="Link to Self-contained Kong Panel template on 20 May 2026"><time datetime="2026-05-20">20 May 2026</time></a></div>
+<div class="what"><h3>Self-contained Kong Panel template</h3>
+<p>Added a ready-to-use PXP template alongside the source installation. Revised the manual’s examples for Hamiltonian tools and physical constants, updated the Kong Panel lettering and simplified navigation from the README.</p></div></div>
+<div class="change" id="update-2026-05-19"><div class="when"><a class="stamp" href="#update-2026-05-19" aria-label="Link to GitHub documentation and startup state on 19 May 2026"><time datetime="2026-05-19">19 May 2026</time></a></div>
+<div class="what"><h3>GitHub documentation and startup state</h3>
+<ul>
+<li>Published the Kong Panel source package and launched the GitHub Pages manual. Added documentation for physical constants and Hamiltonian utilities.</li>
+<li>Restored template settings in source installations, including the graph, color and popup state. The startup guide documented 29 numeric globals and nine strings. Corrected initialization of constants for Igor compilation.</li>
+</ul><details class="files"><summary>Files changed (26)</summary><small>Igor procedures and tests. Links open the 9.04.42 web manual package.</small><ul><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/FFT.ipf">FFT.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/General_Simu.ipf">General_Simu.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Kong_Igor_panel.ipf">Kong_Igor_panel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KongPanel.ipf">KongPanel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_ColorTables.ipf">KP_ColorTables.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/KP_NanonisLoaders.ipf">KP_NanonisLoaders.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lattice%20Segregation.ipf">Lattice Segregation.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Lawler-Fujita%20Drift%20Correction.ipf">Lawler-Fujita Drift Correction.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Load_KongPanel.ipf">Load_KongPanel.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Map_the_phase_difference_between_two_image.ipf">Map_the_phase_difference_between_two_image.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/MatrixCalculation.ipf">MatrixCalculation.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Miscellaneous_Codes.ipf">Miscellaneous_Codes.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/ModelingTunneling.ipf">ModelingTunneling.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Models.ipf">Models.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/MultipeakforLinecut.ipf">MultipeakforLinecut.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Pierre%27s%20Template.ipf">Pierre&#x27;s Template.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/PR_QPI.ipf">PR_QPI.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Procedure.ipf">Procedure.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Shear%20Correction%20for%20C4.ipf">Shear Correction for C4.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Smart_3D_Viewer_New.ipf">Smart_3D_Viewer_New.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/SmartDisplay.ipf">SmartDisplay.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Symmetrization.ipf">Symmetrization.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/transfergraph.ipf">transfergraph.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/Triangle%20Lattice_Graphene_like.ipf">Triangle Lattice_Graphene_like.ipf</a></li><li><a href="https://github.com/LKong92/rqScope/blob/v9.04.42-web/src/UNISOKU3dscutextract.ipf">UNISOKU3dscutextract.ipf</a></li></ul></details></div></div>
+<div class="change" id="v9-04-16"><div class="when"><a class="stamp" href="#v9-04-16" aria-label="Link to Kong Panel source distribution on 18 May 2026"><b>9.04.16</b><time datetime="2026-05-18">18 May 2026</time></a></div>
+<div class="what"><h3>Kong Panel source distribution</h3>
+<ul>
+<li>Organized the template procedures as Igor source files. The <code>Load_KongPanel</code> loader compiled the panel actions before opening the controls. The panel file could also load its required procedures directly.</li>
+<li>Integrated Nanonis <code>.3ds</code>, <code>.sxm</code> and <code>.nsp</code> loading into <code>KP_NanonisLoaders</code> for linecuts, grids and topographs. These workflows no longer required the external KM package at runtime.</li>
+</ul></div></div>
+</div></section>
+<section class="period" id="year-2025"><h2>2025 · Junction models <span>3</span></h2>
+<div class="changes">
+<div class="change" id="v9-04-15"><div class="when"><a class="stamp" href="#v9-04-15" aria-label="Link to P(E) simulation on 8 Jun 2025"><b>9.04.15</b><time datetime="2025-06-08">8 Jun 2025</time></a></div>
+<div class="what"><h3>P(E) simulation</h3>
+<p>Added a simulator based on P(E) theory and corrected bugs in a follow-up revision.</p></div></div>
+<div class="change" id="v9-04-14"><div class="when"><a class="stamp" href="#v9-04-14" aria-label="Link to RCSJ simulation on 22 May 2025"><b>9.04.14</b><time datetime="2025-05-22">22 May 2025</time></a></div>
+<div class="what"><h3>RCSJ simulation</h3>
+<p>Added a simulator for the resistively and capacitively shunted junction (RCSJ) model.</p></div></div>
+<div class="change" id="v9-04-13"><div class="when"><a class="stamp" href="#v9-04-13" aria-label="Link to Tip height experiments and physical constants on 19 May 2025"><b>9.04.13</b><time datetime="2025-05-19">19 May 2025</time></a></div>
+<div class="what"><h3>Tip height experiments and physical constants</h3>
+<ul>
+<li>Added the Tip Height Experiment controls to correct dI/dV curves for a voltage divider and assemble the corrected spectra into a linecut.</li>
+<li>Added tools to match waves to a reference grid and build linecuts from spectra with different sampling intervals.</li>
+<li>Added <code>diffeall</code> to differentiate batches of I–V curves and <code>Gridtolinecut</code> to collect the dI/dV spectra from a 3D grid into a linecut.</li>
+<li>Defined eight global quantities in SI units, including the conductance scale <code>G0</code> (e²/h), alongside <code>q0</code>, <code>h</code>, <code>muB</code>, <code>kB</code>, <code>eV</code>, <code>meV</code> and <code>m0</code>.</li>
+</ul></div></div>
+</div></section>
+<section class="period" id="year-2024"><h2>2024 · Strain and lattices <span>31</span></h2>
+<div class="changes">
+<div class="change" id="v9-04-12"><div class="when"><a class="stamp" href="#v9-04-12" aria-label="Link to Lattice overlays on 27 Nov 2024"><b>9.04.12</b><time datetime="2024-11-27">27 Nov 2024</time></a></div>
+<div class="what"><h3>Lattice overlays</h3>
+<ul>
+<li>Added honeycomb, triangular and square lattice overlays and retired the earlier line-drawing mode.</li>
+<li>The new overlay routines were <code>Fitimagehoneycombc()</code>, <code>Fitimagetriangularc()</code> and <code>Fitimagesquarec()</code>.</li>
+<li>The version label and subsequent changelog give 27 November. The original entry heading reads 25 November.</li>
+</ul></div></div>
+<div class="change" id="v9-04-11"><div class="when"><a class="stamp" href="#v9-04-11" aria-label="Link to Honeycomb lattice simulation on 25 Nov 2024"><b>9.04.11</b><time datetime="2024-11-25">25 Nov 2024</time></a></div>
+<div class="what"><h3>Honeycomb lattice simulation</h3>
+<p>Added a dedicated honeycomb lattice simulator.</p></div></div>
+<div class="change" id="v9-04-10"><div class="when"><a class="stamp" href="#v9-04-10" aria-label="Link to Twisted graphene lattices on 23 Nov 2024"><b>9.04.10</b><time datetime="2024-11-23">23 Nov 2024</time></a></div>
+<div class="what"><h3>Twisted graphene lattices</h3>
+<p>Added lattice simulations for twisted bilayer and trilayer graphene (TBG and TTG). The <code>CreateTriangularLatticeCoordinates</code> function calculated honeycomb site positions.</p></div></div>
+<div class="change" id="v9-04-06"><div class="when"><a class="stamp" href="#v9-04-06" aria-label="Link to L map on 30 Jul 2024"><b>9.04.06</b><time datetime="2024-07-30">30 Jul 2024</time></a></div>
+<div class="what"><h3>L map</h3>
+<p>Added the L map tool.</p></div></div>
+<div class="change" id="v9-04-05"><div class="when"><a class="stamp" href="#v9-04-05" aria-label="Link to QPI simulator orientation on 14 Jul 2024"><b>9.04.05</b><time datetime="2024-07-14">14 Jul 2024</time></a></div>
+<div class="what"><h3>QPI simulator orientation</h3>
+<p>Rotated the simulated Fermi surface and correlation map by 45°.</p></div></div>
+<div class="change" id="v9-04-04"><div class="when"><a class="stamp" href="#v9-04-04" aria-label="Link to FFT symmetry controls in Smart 3D on 8 Jul 2024"><b>9.04.04</b><time datetime="2024-07-08">8 Jul 2024</time></a></div>
+<div class="what"><h3>FFT symmetry controls in Smart 3D</h3>
+<p>Added a choice of FFT symmetrization modes to the Smart 3D viewer and fixed its window close button.</p></div></div>
+<div class="change" id="v9-04-03"><div class="when"><a class="stamp" href="#v9-04-03" aria-label="Link to Arbitrary linecuts in Smart 3D on 7 Jul 2024"><b>9.04.03</b><time datetime="2024-07-07">7 Jul 2024</time></a></div>
+<div class="what"><h3>Arbitrary linecuts in Smart 3D</h3>
+<p>Updated the Smart 3D viewer’s tool for extracting linecuts along arbitrary paths.</p></div></div>
+<div class="change" id="v9-04-02"><div class="when"><a class="stamp" href="#v9-04-02" aria-label="Link to Symmetrization on 7 Jul 2024"><b>9.04.02</b><time datetime="2024-07-07">7 Jul 2024</time></a></div>
+<div class="what"><h3>Symmetrization</h3>
+<p>Added a symmetrization option.</p></div></div>
+<div class="change" id="v9-04-01"><div class="when"><a class="stamp" href="#v9-04-01" aria-label="Link to Igor Pro 9.04 support and image detrending on 4 Jul 2024"><b>9.04.01</b><time datetime="2024-07-04">4 Jul 2024</time></a></div>
+<div class="what"><h3>Igor Pro 9.04 support and image detrending</h3>
+<ul>
+<li>Adapted the template for Igor Pro 9.04.</li>
+<li>Introduced 1D fitting for image detrending. A follow-up revision offered both 1D and 2D fits in the Graph controls.</li>
+<li>Corrected the QPI estimator label from KF/G to λ (a₀).</li>
+</ul></div></div>
+<div class="change" id="v9-03-06"><div class="when"><a class="stamp" href="#v9-03-06" aria-label="Link to Batch thermal convolution on 1 Jul 2024"><b>9.03.06</b><time datetime="2024-07-01">1 Jul 2024</time></a></div>
+<div class="what"><h3>Batch thermal convolution</h3>
+<p>Extended temperature convolution to batches of spectra with <code>convall</code>.</p></div></div>
+<div class="change" id="v9-03-05"><div class="when"><a class="stamp" href="#v9-03-05" aria-label="Link to Manual peak editing in Multipack 1D on 27 Jun 2024"><b>9.03.05</b><time datetime="2024-06-27">27 Jun 2024</time></a></div>
+<div class="what"><h3>Manual peak editing in Multipack 1D</h3>
+<ul>
+<li>Added a button and the <code>manualvalue_1Dextrac</code> command to edit extracted peaks. Separate lists held left and right peaks in order of increasing absolute energy.</li>
+<li>A blank entry marked a missing peak as NaN. A zero left the original value unchanged.</li>
+</ul></div></div>
+<div class="change" id="v9-03-04"><div class="when"><a class="stamp" href="#v9-03-04" aria-label="Link to Two-gap PDM simulation on 12 May 2024"><b>9.03.04</b><time datetime="2024-05-12">12 May 2024</time></a></div>
+<div class="what"><h3>Two-gap PDM simulation</h3>
+<p>Added the <code>DyneS(a,delta,width)</code> function and a 2D PDM simulator with two gaps. Later revisions included fixes and worked examples.</p></div></div>
+<div class="change" id="v9-03-03"><div class="when"><a class="stamp" href="#v9-03-03" aria-label="Link to General Simu and regional image averages on 10 May 2024"><b>9.03.03</b><time datetime="2024-05-10">10 May 2024</time></a></div>
+<div class="what"><h3>General Simu and regional image averages</h3>
+<ul>
+<li>Added the General Simu section and made thermal convolution available for any 1D curve through <code>convolvetemp</code>.</li>
+<li>Added <code>ave_inmarque</code> to the marquee menu to average the selected area while excluding NaN values.</li>
+</ul></div></div>
+<div class="change" id="v9-03-02"><div class="when"><a class="stamp" href="#v9-03-02" aria-label="Link to Q refinement from phase gradients on 9 May 2024"><b>9.03.02</b><time datetime="2024-05-09">9 May 2024</time></a></div>
+<div class="what"><h3>Q refinement from phase gradients</h3>
+<ul>
+<li>Added Refine Q to map the median phase gradient over trial Q positions. Users could refine the search, fit the center with a 2D Gaussian and save the result to Qa or Qb.</li>
+<li>Added Get Q to the main panel and a choice of global or newly fitted Q vectors for Lawler–Fujita correction.</li>
+<li>Fixed bugs in <code>Frommarqueegetsubmatrixs</code> when extracting a selected region.</li>
+</ul></div></div>
+<div class="change" id="v9-03-01"><div class="when"><a class="stamp" href="#v9-03-01" aria-label="Link to Nanoscale strain analysis on 4 May 2024"><b>9.03.01</b><time datetime="2024-05-04">4 May 2024</time></a></div>
+<div class="what"><h3>Nanoscale strain analysis</h3>
+<ul>
+<li>Added strain tensor calculations along arbitrary axes using the displacement field from a 2D Lawler–Fujita correction. The workflow required running Launch and the 2D correction first.</li>
+<li>Corrected the x and y spacings used in partial derivatives and fixed the angle indicator.</li>
+</ul></div></div>
+<div class="change" id="v9-02-21"><div class="when"><a class="stamp" href="#v9-02-21" aria-label="Link to Lattice directions and strain colors on 3 May 2024"><b>9.02.21</b><time datetime="2024-05-03">3 May 2024</time></a></div>
+<div class="what"><h3>Lattice directions and strain colors</h3>
+<ul>
+<li>Added <code>Drawarrow</code> to draw the x/y and a/b axes on a graph. FFT Engineering stored the lattice angle in degrees as <code>theta_lattice</code>.</li>
+<li>Added the <code>dvg_BCstrain</code> color table.</li>
+<li>The entry heading gives 3 May. The embedded version label gives 2 May.</li>
+</ul></div></div>
+<div class="change" id="v9-02-20"><div class="when"><a class="stamp" href="#v9-02-20" aria-label="Link to Shared scale for 2D lock-in amplitudes on 1 May 2024"><b>9.02.20</b><time datetime="2024-05-01">1 May 2024</time></a></div>
+<div class="what"><h3>Shared scale for 2D lock-in amplitudes</h3>
+<p>Changed <code>Correct2Dlockinamp</code> to use the average of the directional scale factors when converting relative lock-in amplitudes to absolute values.</p></div></div>
+<div class="change" id="v9-02-19"><div class="when"><a class="stamp" href="#v9-02-19" aria-label="Link to Monolayer FeSe gap surface on 28 Apr 2024"><b>9.02.19</b><time datetime="2024-04-28">28 Apr 2024</time></a></div>
+<div class="what"><h3>Monolayer FeSe gap surface</h3>
+<p>Added <code>oneUCFeSegapsimu</code> to plot the gap function of single-unit-cell FeSe as a 3D surface in Gizmo.</p></div></div>
+<div class="change" id="v9-02-18"><div class="when"><a class="stamp" href="#v9-02-18" aria-label="Link to Density waves in NbSe₂ on 10 Apr 2024"><b>9.02.18</b><time datetime="2024-04-10">10 Apr 2024</time></a></div>
+<div class="what"><h3>Density waves in NbSe₂</h3>
+<p>Added <code>simuCDWc</code> to simulate charge and pair density waves (CDW and PDW) in NbSe₂. Follow-up revisions adjusted the default inputs and added three color tables.</p></div></div>
+<div class="change" id="v9-02-17"><div class="when"><a class="stamp" href="#v9-02-17" aria-label="Link to Moiré wavelength on 9 Apr 2024"><b>9.02.17</b><time datetime="2024-04-09">9 Apr 2024</time></a></div>
+<div class="what"><h3>Moiré wavelength</h3>
+<p>Added a calculation of the moiré wavelength for twisted heterostructures with triangular lattices.</p></div></div>
+<div class="change" id="v9-02-16"><div class="when"><a class="stamp" href="#v9-02-16" aria-label="Link to FFT stripe simulation on 9 Apr 2024"><b>9.02.16</b><time datetime="2024-04-09">9 Apr 2024</time></a></div>
+<div class="what"><h3>FFT stripe simulation</h3>
+<p>Added <code>FFTstripesimulationc</code> and fixed the lookup of 2D wave names in child graphs.</p></div></div>
+<div class="change" id="v9-02-15"><div class="when"><a class="stamp" href="#v9-02-15" aria-label="Link to Simulation viewer and child graphs on 2 Feb 2024"><b>9.02.15</b><time datetime="2024-02-02">2 Feb 2024</time></a></div>
+<div class="what"><h3>Simulation viewer and child graphs</h3>
+<p>Added a dedicated viewer for simulated 3D waves and a way to retrieve the name of a 2D wave from a child graph.</p></div></div>
+<div class="change" id="v9-02-14"><div class="when"><a class="stamp" href="#v9-02-14" aria-label="Link to Two-band model for iron-based superconductors on 2 Feb 2024"><b>9.02.14</b><time datetime="2024-02-02">2 Feb 2024</time></a></div>
+<div class="what"><h3>Two-band model for iron-based superconductors</h3>
+<ul>
+<li>Added a tight-binding model with a hole band at Γ and an electron band at M. A single panel simulated the spectral function, QPI and local density of states in the normal and superconducting states.</li>
+<li>Corrected coherence factor assignments and added preset parameters.</li>
+</ul></div></div>
+<div class="change" id="v9-02-13"><div class="when"><a class="stamp" href="#v9-02-13" aria-label="Link to Vortex pairs and cyclic color scales on 29 Jan 2024"><b>9.02.13</b><time datetime="2024-01-29">29 Jan 2024</time></a></div>
+<div class="what"><h3>Vortex pairs and cyclic color scales</h3>
+<ul>
+<li>Added a vortex–antivortex pair simulator with controls for the sign and magnitude of vorticity, phase shifts and shape.</li>
+<li>Added <code>cyclecolorwave(c,index)</code> to repeat a selected color sequence for two or more cycles.</li>
+</ul></div></div>
+<div class="change" id="v9-02-12"><div class="when"><a class="stamp" href="#v9-02-12" aria-label="Link to Vector field plots on 27 Jan 2024"><b>9.02.12</b><time datetime="2024-01-27">27 Jan 2024</time></a></div>
+<div class="what"><h3>Vector field plots</h3>
+<p>Added vector field plotting and a function for reducing a matrix to a coarser grid.</p></div></div>
+<div class="change" id="v9-02-11"><div class="when"><a class="stamp" href="#v9-02-11" aria-label="Link to Incommensurate order on 24 Jan 2024"><b>9.02.11</b><time datetime="2024-01-24">24 Jan 2024</time></a></div>
+<div class="what"><h3>Incommensurate order</h3>
+<p>Added an adjustable incommensurate wave vector to the multi-order simulator.</p></div></div>
+<div class="change" id="v9-02-10"><div class="when"><a class="stamp" href="#v9-02-10" aria-label="Link to Lattice mismatch after shear on 24 Jan 2024"><b>9.02.10</b><time datetime="2024-01-24">24 Jan 2024</time></a></div>
+<div class="what"><h3>Lattice mismatch after shear</h3>
+<p>Added the ε button and <code>cal_strainbyshear</code> to calculate lattice mismatch at any angle between the lattice and the shear axis.</p></div></div>
+<div class="change" id="v9-02-09"><div class="when"><a class="stamp" href="#v9-02-09" aria-label="Link to Interactive correction while moving Q on 22 Jan 2024"><b>9.02.09</b><time datetime="2024-01-22">22 Jan 2024</time></a></div>
+<div class="what"><h3>Interactive correction while moving Q</h3>
+<ul>
+<li>Added optional Lawler–Fujita correction as users moved Q in the lock-in and Fourier controls.</li>
+<li>Fixed Get A and Get B in FFT Engineering by identifying the 2D wave on the front graph. Added <code>Rotxy</code> for rotating coordinates through an arbitrary angle.</li>
+</ul></div></div>
+<div class="change" id="v9-02-08"><div class="when"><a class="stamp" href="#v9-02-08" aria-label="Link to Color tables on 20 Jan 2024"><b>9.02.08</b><time datetime="2024-01-20">20 Jan 2024</time></a></div>
+<div class="what"><h3>Color tables</h3>
+<p>Added two color tables.</p></div></div>
+<div class="change" id="v9-02-07"><div class="when"><a class="stamp" href="#v9-02-07" aria-label="Link to Local twist angles in TTG on 10 Jan 2024"><b>9.02.07</b><time datetime="2024-01-10">10 Jan 2024</time></a></div>
+<div class="what"><h3>Local twist angles in TTG</h3>
+<p>Added a moving-window method to map twist angles in twisted trilayer graphene (TTG).</p></div></div>
+<div class="change" id="v9-02-06"><div class="when"><a class="stamp" href="#v9-02-06" aria-label="Link to QPI range estimation on 3 Jan 2024"><b>9.02.06</b><time datetime="2024-01-03">3 Jan 2024</time></a></div>
+<div class="what"><h3>QPI range estimation</h3>
+<p>Added a QPI range estimator to FFT Engineering.</p></div></div>
+</div></section>
+<section class="period" id="year-versions"><h2>2023 · First Kong Panel versions <span>8</span></h2>
+<div class="changes">
+<div class="change" id="v9-02-05"><div class="when"><a class="stamp" href="#v9-02-05" aria-label="Link to Integration along a 3D wave axis on 3 Dec 2023"><b>9.02.05</b><time datetime="2023-12-03">3 Dec 2023</time></a></div>
+<div class="what"><h3>Integration along a 3D wave axis</h3>
+<p>Added a tool to sum a 3D wave along one axis. Summing the energy layers of an FFT grid produced a single 2D map of its scattering vectors.</p></div></div>
+<div class="change" id="v9-02-04"><div class="when"><a class="stamp" href="#v9-02-04" aria-label="Link to Phase-referenced QPI on 3 Dec 2023"><b>9.02.04</b><time datetime="2023-12-03">3 Dec 2023</time></a></div>
+<div class="what"><h3>Phase-referenced QPI</h3>
+<ul>
+<li>Added the <code>PR_QPI</code> procedure and a PR-QPI button in FFT Engineering to investigate the relative sign of the superconducting order parameter at a selected scattering vector. The initial default was mode 1.</li>
+<li>Added helpers for setting symmetric limits on a diverging color scale, extending a real image’s half-spectrum to a full FFT map and applying fourfold symmetry with <code>C4sym</code>.</li>
+</ul></div></div>
+<div class="change" id="v9-02-03"><div class="when"><a class="stamp" href="#v9-02-03" aria-label="Link to One- and two-Q PDW linecuts on 26 Nov 2023"><b>9.02.03</b><time datetime="2023-11-26">26 Nov 2023</time></a></div>
+<div class="what"><h3>One- and two-Q PDW linecuts</h3>
+<ul>
+<li>Extended the PDW linecut simulator to 1Q and 2Q order and added an inelastic scattering term linear in energy.</li>
+<li>Added <code>sum2dlinecut</code> to integrate a 2D dataset along one dimension and return a spectrum.</li>
+</ul></div></div>
+<div class="change" id="v9-02-02"><div class="when"><a class="stamp" href="#v9-02-02" aria-label="Link to Multicomponent lattice simulation on 24 Nov 2023"><b>9.02.02</b><time datetime="2023-11-24">24 Nov 2023</time></a></div>
+<div class="what"><h3>Multicomponent lattice simulation</h3>
+<p>Added simulations of square and triangular lattices with multiple ordering vectors.</p></div></div>
+<div class="change" id="v9-02-01"><div class="when"><a class="stamp" href="#v9-02-01" aria-label="Link to Moving-window calibration for 2D lock-in maps on 15 Nov 2023"><b>9.02.01</b><time datetime="2023-11-15">15 Nov 2023</time></a></div>
+<div class="what"><h3>Moving-window calibration for 2D lock-in maps</h3>
+<ul>
+<li>Added a moving-window measurement along image profiles for a selected Q. The mean absolute amplitude provided a reference for scaling the relative 2D lock-in result.</li>
+<li>Added an image viewer accessible through <code>d()</code>.</li>
+</ul></div></div>
+<div class="change" id="v9-01-03"><div class="when"><a class="stamp" href="#v9-01-03" aria-label="Link to Topological defects on 13 Nov 2023"><b>9.01.03</b><time datetime="2023-11-13">13 Nov 2023</time></a></div>
+<div class="what"><h3>Topological defects</h3>
+<p>Updated the topological defect tool.</p></div></div>
+<div class="change" id="v9-01-02"><div class="when"><a class="stamp" href="#v9-01-02" aria-label="Link to Procedure organization on 13 Nov 2023"><b>9.01.02</b><time datetime="2023-11-13">13 Nov 2023</time></a></div>
+<div class="what"><h3>Procedure organization</h3>
+<p>Consolidated procedure windows into one document and grouped the legacy template routines separately from miscellaneous procedures.</p></div></div>
+<div class="change" id="v9-01-01"><div class="when"><a class="stamp" href="#v9-01-01" aria-label="Link to Kong Panel and the first version number on 13 Nov 2023"><b>9.01.01</b><time datetime="2023-11-13">13 Nov 2023</time></a></div>
+<div class="what"><h3>Kong Panel and the first version number</h3>
+<ul>
+<li>Redesigned the control panel and named it Kong Panel. Introduced three-part version numbers for the Igor Pro generation, major updates and individual revisions.</li>
+<li>Added a calculation of pair density wave (PDW) polarization.</li>
+</ul></div></div>
+</div></section>
+<section class="period" id="year-autumn"><h2>2023 · September to November <span>42</span></h2>
+<div class="changes">
+<div class="change" id="update-2023-11-12-2"><div class="when"><a class="stamp" href="#update-2023-11-12-2" aria-label="Link to Iron-based superconductor Fermi surface on 12 Nov 2023"><time datetime="2023-11-12">12 Nov 2023</time></a></div>
+<div class="what"><h3>Iron-based superconductor Fermi surface</h3>
+<p>Added a three-band tight-binding simulation of the Fermi surface of iron-based superconductors.</p></div></div>
+<div class="change" id="update-2023-11-12"><div class="when"><a class="stamp" href="#update-2023-11-12" aria-label="Link to Topological defects on 12 Nov 2023"><time datetime="2023-11-12">12 Nov 2023</time></a></div>
+<div class="what"><h3>Topological defects</h3>
+<p>Added the Topological defect tool.</p></div></div>
+<div class="change" id="update-2023-11-09-2"><div class="when"><a class="stamp" href="#update-2023-11-09-2" aria-label="Link to Cyclic color tables on 9 Nov 2023"><time datetime="2023-11-09">9 Nov 2023</time></a></div>
+<div class="what"><h3>Cyclic color tables</h3>
+<p>Added two <code>Cyclic_dvg</code> palettes to the color table collection.</p></div></div>
+<div class="change" id="update-2023-11-09"><div class="when"><a class="stamp" href="#update-2023-11-09" aria-label="Link to Phase differences at lattice jumps on 9 Nov 2023"><time datetime="2023-11-09">9 Nov 2023</time></a></div>
+<div class="what"><h3>Phase differences at lattice jumps</h3>
+<p>Added FixBnd to remove artifacts that appeared when the moving window crossed a lattice phase jump while comparing two images. The correction preserved the original phase-difference algorithm.</p></div></div>
+<div class="change" id="update-2023-11-06-4"><div class="when"><a class="stamp" href="#update-2023-11-06-4" aria-label="Link to Combined lock-in and FFT filtering on 6 Nov 2023"><time datetime="2023-11-06">6 Nov 2023</time></a></div>
+<div class="what"><h3>Combined lock-in and FFT filtering</h3>
+<ul>
+<li>Combined 2D lock-in analysis and filtering in Lckin/Ftd. Users could fine-tune Q vectors, save them as GlobalQA and GlobalQB, and choose saved or fitted vectors at startup.</li>
+<li>Aligned FFT peak searches in Launch with the threefold padding used during processing. Added FFT interpolation and updated MultiM in the 3D viewer.</li>
+</ul></div></div>
+<div class="change" id="update-2023-11-06-3"><div class="when"><a class="stamp" href="#update-2023-11-06-3" aria-label="Link to Unified drift correction display on 6 Nov 2023"><time datetime="2023-11-06">6 Nov 2023</time></a></div>
+<div class="what"><h3>Unified drift correction display</h3>
+<p>Grouped the Lawler–Fujita drift correction plots into subwindows of one graph. Removed <code>LF2()</code> and its companion routines.</p></div></div>
+<div class="change" id="update-2023-11-06-2"><div class="when"><a class="stamp" href="#update-2023-11-06-2" aria-label="Link to Drift correction for 3D grids on 6 Nov 2023"><time datetime="2023-11-06">6 Nov 2023</time></a></div>
+<div class="what"><h3>Drift correction for 3D grids</h3>
+<ul>
+<li>Added separate 2D and 3D Lawler–Fujita controls. The 3D workflow used the corrected XX and YY coordinates from a 2D reference, typically the matching topograph.</li>
+<li>Restored the selected-area FFT option that had disappeared after its October introduction.</li>
+</ul></div></div>
+<div class="change" id="update-2023-11-06"><div class="when"><a class="stamp" href="#update-2023-11-06" aria-label="Link to ZRRho map range on 6 Nov 2023"><time datetime="2023-11-06">6 Nov 2023</time></a></div>
+<div class="what"><h3>ZRRho map range</h3>
+<p>Fixed the map range and added a dedicated ZRRho button.</p></div></div>
+<div class="change" id="update-2023-11-04"><div class="when"><a class="stamp" href="#update-2023-11-04" aria-label="Link to QHZ pairing symmetries and normal bands on 4 Nov 2023"><time datetime="2023-11-04">4 Nov 2023</time></a></div>
+<div class="what"><h3>QHZ pairing symmetries and normal bands</h3>
+<ul>
+<li>Corrected the conversion between k·p and periodic forms of the QWZ and QHZ models and the complex pairing term in the Bogoliubov–de Gennes equation.</li>
+<li>Expanded the gap options to s, s+is, p+ip, s±, d(x²−y²), d(xy), pₓ and pᵧ. The slab calculation used complex Hamiltonians for s+is, d(xy) and pᵧ.</li>
+<li>Added a matching normal-state QWZ band plot to the QHZ 3D view.</li>
+</ul></div></div>
+<div class="change" id="update-2023-11-01"><div class="when"><a class="stamp" href="#update-2023-11-01" aria-label="Link to Layer-resolved QHZ spectral weight on 1 Nov 2023"><time datetime="2023-11-01">1 Nov 2023</time></a></div>
+<div class="what"><h3>Layer-resolved QHZ spectral weight</h3>
+<p>Added a layer-weighted spectral function for QHZ slab bands. The result could be renamed and updated automatically when model parameters changed.</p></div></div>
+<div class="change" id="update-2023-10-31"><div class="when"><a class="stamp" href="#update-2023-10-31" aria-label="Link to QHZ local density of states on 31 Oct 2023"><time datetime="2023-10-31">31 Oct 2023</time></a></div>
+<div class="what"><h3>QHZ local density of states</h3>
+<ul>
+<li>Added band-resolved local density of states (LDOS) by eigenvector index and total LDOS by energy. Corrected the calculation range, parallelized spectral weighting and added edge-mode controls.</li>
+<li>Added tools to merge rows or columns, sort eigenvectors by eigenvalue, map wavefunctions and LDOS, and reflect a matrix along Y.</li>
+</ul></div></div>
+<div class="change" id="update-2023-10-29"><div class="when"><a class="stamp" href="#update-2023-10-29" aria-label="Link to QHZ slab bands on 29 Oct 2023"><time datetime="2023-10-29">29 Oct 2023</time></a></div>
+<div class="what"><h3>QHZ slab bands</h3>
+<p>Added slab calculations for the QHZ model and cursor interaction for bulk bands. Added helpers to build diagonal, superdiagonal and subdiagonal matrices.</p></div></div>
+<div class="change" id="update-2023-10-28-2"><div class="when"><a class="stamp" href="#update-2023-10-28-2" aria-label="Link to Qi–Hughes–Zhang model on 28 Oct 2023"><time datetime="2023-10-28">28 Oct 2023</time></a></div>
+<div class="what"><h3>Qi–Hughes–Zhang model</h3>
+<p>Added the QHZ model for a two-dimensional Chern insulator coupled to a superconductor. Interactive bands covered Γ–X and Γ–M. Berry phase and Chern number calculations were limited to selected paths in parameter space.</p></div></div>
+<div class="change" id="update-2023-10-28"><div class="when"><a class="stamp" href="#update-2023-10-28" aria-label="Link to Qi–Wu–Zhang model on 28 Oct 2023"><time datetime="2023-10-28">28 Oct 2023</time></a></div>
+<div class="what"><h3>Qi–Wu–Zhang model</h3>
+<p>Added the QWZ model for a two-dimensional Chern insulator and a square-lattice Chern number calculation with a half-open counting range.</p></div></div>
+<div class="change" id="update-2023-10-25"><div class="when"><a class="stamp" href="#update-2023-10-25" aria-label="Link to Topograph and spectrum extraction on 25 Oct 2023"><time datetime="2023-10-25">25 Oct 2023</time></a></div>
+<div class="what"><h3>Topograph and spectrum extraction</h3>
+<p>Added Extr. topo to collect topographs from Nanonis <code>.sxm</code> files loaded through KM. Added the p button to extract a single spectrum in the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-10-23"><div class="when"><a class="stamp" href="#update-2023-10-23" aria-label="Link to Graphene Landau levels on 23 Oct 2023"><time datetime="2023-10-23">23 Oct 2023</time></a></div>
+<div class="what"><h3>Graphene Landau levels</h3>
+<p>Updated the Landau level calculation for monolayer graphene.</p></div></div>
+<div class="change" id="update-2023-10-18-3"><div class="when"><a class="stamp" href="#update-2023-10-18-3" aria-label="Link to Fukui Berry curvature calculation on 18 Oct 2023"><time datetime="2023-10-18">18 Oct 2023</time></a></div>
+<div class="what"><h3>Fukui Berry curvature calculation</h3>
+<p>Added <code>HaldaneBCFukui()</code> and corrected the Haldane Chern number sum to exclude the upper endpoint on both axes.</p></div></div>
+<div class="change" id="update-2023-10-18-2"><div class="when"><a class="stamp" href="#update-2023-10-18-2" aria-label="Link to Haldane Chern number on 18 Oct 2023"><time datetime="2023-10-18">18 Oct 2023</time></a></div>
+<div class="what"><h3>Haldane Chern number</h3>
+<p>Improved Haldane model performance and added <code>ChernN_haldane()</code>. Added <code>ShrinkDigit()</code> to limit values to a chosen number of significant digits.</p></div></div>
+<div class="change" id="update-2023-10-18"><div class="when"><a class="stamp" href="#update-2023-10-18" aria-label="Link to Haldane model and Berry curvature on 18 Oct 2023"><time datetime="2023-10-18">18 Oct 2023</time></a></div>
+<div class="what"><h3>Haldane model and Berry curvature</h3>
+<p>Added the Haldane model and a Berry curvature calculation in Igor Pro. Fixed <code>automatrixC()</code> and <code>automatrixT()</code> for 2 × 2 Hamiltonians built from a single Pauli matrix.</p></div></div>
+<div class="change" id="update-2023-10-17-2"><div class="when"><a class="stamp" href="#update-2023-10-17-2" aria-label="Link to Odd-sized FFT inputs on 17 Oct 2023"><time datetime="2023-10-17">17 Oct 2023</time></a></div>
+<div class="what"><h3>Odd-sized FFT inputs</h3>
+<p>Removed the even-size requirement from the Y-direction filter for 1D and 2D waves and the low-pass filter for 2D waves.</p></div></div>
+<div class="change" id="update-2023-10-17"><div class="when"><a class="stamp" href="#update-2023-10-17" aria-label="Link to Tight-binding simulation and vertical cuts on 17 Oct 2023"><time datetime="2023-10-17">17 Oct 2023</time></a></div>
+<div class="what"><h3>Tight-binding simulation and vertical cuts</h3>
+<p>Added a tight-binding simulation based on Nature Physics 15, 41 (2019) and a vertical linecut option in <code>d3d()</code>.</p></div></div>
+<div class="change" id="update-2023-10-12-4"><div class="when"><a class="stamp" href="#update-2023-10-12-4" aria-label="Link to Spectral model fixes on 12 Oct 2023"><time datetime="2023-10-12">12 Oct 2023</time></a></div>
+<div class="what"><h3>Spectral model fixes</h3>
+<p>Corrected the two simulations based on Eqs. (1) and (2) of Physical Review B 98, 214503.</p></div></div>
+<div class="change" id="update-2023-10-12-3"><div class="when"><a class="stamp" href="#update-2023-10-12-3" aria-label="Link to Sublattice-averaged spectra on 12 Oct 2023"><time datetime="2023-10-12">12 Oct 2023</time></a></div>
+<div class="what"><h3>Sublattice-averaged spectra</h3>
+<p>Added averaging of dI/dV curves over a selected sublattice in the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-10-12-2"><div class="when"><a class="stamp" href="#update-2023-10-12-2" aria-label="Link to Spectral functions from eigenvalues on 12 Oct 2023"><time datetime="2023-10-12">12 Oct 2023</time></a></div>
+<div class="what"><h3>Spectral functions from eigenvalues</h3>
+<p>Added simulations of Eqs. (1) and (2) of Physical Review B 98, 214503. Both constructed the spectral function from Hamiltonian eigenvalues.</p></div></div>
+<div class="change" id="update-2023-10-12"><div class="when"><a class="stamp" href="#update-2023-10-12" aria-label="Link to Hamiltonians from Pauli matrices on 12 Oct 2023"><time datetime="2023-10-12">12 Oct 2023</time></a></div>
+<div class="what"><h3>Hamiltonians from Pauli matrices</h3>
+<ul>
+<li>Added <code>automatrixT()</code> and <code>automatrixC()</code> to construct symbolic and complex numerical Hamiltonians from parameter waves and Pauli matrix sequences. Included examples for both forms.</li>
+<li>Added Pauli matrices, tensor products, symbolic matrix addition and helpers for real, complex and text waves.</li>
+</ul></div></div>
+<div class="change" id="update-2023-10-04"><div class="when"><a class="stamp" href="#update-2023-10-04" aria-label="Link to Mean-spectrum normalization on 4 Oct 2023"><time datetime="2023-10-04">4 Oct 2023</time></a></div>
+<div class="what"><h3>Mean-spectrum normalization</h3>
+<p>Added normalization of STS curves by the average spectrum in the 3D FFT viewer.</p></div></div>
+<div class="change" id="update-2023-10-03"><div class="when"><a class="stamp" href="#update-2023-10-03" aria-label="Link to Grid sublattices and regional averages on 3 Oct 2023"><time datetime="2023-10-03">3 Oct 2023</time></a></div>
+<div class="what"><h3>Grid sublattices and regional averages</h3>
+<ul>
+<li>Extended lattice segregation to grids in the 3D viewer. The mean spectrum followed the marquee selection, and grid averaging skipped spectra containing NaNs.</li>
+<li>Made energy changes target the active viewer and clear overlaid images. Revised FFT color inversion, added an adjustable sigma range and added a close button for the initial graph.</li>
+</ul></div></div>
+<div class="change" id="update-2023-10-02-3"><div class="when"><a class="stamp" href="#update-2023-10-02-3" aria-label="Link to Selected-area FFT on the main panel on 2 Oct 2023"><time datetime="2023-10-02">2 Oct 2023</time></a></div>
+<div class="what"><h3>Selected-area FFT on the main panel</h3>
+<p>Extended the FFT button to transform a selected region.</p></div></div>
+<div class="change" id="update-2023-10-02-2"><div class="when"><a class="stamp" href="#update-2023-10-02-2" aria-label="Link to Marquee FFT in the 3D viewer on 2 Oct 2023"><time datetime="2023-10-02">2 Oct 2023</time></a></div>
+<div class="what"><h3>Marquee FFT in the 3D viewer</h3>
+<p>Added Fourier transforms of regions selected with the marquee in the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-10-02"><div class="when"><a class="stamp" href="#update-2023-10-02" aria-label="Link to Lattice segregation in the 3D viewer on 2 Oct 2023"><time datetime="2023-10-02">2 Oct 2023</time></a></div>
+<div class="what"><h3>Lattice segregation in the 3D viewer</h3>
+<p>Brought lattice segregation into the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-10-01-2"><div class="when"><a class="stamp" href="#update-2023-10-01-2" aria-label="Link to Sublattice comparisons and FFT input handling on 1 Oct 2023"><time datetime="2023-10-01">1 Oct 2023</time></a></div>
+<div class="what"><h3>Sublattice comparisons and FFT input handling</h3>
+<ul>
+<li>Added an Other category, contour and difference plots, and a <code>dif_ave</code> view to the Extracted panel.</li>
+<li>Changed FFT processing to replace NaNs with zeros in the original data.</li>
+</ul></div></div>
+<div class="change" id="update-2023-10-01"><div class="when"><a class="stamp" href="#update-2023-10-01" aria-label="Link to Lattice segregation on 1 Oct 2023"><time datetime="2023-10-01">1 Oct 2023</time></a></div>
+<div class="what"><h3>Lattice segregation</h3>
+<p>Introduced lattice segregation to separate data by sublattice.</p></div></div>
+<div class="change" id="update-2023-09-28-2"><div class="when"><a class="stamp" href="#update-2023-09-28-2" aria-label="Link to Zero-centered low-pass filtering on 28 Sep 2023"><time datetime="2023-09-28">28 Sep 2023</time></a></div>
+<div class="what"><h3>Zero-centered low-pass filtering</h3>
+<p>Added <code>FTclp()</code>, a 2D low-pass filter centered at (0, 0).</p></div></div>
+<div class="change" id="update-2023-09-28"><div class="when"><a class="stamp" href="#update-2023-09-28" aria-label="Link to Manual jump removal and incomplete scans on 28 Sep 2023"><time datetime="2023-09-28">28 Sep 2023</time></a></div>
+<div class="what"><h3>Manual jump removal and incomplete scans</h3>
+<p>Enabled the manual 1D jump remover on the panel. Excluded zeros from 3σ color scaling so unfinished scans would not skew the display range.</p></div></div>
+<div class="change" id="update-2023-09-21"><div class="when"><a class="stamp" href="#update-2023-09-21" aria-label="Link to Multi-peak figure layouts on 21 Sep 2023"><time datetime="2023-09-21">21 Sep 2023</time></a></div>
+<div class="what"><h3>Multi-peak figure layouts</h3>
+<p>Extended the multi-peak layout to any number of plots. Added controls to close the generated figures or all windows belonging to the procedure.</p></div></div>
+<div class="change" id="update-2023-09-19"><div class="when"><a class="stamp" href="#update-2023-09-19" aria-label="Link to Multi-peak extraction on 19 Sep 2023"><time datetime="2023-09-19">19 Sep 2023</time></a></div>
+<div class="what"><h3>Multi-peak extraction</h3>
+<p>Added <code>t2nddpeak()</code> to extract multiple peaks from 1D and 2D waves.</p></div></div>
+<div class="change" id="update-2023-09-16"><div class="when"><a class="stamp" href="#update-2023-09-16" aria-label="Link to Y normalization and 1D filtering on 16 Sep 2023"><time datetime="2023-09-16">16 Sep 2023</time></a></div>
+<div class="what"><h3>Y normalization and 1D filtering</h3>
+<p>Added Y-direction matrix normalization. Filter Y began detecting and processing 1D waves automatically.</p></div></div>
+<div class="change" id="update-2023-09-15"><div class="when"><a class="stamp" href="#update-2023-09-15" aria-label="Link to Radial distribution functions on 15 Sep 2023"><time datetime="2023-09-15">15 Sep 2023</time></a></div>
+<div class="what"><h3>Radial distribution functions</h3>
+<p>Added RDF to extract a radial distribution function from a 2D plot such as a correlation map.</p></div></div>
+<div class="change" id="update-2023-09-14"><div class="when"><a class="stamp" href="#update-2023-09-14" aria-label="Link to CPR and PDW simulations on 14 Sep 2023"><time datetime="2023-09-14">14 Sep 2023</time></a></div>
+<div class="what"><h3>CPR and PDW simulations</h3>
+<p>Added simulators for current–phase relations and pair-density-wave linecuts.</p></div></div>
+<div class="change" id="update-2023-09-13"><div class="when"><a class="stamp" href="#update-2023-09-13" aria-label="Link to Y-direction linecut filter on 13 Sep 2023"><time datetime="2023-09-13">13 Sep 2023</time></a></div>
+<div class="what"><h3>Y-direction linecut filter</h3>
+<p>Added <code>FTlinecutc()</code> to filter a linecut along Y without a separate Launch step. Users could enter q manually and adjust q and the Gaussian cutoff interactively.</p></div></div>
+<div class="change" id="update-2023-09-12"><div class="when"><a class="stamp" href="#update-2023-09-12" aria-label="Link to Shear correction across a 3D grid on 12 Sep 2023"><time datetime="2023-09-12">12 Sep 2023</time></a></div>
+<div class="what"><h3>Shear correction across a 3D grid</h3>
+<p>Added Go3D to apply shear correction from a 2D reference, typically a topograph, to a 3D matrix. The implementation required energy on dimension 2.</p></div></div>
+<div class="change" id="update-2023-09-09"><div class="when"><a class="stamp" href="#update-2023-09-09" aria-label="Link to Graph transfer on 9 Sep 2023"><time datetime="2023-09-09">9 Sep 2023</time></a></div>
+<div class="what"><h3>Graph transfer</h3>
+<p>Integrated graph transfer between Igor experiments.</p></div></div>
+</div></section>
+<section class="period" id="year-summer"><h2>2023 · July and August <span>53</span></h2>
+<div class="changes">
+<div class="change" id="update-2023-08-27-2"><div class="when"><a class="stamp" href="#update-2023-08-27-2" aria-label="Link to Multi 2D-Lock-IN on 27 Aug 2023"><time datetime="2023-08-27">27 Aug 2023</time></a></div>
+<div class="what"><h3>Multi 2D-Lock-IN</h3>
+<p>Added Multi 2D-Lock-IN to the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-08-27"><div class="when"><a class="stamp" href="#update-2023-08-27" aria-label="Link to FFT stacks and Fourier linecuts on 27 Aug 2023"><time datetime="2023-08-27">27 Aug 2023</time></a></div>
+<div class="what"><h3>FFT stacks and Fourier linecuts</h3>
+<p>Added FFT channel and 2D window choices to the 3D viewer. The resulting FFT stack supported arbitrary linecuts in <code>d3df()</code>, with X and Y swapped to match the ARPES layout.</p></div></div>
+<div class="change" id="update-2023-08-25-2"><div class="when"><a class="stamp" href="#update-2023-08-25-2" aria-label="Link to Topograph overlays and map generation on 25 Aug 2023"><time datetime="2023-08-25">25 Aug 2023</time></a></div>
+<div class="what"><h3>Topograph overlays and map generation</h3>
+<p>Fixed a Multimap generator bug and documented a naming issue affecting Append T(r) when the 3D viewer displayed g(r,V).</p></div></div>
+<div class="change" id="update-2023-08-25"><div class="when"><a class="stamp" href="#update-2023-08-25" aria-label="Link to Subwindow detection and shear correction on 25 Aug 2023"><time datetime="2023-08-25">25 Aug 2023</time></a></div>
+<div class="what"><h3>Subwindow detection and shear correction</h3>
+<p>Added <code>wavelistsub()</code> to list waves in subwindows only and <code>ckfig_child()</code> to detect an existing multi-pane graph. Fixed Shear(V) in the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-08-24"><div class="when"><a class="stamp" href="#update-2023-08-24" aria-label="Link to Shear(V) in the 3D viewer on 24 Aug 2023"><time datetime="2023-08-24">24 Aug 2023</time></a></div>
+<div class="what"><h3>Shear(V) in the 3D viewer</h3>
+<p>Added the Shear(V) tool to the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-08-23-4"><div class="when"><a class="stamp" href="#update-2023-08-23-4" aria-label="Link to Automatic and fixed jump removal on 23 Aug 2023"><time datetime="2023-08-23">23 Aug 2023</time></a></div>
+<div class="what"><h3>Automatic and fixed jump removal</h3>
+<p>Revised the 2D jump remover. Auto estimated the jump size and threshold from the data. Given accepted fixed values, such as a 2π jump and a π threshold for wrapped phase.</p></div></div>
+<div class="change" id="update-2023-08-23-3"><div class="when"><a class="stamp" href="#update-2023-08-23-3" aria-label="Link to Two-point linecuts and phase profiles on 23 Aug 2023"><time datetime="2023-08-23">23 Aug 2023</time></a></div>
+<div class="what"><h3>Two-point linecuts and phase profiles</h3>
+<ul>
+<li>Made two-point cuts in both viewers choose the sampling axis automatically to retain detail on steep paths. Updated the 3D linecut controls.</li>
+<li>Fixed jump removal, added an image color scale and introduced π normalization for profiles, with the first point shifted to zero.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-23-2"><div class="when"><a class="stamp" href="#update-2023-08-23-2" aria-label="Link to Gap maps and reference overlays on 23 Aug 2023"><time datetime="2023-08-23">23 Aug 2023</time></a></div>
+<div class="what"><h3>Gap maps and reference overlays</h3>
+<p>Integrated gap mapping into the 3D viewer and added overlays for topography T(r) and gap Δ(r).</p></div></div>
+<div class="change" id="update-2023-08-23"><div class="when"><a class="stamp" href="#update-2023-08-23" aria-label="Link to Bias-linked Multimap display on 23 Aug 2023"><time datetime="2023-08-23">23 Aug 2023</time></a></div>
+<div class="what"><h3>Bias-linked Multimap display</h3>
+<ul>
+<li>Added a 4 × 3 Multimap view for R, Z, ρ and I maps when the input was g(r,V) and the maps were available. All panes followed the bias control.</li>
+<li>Added tools to find the active subwindow, detect open multi-pane graphs, locate a wave in a subwindow, adjust image colors and calculate FFT magnitudes.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-22"><div class="when"><a class="stamp" href="#update-2023-08-22" aria-label="Link to Automatic maps on Nanonis import on 22 Aug 2023"><time datetime="2023-08-22">22 Aug 2023</time></a></div>
+<div class="what"><h3>Automatic maps on Nanonis import</h3>
+<p>Added automatic R, Z and ρ map generation when loading Nanonis <code>.3ds</code> grids. Fixed the Lawler–Fujita layout and the position of the reference circle.</p></div></div>
+<div class="change" id="update-2023-08-21"><div class="when"><a class="stamp" href="#update-2023-08-21" aria-label="Link to Advanced profiles in both viewers on 21 Aug 2023"><time datetime="2023-08-21">21 Aug 2023</time></a></div>
+<div class="what"><h3>Advanced profiles in both viewers</h3>
+<p>Fixed outstanding issues in Advanced EMDC for 2D images and added Advanced Linecut to the 3D viewer.</p></div></div>
+<div class="change" id="update-2023-08-20-2"><div class="when"><a class="stamp" href="#update-2023-08-20-2" aria-label="Link to Circular profile plots and jump removal on 20 Aug 2023"><time datetime="2023-08-20">20 Aug 2023</time></a></div>
+<div class="what"><h3>Circular profile plots and jump removal</h3>
+<p>Added a polar plot for circular EMDC profiles and an initial jump remover.</p></div></div>
+<div class="change" id="update-2023-08-20"><div class="when"><a class="stamp" href="#update-2023-08-20" aria-label="Link to EMDC window layout on 20 Aug 2023"><time datetime="2023-08-20">20 Aug 2023</time></a></div>
+<div class="what"><h3>EMDC window layout</h3>
+<p>Revised the EMDC display, window tiling and formatting.</p></div></div>
+<div class="change" id="update-2023-08-19-2"><div class="when"><a class="stamp" href="#update-2023-08-19-2" aria-label="Link to Interactive EMDC paths on 19 Aug 2023"><time datetime="2023-08-19">19 Aug 2023</time></a></div>
+<div class="what"><h3>Interactive EMDC paths</h3>
+<p>Introduced line profiles along arbitrary paths with basic EMDC, two-point, circular and freehand modes.</p></div></div>
+<div class="change" id="update-2023-08-19"><div class="when"><a class="stamp" href="#update-2023-08-19" aria-label="Link to Raw data protection during Z normalization on 19 Aug 2023"><time datetime="2023-08-19">19 Aug 2023</time></a></div>
+<div class="what"><h3>Raw data protection during Z normalization</h3>
+<ul>
+<li>Fixed a case where reopening <code>d3d()</code> with Z normalization enabled overwrote the raw grid. The control began reflecting the current normalization state on launch.</li>
+<li>Removed a check from Load Nanonis Grid.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-18-2"><div class="when"><a class="stamp" href="#update-2023-08-18-2" aria-label="Link to Phase display and scale bars on 18 Aug 2023"><time datetime="2023-08-18">18 Aug 2023</time></a></div>
+<div class="what"><h3>Phase display and scale bars</h3>
+<ul>
+<li>Corrected scale bar placement on phase maps and topographs, set the 2D lock-in phase range to −π through π and resized the FFT width control.</li>
+<li>Added a <code>KMexist()</code> check at the end of Auto Linecut and Auto Grid.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-18"><div class="when"><a class="stamp" href="#update-2023-08-18" aria-label="Link to Live spectra under the cursor on 18 Aug 2023"><time datetime="2023-08-18">18 Aug 2023</time></a></div>
+<div class="what"><h3>Live spectra under the cursor</h3>
+<p>Added real-time extraction of local STS curves as the cursor moved in the 3D viewer. Updated Auto Grid Map to use the new viewer.</p></div></div>
+<div class="change" id="update-2023-08-17"><div class="when"><a class="stamp" href="#update-2023-08-17" aria-label="Link to Interactive 3D matrix viewer on 17 Aug 2023"><time datetime="2023-08-17">17 Aug 2023</time></a></div>
+<div class="what"><h3>Interactive 3D matrix viewer</h3>
+<ul>
+<li>Introduced <code>d3d()</code> to display a 3D wave directly. Choosing the energy axis and moving through Z linked the slice, FFT and position marker on the average spectrum.</li>
+<li>The earlier viewer, developed in 2021–22, split each grid into 2D slices and reassembled them for display.</li>
+<li>Added movable and rotatable linecuts with smoothing and normalization, plus a Z normalization option designed to preserve a raw copy.</li>
+<li>Linked the active slice to 2D lock-in analysis and FFT filtering. Linecuts could be split into traces for a Z-colored waterfall plot.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-15"><div class="when"><a class="stamp" href="#update-2023-08-15" aria-label="Link to Color bar calibration on 15 Aug 2023"><time datetime="2023-08-15">15 Aug 2023</time></a></div>
+<div class="what"><h3>Color bar calibration</h3>
+<p>Added a selectable numeric range for the color bar in <code>Intensity_digimage2()</code>.</p></div></div>
+<div class="change" id="update-2023-08-14"><div class="when"><a class="stamp" href="#update-2023-08-14" aria-label="Link to Image digitization from a color bar on 14 Aug 2023"><time datetime="2023-08-14">14 Aug 2023</time></a></div>
+<div class="what"><h3>Image digitization from a color bar</h3>
+<p>Added <code>Intensity_digimage2()</code> to estimate image values from a screenshot of the image and its color bar.</p></div></div>
+<div class="change" id="update-2023-08-13-2"><div class="when"><a class="stamp" href="#update-2023-08-13-2" aria-label="Link to Shared FFT controls and peak selection on 13 Aug 2023"><time datetime="2023-08-13">13 Aug 2023</time></a></div>
+<div class="what"><h3>Shared FFT controls and peak selection</h3>
+<ul>
+<li>Renamed PreFFT to Launch and grouped an interpolated FFT, Q-vector selection and analysis controls in one view. Added marquee selection of fit limits, improved speed and window layout, and removed temporary Lawler–Fujita waves.</li>
+<li>The filter, drift and lock-in tools then expected QA and QB in quadrants I and IV. C4 shear correction used II and I, respectively.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-13"><div class="when"><a class="stamp" href="#update-2023-08-13" aria-label="Link to Interactive color tables on 13 Aug 2023"><time datetime="2023-08-13">13 Aug 2023</time></a></div>
+<div class="what"><h3>Interactive color tables</h3>
+<p>Added Matplotlib color maps and interactive palette controls for images, colored waterfall plots and Z-colored waterfall plots.</p></div></div>
+<div class="change" id="update-2023-08-12-3"><div class="when"><a class="stamp" href="#update-2023-08-12-3" aria-label="Link to 2D lock-in analysis on 12 Aug 2023"><time datetime="2023-08-12">12 Aug 2023</time></a></div>
+<div class="what"><h3>2D lock-in analysis</h3>
+<p>Added <code>t2dlockin()</code> for 2D lock-in processing and three custom color tables for positive and negative contrast.</p></div></div>
+<div class="change" id="update-2023-08-12-2"><div class="when"><a class="stamp" href="#update-2023-08-12-2" aria-label="Link to Image detrending repair on 12 Aug 2023"><time datetime="2023-08-12">12 Aug 2023</time></a></div>
+<div class="what"><h3>Image detrending repair</h3>
+<p>Restored the missing core procedure for removing image trends.</p></div></div>
+<div class="change" id="update-2023-08-12"><div class="when"><a class="stamp" href="#update-2023-08-12" aria-label="Link to Automatic topograph formatting on 12 Aug 2023"><time datetime="2023-08-12">12 Aug 2023</time></a></div>
+<div class="what"><h3>Automatic topograph formatting</h3>
+<ul>
+<li>Expanded Quick Format with automatic color and scale bars for topographs. Fixed Z_color and linked the curvature tool to the active wave through <code>tpw()</code>.</li>
+<li>Added error recording to <code>2D_GCB</code>.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-11-3"><div class="when"><a class="stamp" href="#update-2023-08-11-3" aria-label="Link to Batch graphs and histograms on 11 Aug 2023"><time datetime="2023-08-11">11 Aug 2023</time></a></div>
+<div class="what"><h3>Batch graphs and histograms</h3>
+<p>Added <code>autoallfigure()</code> to run commands across graphs, tiled 2D STS displays, a single-wave viewer and automatic histogram generation.</p></div></div>
+<div class="change" id="update-2023-08-11-2"><div class="when"><a class="stamp" href="#update-2023-08-11-2" aria-label="Link to Z-colored waterfall plots on 11 Aug 2023"><time datetime="2023-08-11">11 Aug 2023</time></a></div>
+<div class="what"><h3>Z-colored waterfall plots</h3>
+<p>Added Z_color to the Adjust panel and helpers to find the highest and lowest values across waterfall traces.</p></div></div>
+<div class="change" id="update-2023-08-11"><div class="when"><a class="stamp" href="#update-2023-08-11" aria-label="Link to Image detrending before padded FFTs on 11 Aug 2023"><time datetime="2023-08-11">11 Aug 2023</time></a></div>
+<div class="what"><h3>Image detrending before padded FFTs</h3>
+<ul>
+<li>Added interactive polynomial detrending with <code>Conslevel()</code>. Large jumps at zero-padded edges could affect Lawler–Fujita correction and FFT filtering.</li>
+<li>Added color tables from Gwyddion.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-09"><div class="when"><a class="stamp" href="#update-2023-08-09" aria-label="Link to Gate leakage correction on 9 Aug 2023"><time datetime="2023-08-09">9 Aug 2023</time></a></div>
+<div class="what"><h3>Gate leakage correction</h3>
+<ul>
+<li>Added Fix gate leak to shift individual dI/dV curves at different gate voltages and assemble a corrected 2D map.</li>
+<li>Added a Get information section and linear background subtraction for waterfall plots.</li>
+</ul></div></div>
+<div class="change" id="update-2023-08-08"><div class="when"><a class="stamp" href="#update-2023-08-08" aria-label="Link to Extensible palette menu on 8 Aug 2023"><time datetime="2023-08-08">8 Aug 2023</time></a></div>
+<div class="what"><h3>Extensible palette menu</h3>
+<p>Added Cividis, Inferno, Magma, Plasma, Viridis and diverging palettes. The menu automatically detected additional waves in <code>root:Packages:NewColortable</code>.</p></div></div>
+<div class="change" id="update-2023-07-31-2"><div class="when"><a class="stamp" href="#update-2023-07-31-2" aria-label="Link to Interactive smoothing and offsets on 31 Jul 2023"><time datetime="2023-07-31">31 Jul 2023</time></a></div>
+<div class="what"><h3>Interactive smoothing and offsets</h3>
+<p>Added continuous smoothing and trace offset controls through <code>Consmoo()</code> and <code>Consoffset()</code>.</p></div></div>
+<div class="change" id="update-2023-07-31"><div class="when"><a class="stamp" href="#update-2023-07-31" aria-label="Link to Panel revision on 31 Jul 2023"><time datetime="2023-07-31">31 Jul 2023</time></a></div>
+<div class="what"><h3>Panel revision</h3>
+<p>Updated the control panel.</p></div></div>
+<div class="change" id="update-2023-07-30"><div class="when"><a class="stamp" href="#update-2023-07-30" aria-label="Link to EDC and MDC slicing on 30 Jul 2023"><time datetime="2023-07-30">30 Jul 2023</time></a></div>
+<div class="what"><h3>EDC and MDC slicing</h3>
+<p>Added <code>sEDC()</code> and <code>sMDC()</code> to slice a 2D matrix into 1D waves.</p></div></div>
+<div class="change" id="update-2023-07-29"><div class="when"><a class="stamp" href="#update-2023-07-29" aria-label="Link to Automatic gate maps on 29 Jul 2023"><time datetime="2023-07-29">29 Jul 2023</time></a></div>
+<div class="what"><h3>Automatic gate maps</h3>
+<p>Added <code>gatemapauto()</code> and removed redundant waves from UnevenY.</p></div></div>
+<div class="change" id="update-2023-07-24"><div class="when"><a class="stamp" href="#update-2023-07-24" aria-label="Link to Interactive FFT filter width on 24 Jul 2023"><time datetime="2023-07-24">24 Jul 2023</time></a></div>
+<div class="what"><h3>Interactive FFT filter width</h3>
+<p>Added <code>Const2dfilter()</code> for continuous adjustment of the FFT filter window and fixed a bug.</p></div></div>
+<div class="change" id="update-2023-07-20"><div class="when"><a class="stamp" href="#update-2023-07-20" aria-label="Link to Interactive drift and shear fitting on 20 Jul 2023"><time datetime="2023-07-20">20 Jul 2023</time></a></div>
+<div class="what"><h3>Interactive drift and shear fitting</h3>
+<p>Added interactive adjustments for Lawler–Fujita correction and shear fitting after an initial run. Added <code>grabtable()</code> to locate a table by any wave it contained.</p></div></div>
+<div class="change" id="update-2023-07-19-2"><div class="when"><a class="stamp" href="#update-2023-07-19-2" aria-label="Link to Shear correction refinement on 19 Jul 2023"><time datetime="2023-07-19">19 Jul 2023</time></a></div>
+<div class="what"><h3>Shear correction refinement</h3>
+<p>Refined the shear correction procedure.</p></div></div>
+<div class="change" id="update-2023-07-19"><div class="when"><a class="stamp" href="#update-2023-07-19" aria-label="Link to Rotated-axis shear correction on 19 Jul 2023"><time datetime="2023-07-19">19 Jul 2023</time></a></div>
+<div class="what"><h3>Rotated-axis shear correction</h3>
+<ul>
+<li>Added Fit Shear to estimate a rotated X shear from two FFT peaks and Go to correct the image. Different starting values could yield equally good peak fits with different final image orientations.</li>
+<li>Added routines to apply a rotated shear and generate paired reference and distorted images for testing.</li>
+</ul></div></div>
+<div class="change" id="update-2023-07-16-2"><div class="when"><a class="stamp" href="#update-2023-07-16-2" aria-label="Link to Panel layout on 16 Jul 2023"><time datetime="2023-07-16">16 Jul 2023</time></a></div>
+<div class="what"><h3>Panel layout</h3>
+<p>Rearranged the panel controls.</p></div></div>
+<div class="change" id="update-2023-07-16"><div class="when"><a class="stamp" href="#update-2023-07-16" aria-label="Link to Repeated phase jump removal on 16 Jul 2023"><time datetime="2023-07-16">16 Jul 2023</time></a></div>
+<div class="what"><h3>Repeated phase jump removal</h3>
+<p>Added <code>cnfyj()</code> and a dedicated button for repeated phase jumps in Lawler–Fujita correction. Incomplete jumps and phase vortices could still require the earlier remover and manual adjustment.</p></div></div>
+<div class="change" id="update-2023-07-13-4"><div class="when"><a class="stamp" href="#update-2023-07-13-4" aria-label="Link to Minor fixes on 13 Jul 2023"><time datetime="2023-07-13">13 Jul 2023</time></a></div>
+<div class="what"><h3>Minor fixes</h3>
+<p>Corrected several minor bugs.</p></div></div>
+<div class="change" id="update-2023-07-13-3"><div class="when"><a class="stamp" href="#update-2023-07-13-3" aria-label="Link to Lawler–Fujita drift correction on 13 Jul 2023"><time datetime="2023-07-13">13 Jul 2023</time></a></div>
+<div class="what"><h3>Lawler–Fujita drift correction</h3>
+<p>Introduced drift correction using the same PreFFT, GetA and GetB controls as the FFT filter. Added <code>grabwin()</code> to find the window displaying a given wave.</p></div></div>
+<div class="change" id="update-2023-07-13-2"><div class="when"><a class="stamp" href="#update-2023-07-13-2" aria-label="Link to Single-wave tables on 13 Jul 2023"><time datetime="2023-07-13">13 Jul 2023</time></a></div>
+<div class="what"><h3>Single-wave tables</h3>
+<p>Added <code>cktable()</code> to suppress duplicate tables. The new <code>ed()</code> and <code>ed2()</code> commands could keep an existing table or replace it with a fresh one.</p></div></div>
+<div class="change" id="update-2023-07-13"><div class="when"><a class="stamp" href="#update-2023-07-13" aria-label="Link to Wavelength-to-energy conversion on 13 Jul 2023"><time datetime="2023-07-13">13 Jul 2023</time></a></div>
+<div class="what"><h3>Wavelength-to-energy conversion</h3>
+<p>Added <code>LtE</code> to convert the x axis of a 2D wave from wavelength in nm to energy in eV.</p></div></div>
+<div class="change" id="update-2023-07-12"><div class="when"><a class="stamp" href="#update-2023-07-12" aria-label="Link to Color limits in standard deviations on 12 Jul 2023"><time datetime="2023-07-12">12 Jul 2023</time></a></div>
+<div class="what"><h3>Color limits in standard deviations</h3>
+<p>Added an option to set the color range in multiples of the standard deviation.</p></div></div>
+<div class="change" id="update-2023-07-11-2"><div class="when"><a class="stamp" href="#update-2023-07-11-2" aria-label="Link to FFT filter and peak picker fixes on 11 Jul 2023"><time datetime="2023-07-11">11 Jul 2023</time></a></div>
+<div class="what"><h3>FFT filter and peak picker fixes</h3>
+<p>Fixed bugs in the FFT filter and the 2D peak picker.</p></div></div>
+<div class="change" id="update-2023-07-11"><div class="when"><a class="stamp" href="#update-2023-07-11" aria-label="Link to FFT filtering and 2D peak detection on 11 Jul 2023"><time datetime="2023-07-11">11 Jul 2023</time></a></div>
+<div class="what"><h3>FFT filtering and 2D peak detection</h3>
+<p>Added an FFT filter and a peak picker that fitted a 2D Gaussian to each peak.</p></div></div>
+<div class="change" id="update-2023-07-10"><div class="when"><a class="stamp" href="#update-2023-07-10" aria-label="Link to Smart FFT and line transforms on 10 Jul 2023"><time datetime="2023-07-10">10 Jul 2023</time></a></div>
+<div class="what"><h3>Smart FFT and line transforms</h3>
+<ul>
+<li>Added Smart FFT for data with arbitrary point counts or NaN values. Line transforms could run along rows or columns of a 2D wave.</li>
+<li>Added <code>tpw()</code> to identify the wave in the frontmost image and <code>f()</code> to transform the first wave in the frontmost graph.</li>
+</ul></div></div>
+<div class="change" id="update-2023-07-09-4"><div class="when"><a class="stamp" href="#update-2023-07-09-4" aria-label="Link to Window tiling on 9 Jul 2023"><time datetime="2023-07-09">9 Jul 2023</time></a></div>
+<div class="what"><h3>Window tiling</h3>
+<p>Added a command to tile graph windows.</p></div></div>
+<div class="change" id="update-2023-07-09-3"><div class="when"><a class="stamp" href="#update-2023-07-09-3" aria-label="Link to Duplicate graphs and layouts on 9 Jul 2023"><time datetime="2023-07-09">9 Jul 2023</time></a></div>
+<div class="what"><h3>Duplicate graphs and layouts</h3>
+<p>Added <code>ckfig()</code> and <code>cklayout()</code> to close duplicate graphs and layouts. Updated Jump Remover 2D to use these checks.</p></div></div>
+<div class="change" id="update-2023-07-09-2"><div class="when"><a class="stamp" href="#update-2023-07-09-2" aria-label="Link to Zero padding for 2D data on 9 Jul 2023"><time datetime="2023-07-09">9 Jul 2023</time></a></div>
+<div class="what"><h3>Zero padding for 2D data</h3>
+<p>Added <code>padm()</code> to enlarge a matrix by padding its edges with zeros.</p></div></div>
+<div class="change" id="update-2023-07-09"><div class="when"><a class="stamp" href="#update-2023-07-09" aria-label="Link to Image window reuse on 9 Jul 2023"><time datetime="2023-07-09">9 Jul 2023</time></a></div>
+<div class="what"><h3>Image window reuse</h3>
+<p>Updated <code>di()</code> to bring an existing graph to the front when it contained only the requested wave. Added <code>di2()</code> to close and redraw that graph.</p></div></div>
+<div class="change" id="update-2023-07-08"><div class="when"><a class="stamp" href="#update-2023-07-08" aria-label="Link to Jump Remover 2D on 8 Jul 2023"><time datetime="2023-07-08">8 Jul 2023</time></a></div>
+<div class="what"><h3>Jump Remover 2D</h3>
+<p>Added Jump Remover 2D and a demo procedure that generated sample input.</p></div></div>
+</div></section>
+<section class="period" id="year-spring"><h2>2023 · April to June <span>21</span></h2>
+<div class="changes">
+<div class="change" id="update-2023-06-26"><div class="when"><a class="stamp" href="#update-2023-06-26" aria-label="Link to Linecut FFT on 26 Jun 2023"><time datetime="2023-06-26">26 Jun 2023</time></a></div>
+<div class="what"><h3>Linecut FFT</h3>
+<p>Added a Fourier transform along the x axis of a linecut.</p></div></div>
+<div class="change" id="update-2023-06-14"><div class="when"><a class="stamp" href="#update-2023-06-14" aria-label="Link to Nanonis conductance conversion on 14 Jun 2023"><time datetime="2023-06-14">14 Jun 2023</time></a></div>
+<div class="what"><h3>Nanonis conductance conversion</h3>
+<p>Added a conversion from Nanonis dI/dV values to conductance G.</p></div></div>
+<div class="change" id="update-2023-06-13"><div class="when"><a class="stamp" href="#update-2023-06-13" aria-label="Link to Forward and backward scan averaging on 13 Jun 2023"><time datetime="2023-06-13">13 Jun 2023</time></a></div>
+<div class="what"><h3>Forward and backward scan averaging</h3>
+<p>Extended the Nanonis loader to average dI/dV values from forward and backward scans when the tip drifted during acquisition.</p></div></div>
+<div class="change" id="update-2023-06-05"><div class="when"><a class="stamp" href="#update-2023-06-05" aria-label="Link to Linecut maps across energy ranges on 5 Jun 2023"><time datetime="2023-06-05">5 Jun 2023</time></a></div>
+<div class="what"><h3>Linecut maps across energy ranges</h3>
+<p>Extended linecut mapping to two or three datasets with different energy ranges. All datasets had to share the same energy step.</p></div></div>
+<div class="change" id="update-2023-05-15"><div class="when"><a class="stamp" href="#update-2023-05-15" aria-label="Link to Uneven linecuts on 15 May 2023"><time datetime="2023-05-15">15 May 2023</time></a></div>
+<div class="what"><h3>Uneven linecuts</h3>
+<p>Added a way to join two sets of spectra with different energy ranges and the same energy step. Changed Uneven Y to accept a point count in place of a scale factor.</p></div></div>
+<div class="change" id="update-2023-04-21"><div class="when"><a class="stamp" href="#update-2023-04-21" aria-label="Link to Special ARPES build on 21 Apr 2023"><time datetime="2023-04-21">21 Apr 2023</time></a></div>
+<div class="what"><h3>Special ARPES build</h3>
+<p>Fixed the PXT and DA30 loaders and restored the ARPES main panel for <code>mat3dk</code> in a separate build.</p></div></div>
+<div class="change" id="update-2023-04-14"><div class="when"><a class="stamp" href="#update-2023-04-14" aria-label="Link to Auto Grid Map on 14 Apr 2023"><time datetime="2023-04-14">14 Apr 2023</time></a></div>
+<div class="what"><h3>Auto Grid Map</h3>
+<p>Added Auto Grid Map and fixed a bug in Reflection Wave.</p></div></div>
+<div class="change" id="update-2023-04-13-3"><div class="when"><a class="stamp" href="#update-2023-04-13-3" aria-label="Link to Automatic figure display on 13 Apr 2023"><time datetime="2023-04-13">13 Apr 2023</time></a></div>
+<div class="what"><h3>Automatic figure display</h3>
+<p>Added <code>di(wave)</code> to display a selected wave in a figure.</p></div></div>
+<div class="change" id="update-2023-04-13-2"><div class="when"><a class="stamp" href="#update-2023-04-13-2" aria-label="Link to Reflection Wave on 13 Apr 2023"><time datetime="2023-04-13">13 Apr 2023</time></a></div>
+<div class="what"><h3>Reflection Wave</h3>
+<p>Updated the Reflection Wave tool.</p></div></div>
+<div class="change" id="update-2023-04-13"><div class="when"><a class="stamp" href="#update-2023-04-13" aria-label="Link to FFT phase difference maps on 13 Apr 2023"><time datetime="2023-04-13">13 Apr 2023</time></a></div>
+<div class="what"><h3>FFT phase difference maps</h3>
+<ul>
+<li>Added Phase Difference Map to compare the Fourier phases of two matrices with matching dimensions and axis scales.</li>
+<li>Converted interpolation to a function, fixed bugs and renamed <code>KI_panel.pxp</code> back to <code>template.pxp</code>.</li>
+</ul></div></div>
+<div class="change" id="update-2023-04-08-3"><div class="when"><a class="stamp" href="#update-2023-04-08-3" aria-label="Link to Partial linecut analysis on 8 Apr 2023"><time datetime="2023-04-08">8 Apr 2023</time></a></div>
+<div class="what"><h3>Partial linecut analysis</h3>
+<p>Added <code>partial1</code> and <code>partial2</code> to limit Auto Linecut analysis to a selected segment.</p></div></div>
+<div class="change" id="update-2023-04-08-2"><div class="when"><a class="stamp" href="#update-2023-04-08-2" aria-label="Link to Lattice alignment in Auto Linecut on 8 Apr 2023"><time datetime="2023-04-08">8 Apr 2023</time></a></div>
+<div class="what"><h3>Lattice alignment in Auto Linecut</h3>
+<ul>
+<li>Added automatic detection of the lattice offset from the gap fit. Auto Linecut calculated the effective lattice constant from the scan length and the supplied FFT peak position.</li>
+<li>Converted the Drawline and offset procedures to functions.</li>
+</ul></div></div>
+<div class="change" id="update-2023-04-08"><div class="when"><a class="stamp" href="#update-2023-04-08" aria-label="Link to Source paths on linecut layouts on 8 Apr 2023"><time datetime="2023-04-08">8 Apr 2023</time></a></div>
+<div class="what"><h3>Source paths on linecut layouts</h3>
+<p>Updated Auto Linecut to read and print the data path on the figure layout. Converted <code>displaymulti</code> to a function.</p></div></div>
+<div class="change" id="update-2023-04-07-4"><div class="when"><a class="stamp" href="#update-2023-04-07-4" aria-label="Link to Automatic KM loading on 7 Apr 2023"><time datetime="2023-04-07">7 Apr 2023</time></a></div>
+<div class="what"><h3>Automatic KM loading</h3>
+<p>Updated Auto Linecut to call <code>KMloaddata()</code> automatically and added vertical guides to the layout.</p></div></div>
+<div class="change" id="update-2023-04-07-3"><div class="when"><a class="stamp" href="#update-2023-04-07-3" aria-label="Link to Nanonis filenames in Auto Linecut on 7 Apr 2023"><time datetime="2023-04-07">7 Apr 2023</time></a></div>
+<div class="what"><h3>Nanonis filenames in Auto Linecut</h3>
+<p>Added automatic detection of Nanonis data filenames and updated how Auto Linecut applied layout preferences. Added an experiment with the KM package preloaded.</p></div></div>
+<div class="change" id="update-2023-04-07-2"><div class="when"><a class="stamp" href="#update-2023-04-07-2" aria-label="Link to Embedded procedure files on 7 Apr 2023"><time datetime="2023-04-07">7 Apr 2023</time></a></div>
+<div class="what"><h3>Embedded procedure files</h3>
+<p>Embedded the external <code>.ipf</code> procedures in the experiment and renamed <code>template.pxp</code> to <code>KI_panel.pxp</code>.</p></div></div>
+<div class="change" id="update-2023-04-07"><div class="when"><a class="stamp" href="#update-2023-04-07" aria-label="Link to Auto Linecut on 7 Apr 2023"><time datetime="2023-04-07">7 Apr 2023</time></a></div>
+<div class="what"><h3>Auto Linecut</h3>
+<ul>
+<li>Added automatic linecut size detection, loading, processing and figure layout. Users could stop after any of four analysis stages.</li>
+<li>The first stage produced a normalized linecut and spectra. Later stages fitted the superconducting gap, compared gap and height, calculated their normalized correlation and examined their phase difference by FFT.</li>
+</ul></div></div>
+<div class="change" id="update-2023-04-04"><div class="when"><a class="stamp" href="#update-2023-04-04" aria-label="Link to One-dimensional gap mapping on 4 Apr 2023"><time datetime="2023-04-04">4 Apr 2023</time></a></div>
+<div class="what"><h3>One-dimensional gap mapping</h3>
+<p>Reorganized the panel and added a 1D gap map using the GCB method.</p></div></div>
+<div class="change" id="update-2023-04-03"><div class="when"><a class="stamp" href="#update-2023-04-03" aria-label="Link to Lattice simulation on 3 Apr 2023"><time datetime="2023-04-03">3 Apr 2023</time></a></div>
+<div class="what"><h3>Lattice simulation</h3>
+<p>Added a lattice simulator.</p></div></div>
+<div class="change" id="update-2023-04-02"><div class="when"><a class="stamp" href="#update-2023-04-02" aria-label="Link to Linear background subtraction on 2 Apr 2023"><time datetime="2023-04-02">2 Apr 2023</time></a></div>
+<div class="what"><h3>Linear background subtraction</h3>
+<p>Added an option to combine Gaussian fitting with linear background subtraction in 2D gap maps.</p></div></div>
+<div class="change" id="update-2023-04-01"><div class="when"><a class="stamp" href="#update-2023-04-01" aria-label="Link to Gaussian fits for gap maps on 1 Apr 2023"><time datetime="2023-04-01">1 Apr 2023</time></a></div>
+<div class="what"><h3>Gaussian fits for gap maps</h3>
+<p>Added Gaussian fitting to 2D gap mapping.</p></div></div>
+</div></section>
+<section class="period" id="year-2022"><h2>2022 · Imaging and spectroscopy <span>25</span></h2>
+<div class="changes">
+<div class="change" id="update-2022-09-20"><div class="when"><a class="stamp" href="#update-2022-09-20" aria-label="Link to Rectangular gap maps on 20 Sep 2022"><time datetime="2022-09-20">20 Sep 2022</time></a></div>
+<div class="what"><h3>Rectangular gap maps</h3>
+<p>Enabled 2D Gap Distribution to handle different numbers of points along x and y.</p></div></div>
+<div class="change" id="update-2022-09-11"><div class="when"><a class="stamp" href="#update-2022-09-11" aria-label="Link to 2D STS fixes on 11 Sep 2022"><time datetime="2022-09-11">11 Sep 2022</time></a></div>
+<div class="what"><h3>2D STS fixes</h3>
+<p>Fixed bugs in 2D STS.</p></div></div>
+<div class="change" id="update-2022-09-08"><div class="when"><a class="stamp" href="#update-2022-09-08" aria-label="Link to KM detection and color tables on 8 Sep 2022"><time datetime="2022-09-08">8 Sep 2022</time></a></div>
+<div class="what"><h3>KM detection and color tables</h3>
+<p>Added <code>KMexist()</code> and the <code>bwr</code> color table.</p></div></div>
+<div class="change" id="update-2022-09-04"><div class="when"><a class="stamp" href="#update-2022-09-04" aria-label="Link to Uniform spacing for linecuts on 4 Sep 2022"><time datetime="2022-09-04">4 Sep 2022</time></a></div>
+<div class="what"><h3>Uniform spacing for linecuts</h3>
+<p>Added Uneven Y to resample a 2D linecut onto a uniform y grid before rescaling.</p></div></div>
+<div class="change" id="update-2022-08-28"><div class="when"><a class="stamp" href="#update-2022-08-28" aria-label="Link to Gap Distribution on 28 Aug 2022"><time datetime="2022-08-28">28 Aug 2022</time></a></div>
+<div class="what"><h3>Gap Distribution</h3>
+<p>Updated the Gap Distribution tool.</p></div></div>
+<div class="change" id="update-2022-07-29-2"><div class="when"><a class="stamp" href="#update-2022-07-29-2" aria-label="Link to Energy scaling and the STS line indicator on 29 Jul 2022"><time datetime="2022-07-29">29 Jul 2022</time></a></div>
+<div class="what"><h3>Energy scaling and the STS line indicator</h3>
+<p>Fixed the 2D STS line indicator. After a 3D to 2D conversion, dI/dV(E,x,y) automatically updated the starting energy and energy step through <code>startE</code> and <code>deltaE</code>.</p></div></div>
+<div class="change" id="update-2022-07-29"><div class="when"><a class="stamp" href="#update-2022-07-29" aria-label="Link to Igor Pro 9.01 compatibility on 29 Jul 2022"><time datetime="2022-07-29">29 Jul 2022</time></a></div>
+<div class="what"><h3>Igor Pro 9.01 compatibility</h3>
+<p>Adapted the panel and the KM package for Igor Pro 9.01.</p></div></div>
+<div class="change" id="update-2022-07-21"><div class="when"><a class="stamp" href="#update-2022-07-21" aria-label="Link to 3D to 2D conversion on 21 Jul 2022"><time datetime="2022-07-21">21 Jul 2022</time></a></div>
+<div class="what"><h3>3D to 2D conversion</h3>
+<p>Added 3D to 2D and introduced <code>index_x</code>, <code>index_y</code> and <code>index_E</code> to identify the axis order of a 3D matrix.</p></div></div>
+<div class="change" id="update-2022-07-18-2"><div class="when"><a class="stamp" href="#update-2022-07-18-2" aria-label="Link to Known issue with the linecut slicer on 18 Jul 2022"><time datetime="2022-07-18">18 Jul 2022</time></a></div>
+<div class="what"><h3>Known issue with the linecut slicer</h3>
+<p>An experimental change to the slicer at higher rotation quality left horizontal and vertical linecuts with an unresolved out-of-range error.</p></div></div>
+<div class="change" id="update-2022-07-18"><div class="when"><a class="stamp" href="#update-2022-07-18" aria-label="Link to 2D STS viewer fix on 18 Jul 2022"><time datetime="2022-07-18">18 Jul 2022</time></a></div>
+<div class="what"><h3>2D STS viewer fix</h3>
+<p>Fixed a bug in the 2D STS smart viewer.</p></div></div>
+<div class="change" id="update-2022-07-15-3"><div class="when"><a class="stamp" href="#update-2022-07-15-3" aria-label="Link to Rotation quality on 15 Jul 2022"><time datetime="2022-07-15">15 Jul 2022</time></a></div>
+<div class="what"><h3>Rotation quality</h3>
+<p>Added a rotation quality setting to the smart 2D viewer and reformatted the code.</p></div></div>
+<div class="change" id="update-2022-07-15-2"><div class="when"><a class="stamp" href="#update-2022-07-15-2" aria-label="Link to Simultaneous rotation on 15 Jul 2022"><time datetime="2022-07-15">15 Jul 2022</time></a></div>
+<div class="what"><h3>Simultaneous rotation</h3>
+<p>Added simultaneous rotation to the smart 2D viewer. Converted Rotate All and dI/dV(x,y,E) to functions.</p></div></div>
+<div class="change" id="update-2022-07-15"><div class="when"><a class="stamp" href="#update-2022-07-15" aria-label="Link to Normalization and smoothing on 15 Jul 2022"><time datetime="2022-07-15">15 Jul 2022</time></a></div>
+<div class="what"><h3>Normalization and smoothing</h3>
+<p>Added normalization and smoothing to the smart 2D viewer.</p></div></div>
+<div class="change" id="update-2022-07-12-2"><div class="when"><a class="stamp" href="#update-2022-07-12-2" aria-label="Link to Waterfall display on 12 Jul 2022"><time datetime="2022-07-12">12 Jul 2022</time></a></div>
+<div class="what"><h3>Waterfall display</h3>
+<p>Added a waterfall plot that could be viewed alongside the 2D image.</p></div></div>
+<div class="change" id="update-2022-07-12"><div class="when"><a class="stamp" href="#update-2022-07-12" aria-label="Link to Horizontal and vertical slices on 12 Jul 2022"><time datetime="2022-07-12">12 Jul 2022</time></a></div>
+<div class="what"><h3>Horizontal and vertical slices</h3>
+<p>Added a slicer to the smart 2D viewer to show linecuts along x and y.</p></div></div>
+<div class="change" id="update-2022-07-10"><div class="when"><a class="stamp" href="#update-2022-07-10" aria-label="Link to Default zoom on 10 Jul 2022"><time datetime="2022-07-10">10 Jul 2022</time></a></div>
+<div class="what"><h3>Default zoom</h3>
+<p>Changed the default zoom setting.</p></div></div>
+<div class="change" id="update-2022-07-09"><div class="when"><a class="stamp" href="#update-2022-07-09" aria-label="Link to Igor Pro 9 template on 9 Jul 2022"><time datetime="2022-07-09">9 Jul 2022</time></a></div>
+<div class="what"><h3>Igor Pro 9 template</h3>
+<p>Adapted the experiment template for Igor Pro 9, revised the loading sequence and fixed bugs. Updated the KM package for Igor Pro 9.01.</p></div></div>
+<div class="change" id="update-2022-07-06"><div class="when"><a class="stamp" href="#update-2022-07-06" aria-label="Link to Matrix smoothing on 6 Jul 2022"><time datetime="2022-07-06">6 Jul 2022</time></a></div>
+<div class="what"><h3>Matrix smoothing</h3>
+<p>Added smoothing along both matrix axes and an option to smooth all matrices. Updated dI/dV(E,x,y) to recognize smoothed input by its name suffix.</p></div></div>
+<div class="change" id="update-2022-07-05"><div class="when"><a class="stamp" href="#update-2022-07-05" aria-label="Link to ASCII import fix on 5 Jul 2022"><time datetime="2022-07-05">5 Jul 2022</time></a></div>
+<div class="what"><h3>ASCII import fix</h3>
+<p>Fixed a bug in the <code>.asc</code> loader.</p></div></div>
+<div class="change" id="update-2022-06-24"><div class="when"><a class="stamp" href="#update-2022-06-24" aria-label="Link to Jump Cal on 24 Jun 2022"><time datetime="2022-06-24">24 Jun 2022</time></a></div>
+<div class="what"><h3>Jump Cal</h3>
+<p>Added Jump Cal to calculate the number of steps needed to cover a specified distance. Set the default magnification to 175%.</p></div></div>
+<div class="change" id="update-2022-06-02"><div class="when"><a class="stamp" href="#update-2022-06-02" aria-label="Link to Peak tracking and grid maps on 2 Jun 2022"><time datetime="2022-06-02">2 Jun 2022</time></a></div>
+<div class="what"><h3>Peak tracking and grid maps</h3>
+<ul>
+<li>Reorganized the panel and added 2D to 1D for converting a matrix to a wave.</li>
+<li>Added PeakvsGate and PeakvsGrid to use the fourth derivative to track peaks against gate voltage and map their distribution across a grid.</li>
+</ul></div></div>
+<div class="change" id="update-2022-06-01"><div class="when"><a class="stamp" href="#update-2022-06-01" aria-label="Link to ASCII import and QPI data on 1 Jun 2022"><time datetime="2022-06-01">1 Jun 2022</time></a></div>
+<div class="what"><h3>ASCII import and QPI data</h3>
+<p>Added <code>.asc</code> import, unlocked <code>analysis.ipf</code> and corrected 2D STS handling of dI/dV(x,y,E) data for QPI.</p></div></div>
+<div class="change" id="update-2022-05-27"><div class="when"><a class="stamp" href="#update-2022-05-27" aria-label="Link to Topography colors on 27 May 2022"><time datetime="2022-05-27">27 May 2022</time></a></div>
+<div class="what"><h3>Topography colors</h3>
+<p>Added Data Plotter 2 to apply the Mud color table to topographs.</p></div></div>
+<div class="change" id="update-2022-04-04"><div class="when"><a class="stamp" href="#update-2022-04-04" aria-label="Link to Linecuts and Fixjump on 4 Apr 2022"><time datetime="2022-04-04">4 Apr 2022</time></a></div>
+<div class="what"><h3>Linecuts and Fixjump</h3>
+<ul>
+<li>Updated the linecut and Fixjump tools.</li>
+<li>The original log dates this entry to 2022 but places it between two April 2023 entries.</li>
+</ul></div></div>
+<div class="change" id="update-2022-02-01"><div class="when"><a class="stamp" href="#update-2022-02-01" aria-label="Link to Topography leveling on 1 Feb 2022"><time datetime="2022-02-01">1 Feb 2022</time></a></div>
+<div class="what"><h3>Topography leveling</h3>
+<p>Added Slope TPG to flatten topographs by subtracting the slope.</p></div></div>
+</div></section>
+<section class="period" id="year-2021"><h2>2021 · First log entry <span>1</span></h2>
+<div class="changes">
+<div class="change" id="update-2021-09-17"><div class="when"><a class="stamp" href="#update-2021-09-17" aria-label="Link to Nanonis gap maps on 17 Sep 2021"><time datetime="2021-09-17">17 Sep 2021</time></a></div>
+<div class="what"><h3>Nanonis gap maps</h3>
+<p>Adapted 2D STS and Gap Distribution for Nanonis data. The original workflow used the KM package to export a <code>.3ds</code> grid and required the matrix to be named <code>mat3d</code>.</p></div></div>
+</div></section>
+<section class="period" id="year-2016"><h2>2016 · Origins <span>1</span></h2>
+<div class="changes">
+<div class="change" id="update-2016-04-15"><div class="when"><a class="stamp" href="#update-2016-04-15" aria-label="Link to The first Igor procedures on 15 Apr 2016"><time datetime="2016-04-15">15 Apr 2016</time></a></div>
+<div class="what"><h3>The first Igor procedures</h3>
+<p>Development of the Igor procedures that would become Kong Panel began on 15 April 2016. The first surviving update entry dates to 17 September 2021.</p></div></div>
+</div></section></div>
+<section id="sources"><h2>About this history</h2><p>The original <code>KP update log.rtf</code> records the project’s start on 15 April 2016. Its 184 dated entries run from 17 September 2021 to 8 June 2025. Separate updates on the same day are retained. The early notes describe the software as it worked at the time.</p>
+<p>The May 2024 entries for 9.03.01 through 9.03.04 use the year in the entry headings. Their embedded version labels say 2023. The surviving log skips from 9.04.06 to 9.04.10.</p>
+<p>The 2026 entries draw on the dated Kong Panel notes, the archived changelog, the preview notes and 44 commits from the earlier repository. The log groups related documentation commits by day and lists the color table fix under its merge date. The file lists identify Igor procedures and tests changed in those commits.</p>
+<p>The original 9.04.42 package and the web manual build share the analysis code dated 27 December 2026. The research preview and review build were development versions.</p>
+<p><a download href="rqScope-update-log.rtf">Download the edited update log (RTF)</a> · <a href="https://github.com/LKong92/rqScope/blob/main/docs/CHANGELOG.md">Read on GitHub</a></p></section><div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
 <footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
 <nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>

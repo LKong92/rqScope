@@ -1,0 +1,799 @@
+{\rtf1\ansi\ansicpg1252\deff0\uc1
+{\fonttbl{\f0\fswiss\fcharset0 Arial;}{\f1\fmodern\fcharset0 Courier New;}}
+{\colortbl;\red16\green43\blue66;\red6\green107\blue108;
+\red36\green56\blue73;\red69\green94\blue109;\red180\green210\blue212;}
+\paperw11906\paperh16838\margl1250\margr1250\margt1080\margb1080
+
+{\pard\plain\widctlpar\f0\sl264\slmult1\keepn\b\fs54\cf1\sa180 rqScope update log\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\fs23\cf3\sa100 Work on the Igor procedures began in April 2016. The control panel took the name Kong Panel in November 2023 and became rqScope in December 2026.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keepn\fs22\b\cf2\sb120\sa60 Sources\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\fs20\cf4\sa70 The original {\f1\cf2 KP update log.rtf} records the project\u8217?s start on 15 April 2016. Its 184 dated entries run from 17 September 2021 to 8 June 2025. Separate updates on the same day are retained. The early notes describe the software as it worked at the time.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\fs20\cf4\sa70 The May 2024 entries for 9.03.01 through 9.03.04 use the year in the entry headings. Their embedded version labels say 2023. The surviving log skips from 9.04.06 to 9.04.10.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\fs20\cf4\sa70 The 2026 entries draw on the dated Kong Panel notes, the archived changelog, the preview notes and 44 commits from the earlier repository. The log groups related documentation commits by day and lists the color table fix under its merge date. The file lists identify Igor procedures and tests changed in those commits.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\fs20\cf4\sa70 The original 9.04.42 package and the web manual build share the analysis code dated 27 December 2026. The research preview and review build were development versions.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2026 \u183? rqScope\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-28  \u183?  9.04.42-web  \u183?  Manual build\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Direct access to the web manual\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab In the web manual build, {\b About rqScope \u8594? Documentation} opens the online manual directly. The original 9.04.42 package opens the GitHub docs folder. Choose {\b Online manual} there to reach the same site.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The web manual package includes an offline copy of the manual. The interactive panel map connects controls to their procedures. Search covers workflows, instrument guides, the panel guide and the function book.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab The analysis routines are identical in both packages.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Load_rqScope.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.42\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Compact panel and linked C4 calibration\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The six-column panel now opens on the right at 1,104 \u215? 830 logical points. It retains the five tabs, 431 control IDs and 420 callback bindings.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b Launch Linecut} places the cut beside the 3D viewer on the same screen. Move the cursors on the original map to adjust {\b 2Point} and {\b Circular} paths. For {\b FreeHand}, draw the path and click {\b Go}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b Correct Amp} overlays the moving-window and calibrated lock-in distributions for each direction on common axes with 80 shared bins. The two amplitude maps share adjustable color limits.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Each plot reports its effective angle and scale factor. {\b Gain} is the mean of the two factors, applied once to each amplitude map.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Editing W or either Q vector in {\b C4 Lckin/Ftd} refreshes the linked calibration. {\b Offset (\u176?)} rotates both sampling directions while preserving the selected vectors and periods. The standalone {\b Cr} window accepts a QA angle.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  Smart_3D_Viewer_New.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.41\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 C4 peak calibration and signed contrast\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b Correct Amp} began using each selected vector\u8217?s own angle and period, accounting for pixel spacing. Calibration skips invalid and flat windows, keeps usable edge windows and uses finite samples for the lock-in means and histogram ranges. Recheck earlier C4 calibrations.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Signed contrast in C4 and C6 lock-in and calibration views now uses symmetric limits from the largest finite magnitude in each map. Blue indicates negative values, white zero and red positive values.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Removed the old cursor callback when switching from {\b 2Point} to {\b Circular} to prevent an out-of-range FFT access.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  rqScope_C6.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  Smart_3D_Viewer_New.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.40\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Linked maps, circular linecuts and drift correction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b Multi-map} linked g, I, T, Z, signed R, \u961? and L maps and their FFTs to the viewer bias. Older grids without an L cube use the displayed g and I layers.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Aligned the 2D profiles with the image and separated the 3D linecuts from their transforms. Fixed circular paths that overwrote an interior spectrum when the path and bias counts differed. Re-extract affected cuts from the original grid.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Both Lawler\u8211?Fujita windows opened on {\b Results} with intermediate data in separate tabs. C4 retained the selected Q and {\b Cond B}, handled conjugate peak pairs and preserved source NaNs. C6 checked vector units and sampling limits.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Separated the two sets of lattice contour controls and corrected the Fe Y trace.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 FFT.ipf  \u183?  Kong_Igor_panel.ipf  \u183?  Lattice Segregation.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  rqScope_C6.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  Smart_3D_Viewer_New.ipf  \u183?  SmartDisplay.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.39\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Independent sixfold analysis\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\b Launch C6} beside {\b Launch C4}. Select A and B to determine C or measure a third peak to constrain all three directions. Editing QC redistributes the change between QA and QB.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added C6 Fourier filtering, lock-in, amplitude correction, drift correction for images and stacks, tensor maps, shear, C6 and D6 averages and six mirror axes. C6 keeps its own vectors and output waves.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Added 24 controls while retaining all 407 existing control IDs and 396 callback bindings.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  rqScope_C6.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.38\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Faster lock-in and Fourier displays\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Grouped redraws on launch and when W or Q changes. The scale bar stays visible as the reference circle updates.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Applied Gaussian weights in parallel for two lock-in channels and three Fourier filters. The full-resolution FFT display reuses interpolation weights.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 FFT.ipf  \u183?  Kong_Igor_panel.ipf  \u183?  Lattice Segregation.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  SmartDisplay.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.37\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Bias interpolation within each gate trace\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Restricted {\b Fix Gate Leak} to one-dimensional Keys cubic interpolation along bias within each row. Each output row stays at its original gate voltage.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Rebuild 2D maps corrected in 9.04.35 or 9.04.36 if row correspondence matters. The individual {\f1\cf2 crt_} spectra were unaffected.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.36\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Parallel Lawler\u8211?Fujita processing\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Parallelized all five Gaussian weighting operations, removal of padding and threshold corrections to the phase. Tracking the next free position in each row accelerated phase unwrapping.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Kept the phase thresholds, four inverse updates and bicubic sampling unchanged.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.35\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Inverse mapping and bicubic sampling\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Changed {\f1\cf2 LF} and {\f1\cf2 LFt} to use four fixed-point updates and a single bicubic interpolation per output pixel. The displacement convention and output endpoints stayed the same.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Rotation, shear and zero-bias correction adopted the same sampler with their own inverse geometry. Sparse lattice segregation retained Voronoi interpolation.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  Shear Correction for C4.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.34  \u183?  Review build\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Gaussian widths and fit labels\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The review build displayed W as the reference diameter and W/\u960? as the real-space FWHM in the interactive drift correction and combined lock-in windows.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The empirical SC and SC\u8211?SC fit dialogs identified the real-numerator model. The SC\u8211?SC dialog marked fixed gaps and the initial temperature. The separate {\f1\cf2 DyneS} function retained the complex numerator.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Selected Analysis Log events began recording width and model information without changing the arguments in suggested commands.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 FFT.ipf  \u183?  Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  test_width_log.itx  \u183?  Smart_3D_Viewer_New.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.33\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Junction models, band readouts and color limits\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated P(E) to use the analytic DC impedance and pair phase correlator. Temperature sweeps stopped at the specified endpoint. The dynamical Coulomb blockade calculation grouped the sum by energy difference.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected the starting signs of retarded self-energies in Haldane, QWZ and FeSC. Separated the two Chern readouts and preserved the active band maps during a QWZ sweep.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Realigned the matrix color controls and set the initial \u963? to 3 in blank templates. Capture targets the requested image. Fitted values persist and each slider preserves the other manual limit.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  KP_GlobalState.ipf  \u183?  Load_rqScope.ipf  \u183?  ModelingTunneling.ipf  \u183?  Models.ipf  \u183?  Pierre's Template.ipf  \u183?  test_color_limits.itx  \u183?  test_junction.itx  \u183?  SmartDisplay.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.32\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Pairing symmetry and slab spectra\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab In Qi\u8211?Hughes\u8211?Zhang calculations, the three odd-parity choices use a triplet with spin projection zero and d parallel to z in bulk and slab. The five even-parity choices remain singlets.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Slab spectra and layer weights follow the selected pairing. LDOS and eigenstate averages use squared magnitudes and count each momentum once. Corrected strip selection, scripted parameters and the sign of spectral intensities.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated RCSJ phase integration to double precision, corrected the reverse sweep endpoint and preserved the selected drive current. Resolved a dSC naming conflict.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Shortened panel buttons, adjusted the FFT filter row and corrected labels and momentum units while keeping the same control IDs and callbacks.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  ModelingTunneling.ipf  \u183?  Models.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.31  \u183?  Research preview\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Analysis history preview\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab A research preview explored saving selected results and replaying layer means and two-window gap maps. This experimental workflow was separate from the standard Analysis Log. Development of 9.04.32 continued from 9.04.30.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.30\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Six-column control panel\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Grouped 259 fixed controls into 44 sections across Workspace, Spectroscopy, Matrices, Fourier analysis, Imaging and plots, and Models. Kept the five tabs, all 407 control IDs and 396 callback bindings.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Aligned the 2D cross sections with the image axes and separated the 3D image, spectrum and controls. Reorganized FFT, Point Reader, curvature and legacy panels.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Prevented extra controls from appearing during startup and tab changes.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  Pierre's Template.ipf  \u183?  Smart_3D_Viewer_New.ipf  \u183?  SmartDisplay.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.29\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Analysis Log in each experiment\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\b rqScope \u8594? Analysis Log}. Standard records events silently. Detailed also records frequent changes such as slider movements. Off stops recording and preserves existing entries.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a view of the latest 1,000 events, comparison by procedure and stage, suggested commands and full CSV export. Selected records include input waves, axis information, GapMap pixel counts and layer endpoints.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Saving the PXP preserves the log and recording level.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 FFT.ipf  \u183?  General_Simu.ipf  \u183?  Kong_Igor_panel.ipf  \u183?  KP_GlobalState.ipf  \u183?  KP_NanonisLoaders.ipf  \u183?  Lattice Segregation.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  Map_the_phase_difference_between_two_image.ipf  \u183?  MatrixCalculation.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  ModelingTunneling.ipf  \u183?  Models.ipf  \u183?  Moire_STM_Topography_Simulator.ipf  \u183?  MultipeakforLinecut.ipf  \u183?  OmicronMatrixLoader.ipf  \u183?  Pierre's Template.ipf  \u183?  PR_QPI.ipf  \u183?  Procedure.ipf  \u183?  test_analysis_log.itx  \u183?  Shear Correction for C4.ipf  \u183?  Smart_3D_Viewer_New.ipf  \u183?  SmartDisplay.ipf  \u183?  Symmetrization.ipf  \u183?  Triangle Lattice_Graphene_like.ipf  \u183?  UNISOKU3dscutextract.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-27  \u183?  9.04.28\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Gap map diagnostics for each pixel\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Isolated temporary spectra and fit coefficients and fixed a repeated cleanup step that could interrupt GapMap. All five modes leave all-zero spectra and spectra without finite samples as {\f1\cf2 NaN} in the map.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 _Gap_QC} to identify each pixel\u8217?s estimate and {\f1\cf2 _Gap_fit} to record input conditions, fit errors, termination codes and Gaussian parameters.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Skipped the automatic histogram fit for incomplete, constant or undersized maps.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  test_gapmap.itx  \u183?  Smart_3D_Viewer_New.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.27\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Layer means, FFT axes and Y normalization\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b It3/2} and {\b Sum(E)} now include both endpoints and count finite samples at each pixel. The output keeps the spatial scales and units. {\f1\cf2 SumlayerFFT3D} accepts either endpoint order and numeric layer labels.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected Fourier bins for grids with energy along dimension 0 or 1. FFT stacks retain the energy axis, use reciprocal spatial units and report phase in radians.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab {\b Norm Matrix \u8594? along Y} checks every column before changing the matrix, preserves earlier backups and clears the unit of normalized values.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  test_means.itx  \u183?  Smart_3D_Viewer_New.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.26\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Batch sizes, peak alignment and final spectra\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b Max in Batch} began measuring the final spectrum. {\b Individual Shift} and {\f1\cf2 autoclbzero2} preserve the x unit and accept explicit point limits.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Numbered-wave operations count consecutive waves in the active folder. Normalization checks divisors and promotes integer targets to double precision. Cropping validates every matrix before the first cut.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Corrected temperature and gate file counts, gate stacking, the final layer scale of rotated maps, and the matrix and temperature selection in reference fits.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 FFT.ipf  \u183?  Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  Pierre's Template.ipf  \u183?  test_file_name.itx  \u183?  UNISOKU3dscutextract.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.25\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Spectrum groups and line-scan endpoints\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated {\f1\cf2 summul2} to include both endpoints and inherit the first selected spectrum\u8217?s units and scaling. {\b AverSlice (R9)} reads exactly the requested group. Short final groups use the actual count.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Added range, count and unit checks for group means and display. Corrected {\f1\cf2 interpsts} and {\f1\cf2 interpsts00} to include the last spectrum and stop at the final pair.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  test_linescan.itx  \u183?  test_summul2.itx}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.24\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Phase-referenced QPI and batch means\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Restored the full Fourier grid with one DC and one Nyquist bin per line in PR-QPI modes 2 and 4. Modes 3 and 4 use the full opposite-bias reference modulus and return {\f1\cf2 NaN} for a zero reference.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Mode 4 averages periodic quarter turns around zero frequency on a square grid with equal spacing. The default calculation and four menu positions stayed unchanged.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Updated {\f1\cf2 summul} to average both endpoints inclusively and check lengths, scales and units before replacing the result.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  PR_QPI.ipf  \u183?  test_prqpi.itx}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.23\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Opposite-bias pairing and missing layers\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Paired measured opposite biases on any dimension, including numeric labels on multi-segment sweeps. Missing partners leave Z, signed R and \u961? undefined. L uses the current layer alone.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab All four PR-QPI modes accepted uniform sweeps with zero between opposite samples. The viewer averaged finite pixels and preserved missing layers in Fourier previews.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Added 25 synthetic tests for map values, scales, units, repeatability and input preservation.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Load_rqScope.ipf  \u183?  PR_QPI.ipf  \u183?  test_grid_maps.ipf  \u183?  Smart_3D_Viewer_New.ipf  \u183?  SmartDisplay.ipf  \u183?  UNISOKU3dscutextract.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.22\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Channel calibration and repeat grid imports\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab {\b Auto GridMp} preserved existing results by assigning a common prefix to all seven new waves on a name collision. Added {\f1\cf2 KP_ImportGridMaps} for scripted imports without a viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Nanonis conversion began reading channel scales from the header. Imports now find the raw waves even when Igor adds a folder suffix. Incomplete channel sets remain available for inspection.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Corrected handling of filenames containing {\f1\cf2 _G}, signed R labels and units on derived maps.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  KP_NanonisLoaders.ipf  \u183?  Load_rqScope.ipf  \u183?  Smart_3D_Viewer_New.ipf  \u183?  UNISOKU3dscutextract.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-26  \u183?  9.04.21\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Rectangular grids and the first spectrum\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Restored the topograph and surviving spectral channels in file order from Nanonis {\f1\cf2 .3ds} files. Preserved the forward and backward means and differences.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Corrected site indexing for rectangular grids and single rows. The 3D viewer selects the whole field before computing the initial spectrum.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  KP_NanonisLoaders.ipf  \u183?  Load_rqScope.ipf  \u183?  test_grid.ipf  \u183?  Smart_3D_Viewer_New.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-25  \u183?  9.04.20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Drift correction coordinates and strain boundaries\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Changed Lawler\u8211?Fujita registration of measured points to {\f1\cf2 r \u8722? u(r)} while retaining the displacement signs. Regenerate older {\f1\cf2 xx_} and {\f1\cf2 yy_} coordinate waves before correcting more data.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Applied the same coordinate map to every slice of an XYZ stack and preserved input endpoints on denser grids.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Retained signed strain derivatives, added one-sided estimates at boundaries and marked unavailable values with {\f1\cf2 NaN}. Corrected the YY prompt and LF parameter storage.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_rqScope.ipf  \u183?  test_lf.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-12-25  \u183?  9.04.19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Kong Panel becomes rqScope\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Renamed the package {\b rqScope} and added an About window, software citation metadata, the {\f1\cf2 Load_rqScope} include and the {\f1\cf2 rqScope()} command.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Preserved the Kong Panel loaders, existing procedure names, control IDs, startup objects and color tables. Updated the 3D viewer to target the named slice and spectrum windows.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Removed fixed acquisition conditions from automatic linecut labels and supplied a self-contained rqScope template.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  KongPanel.ipf  \u183?  KP_ColorTables.ipf  \u183?  KP_GlobalState.ipf  \u183?  KP_NanonisLoaders.ipf  \u183?  Load_KongPanel.ipf  \u183?  Load_rqScope.ipf  \u183?  rqScope_Legacy.ipf  \u183?  Smart_3D_Viewer_New.ipf  \u183?  UNISOKU3dscutextract.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2026 \u183? Kong Panel\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-11-20  \u183?  9.04.18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Native OMICRON MATRIX import\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an Igor Pro 9 loader for voltage grids, folders of Z topographs and independent voltage spectra. It reads MATRIX parameter chains directly and runs without Python.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added calibrated axes, units, channel and source tables, trace and retrace direction and reports of incomplete acquisitions. Preserved earlier {\f1\cf2 File_Name} lists when importing topographs.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Included the MATRIX guide and an updated self-contained experiment.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  OmicronMatrixLoader.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-08-04  \u183?  9.04.17\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive moir\u233? topographs\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\b Moir\u233? STM} to General Simu. Each layer could be square, honeycomb, triangular or kagome with independent lattice settings.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Linked the real-space image and FFT to controls for sampling, field of view, twist, orientation, atomic width, stacking contrast and moir\u233? amplitude. Annotated the expected lattice and moir\u233? peaks.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 Kong_Igor_panel.ipf  \u183?  Moire_STM_Topography_Simulator.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-05-22\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Color table lookup\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Merged the 21 May fix for {\f1\cf2 KP_ColorTables}. The loader also checked the folder containing the procedure and verified that the color table file existed before loading it.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 KP_ColorTables.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-05-20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Self-contained Kong Panel template\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a ready-to-use PXP template alongside the source installation. Revised the manual\u8217?s examples for Hamiltonian tools and physical constants, updated the Kong Panel lettering and simplified navigation from the README.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-05-19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 GitHub documentation and startup state\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Published the Kong Panel source package and launched the GitHub Pages manual. Added documentation for physical constants and Hamiltonian utilities.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3\keepn {\cf2\u8226?}\tab Restored template settings in source installations, including the graph, color and popup state. The startup guide documented 29 numeric globals and nine strings. Corrected initialization of constants for Igor compilation.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\sb20\sa40\fs18\cf4 {\b Files}   {\f1 FFT.ipf  \u183?  General_Simu.ipf  \u183?  Kong_Igor_panel.ipf  \u183?  KongPanel.ipf  \u183?  KP_ColorTables.ipf  \u183?  KP_GlobalState.ipf  \u183?  KP_NanonisLoaders.ipf  \u183?  Lattice Segregation.ipf  \u183?  Lawler-Fujita Drift Correction.ipf  \u183?  Load_KongPanel.ipf  \u183?  Map_the_phase_difference_between_two_image.ipf  \u183?  MatrixCalculation.ipf  \u183?  Miscellaneous_Codes.ipf  \u183?  ModelingTunneling.ipf  \u183?  Models.ipf  \u183?  MultipeakforLinecut.ipf  \u183?  Pierre's Template.ipf  \u183?  PR_QPI.ipf  \u183?  Procedure.ipf  \u183?  Shear Correction for C4.ipf  \u183?  Smart_3D_Viewer_New.ipf  \u183?  SmartDisplay.ipf  \u183?  Symmetrization.ipf  \u183?  transfergraph.ipf  \u183?  Triangle Lattice_Graphene_like.ipf  \u183?  UNISOKU3dscutextract.ipf}\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2026-05-18  \u183?  9.04.16\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Kong Panel source distribution\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Organized the template procedures as Igor source files. The {\f1\cf2 Load_KongPanel} loader compiled the panel actions before opening the controls. The panel file could also load its required procedures directly.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Integrated Nanonis {\f1\cf2 .3ds}, {\f1\cf2 .sxm} and {\f1\cf2 .nsp} loading into {\f1\cf2 KP_NanonisLoaders} for linecuts, grids and topographs. These workflows no longer required the external KM package at runtime.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2025 \u183? Junction models\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2025-06-08  \u183?  9.04.15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 P(E) simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a simulator based on P(E) theory and corrected bugs in a follow-up revision.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2025-05-22  \u183?  9.04.14\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 RCSJ simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a simulator for the resistively and capacitively shunted junction (RCSJ) model.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2025-05-19  \u183?  9.04.13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Tip height experiments and physical constants\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the Tip Height Experiment controls to correct dI/dV curves for a voltage divider and assemble the corrected spectra into a linecut.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added tools to match waves to a reference grid and build linecuts from spectra with different sampling intervals.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 diffeall} to differentiate batches of I\u8211?V curves and {\f1\cf2 Gridtolinecut} to collect the dI/dV spectra from a 3D grid into a linecut.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Defined eight global quantities in SI units, including the conductance scale {\f1\cf2 G0} (e\u178?/h), alongside {\f1\cf2 q0}, {\f1\cf2 h}, {\f1\cf2 muB}, {\f1\cf2 kB}, {\f1\cf2 eV}, {\f1\cf2 meV} and {\f1\cf2 m0}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2024 \u183? Strain and lattices\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-11-27  \u183?  9.04.12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice overlays\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added honeycomb, triangular and square lattice overlays and retired the earlier line-drawing mode.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The new overlay routines were {\f1\cf2 Fitimagehoneycombc()}, {\f1\cf2 Fitimagetriangularc()} and {\f1\cf2 Fitimagesquarec()}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The version label and subsequent changelog give 27 November. The original entry heading reads 25 November.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-11-25  \u183?  9.04.11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Honeycomb lattice simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a dedicated honeycomb lattice simulator.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-11-23  \u183?  9.04.10\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Twisted graphene lattices\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added lattice simulations for twisted bilayer and trilayer graphene (TBG and TTG). The {\f1\cf2 CreateTriangularLatticeCoordinates} function calculated honeycomb site positions.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-30  \u183?  9.04.06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 L map\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the L map tool.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-14  \u183?  9.04.05\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 QPI simulator orientation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Rotated the simulated Fermi surface and correlation map by 45\u176?.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-08  \u183?  9.04.04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 FFT symmetry controls in Smart 3D\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a choice of FFT symmetrization modes to the Smart 3D viewer and fixed its window close button.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-07  \u183?  9.04.03\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Arbitrary linecuts in Smart 3D\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the Smart 3D viewer\u8217?s tool for extracting linecuts along arbitrary paths.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-07  \u183?  9.04.02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Symmetrization\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a symmetrization option.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-04  \u183?  9.04.01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Igor Pro 9.04 support and image detrending\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Adapted the template for Igor Pro 9.04.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Introduced 1D fitting for image detrending. A follow-up revision offered both 1D and 2D fits in the Graph controls.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected the QPI estimator label from KF/G to \u955? (a\u8320?).\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-07-01  \u183?  9.03.06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Batch thermal convolution\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended temperature convolution to batches of spectra with {\f1\cf2 convall}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-06-27  \u183?  9.03.05\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Manual peak editing in Multipack 1D\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a button and the {\f1\cf2 manualvalue_1Dextrac} command to edit extracted peaks. Separate lists held left and right peaks in order of increasing absolute energy.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab A blank entry marked a missing peak as NaN. A zero left the original value unchanged.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-05-12  \u183?  9.03.04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Two-gap PDM simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the {\f1\cf2 DyneS(a,delta,width)} function and a 2D PDM simulator with two gaps. Later revisions included fixes and worked examples.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-05-10  \u183?  9.03.03\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 General Simu and regional image averages\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the General Simu section and made thermal convolution available for any 1D curve through {\f1\cf2 convolvetemp}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 ave_inmarque} to the marquee menu to average the selected area while excluding NaN values.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-05-09  \u183?  9.03.02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Q refinement from phase gradients\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Refine Q to map the median phase gradient over trial Q positions. Users could refine the search, fit the center with a 2D Gaussian and save the result to Qa or Qb.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Get Q to the main panel and a choice of global or newly fitted Q vectors for Lawler\u8211?Fujita correction.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed bugs in {\f1\cf2 Frommarqueegetsubmatrixs} when extracting a selected region.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-05-04  \u183?  9.03.01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Nanoscale strain analysis\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added strain tensor calculations along arbitrary axes using the displacement field from a 2D Lawler\u8211?Fujita correction. The workflow required running Launch and the 2D correction first.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected the x and y spacings used in partial derivatives and fixed the angle indicator.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-05-03  \u183?  9.02.21\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice directions and strain colors\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 Drawarrow} to draw the x/y and a/b axes on a graph. FFT Engineering stored the lattice angle in degrees as {\f1\cf2 theta_lattice}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the {\f1\cf2 dvg_BCstrain} color table.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The entry heading gives 3 May. The embedded version label gives 2 May.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-05-01  \u183?  9.02.20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Shared scale for 2D lock-in amplitudes\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Changed {\f1\cf2 Correct2Dlockinamp} to use the average of the directional scale factors when converting relative lock-in amplitudes to absolute values.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-04-28  \u183?  9.02.19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Monolayer FeSe gap surface\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 oneUCFeSegapsimu} to plot the gap function of single-unit-cell FeSe as a 3D surface in Gizmo.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-04-10  \u183?  9.02.18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Density waves in NbSe\u8322?\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 simuCDWc} to simulate charge and pair density waves (CDW and PDW) in NbSe\u8322?. Follow-up revisions adjusted the default inputs and added three color tables.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-04-09  \u183?  9.02.17\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Moir\u233? wavelength\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a calculation of the moir\u233? wavelength for twisted heterostructures with triangular lattices.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-04-09  \u183?  9.02.16\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 FFT stripe simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 FFTstripesimulationc} and fixed the lookup of 2D wave names in child graphs.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-02-02  \u183?  9.02.15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Simulation viewer and child graphs\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a dedicated viewer for simulated 3D waves and a way to retrieve the name of a 2D wave from a child graph.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-02-02  \u183?  9.02.14\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Two-band model for iron-based superconductors\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a tight-binding model with a hole band at \u915? and an electron band at M. A single panel simulated the spectral function, QPI and local density of states in the normal and superconducting states.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected coherence factor assignments and added preset parameters.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-29  \u183?  9.02.13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Vortex pairs and cyclic color scales\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a vortex\u8211?antivortex pair simulator with controls for the sign and magnitude of vorticity, phase shifts and shape.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 cyclecolorwave(c,index)} to repeat a selected color sequence for two or more cycles.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-27  \u183?  9.02.12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Vector field plots\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added vector field plotting and a function for reducing a matrix to a coarser grid.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-24  \u183?  9.02.11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Incommensurate order\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an adjustable incommensurate wave vector to the multi-order simulator.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-24  \u183?  9.02.10\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice mismatch after shear\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the \u949? button and {\f1\cf2 cal_strainbyshear} to calculate lattice mismatch at any angle between the lattice and the shear axis.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-22  \u183?  9.02.09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive correction while moving Q\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added optional Lawler\u8211?Fujita correction as users moved Q in the lock-in and Fourier controls.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed Get A and Get B in FFT Engineering by identifying the 2D wave on the front graph. Added {\f1\cf2 Rotxy} for rotating coordinates through an arbitrary angle.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-20  \u183?  9.02.08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Color tables\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added two color tables.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-10  \u183?  9.02.07\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Local twist angles in TTG\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a moving-window method to map twist angles in twisted trilayer graphene (TTG).\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2024-01-03  \u183?  9.02.06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 QPI range estimation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a QPI range estimator to FFT Engineering.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2023 \u183? First Kong Panel versions\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-12-03  \u183?  9.02.05\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Integration along a 3D wave axis\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a tool to sum a 3D wave along one axis. Summing the energy layers of an FFT grid produced a single 2D map of its scattering vectors.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-12-03  \u183?  9.02.04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Phase-referenced QPI\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the {\f1\cf2 PR_QPI} procedure and a PR-QPI button in FFT Engineering to investigate the relative sign of the superconducting order parameter at a selected scattering vector. The initial default was mode 1.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added helpers for setting symmetric limits on a diverging color scale, extending a real image\u8217?s half-spectrum to a full FFT map and applying fourfold symmetry with {\f1\cf2 C4sym}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-26  \u183?  9.02.03\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 One- and two-Q PDW linecuts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended the PDW linecut simulator to 1Q and 2Q order and added an inelastic scattering term linear in energy.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 sum2dlinecut} to integrate a 2D dataset along one dimension and return a spectrum.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-24  \u183?  9.02.02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Multicomponent lattice simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added simulations of square and triangular lattices with multiple ordering vectors.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-15  \u183?  9.02.01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Moving-window calibration for 2D lock-in maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a moving-window measurement along image profiles for a selected Q. The mean absolute amplitude provided a reference for scaling the relative 2D lock-in result.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an image viewer accessible through {\f1\cf2 d()}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-13  \u183?  9.01.03\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Topological defects\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the topological defect tool.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-13  \u183?  9.01.02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Procedure organization\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Consolidated procedure windows into one document and grouped the legacy template routines separately from miscellaneous procedures.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-13  \u183?  9.01.01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Kong Panel and the first version number\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Redesigned the control panel and named it Kong Panel. Introduced three-part version numbers for the Igor Pro generation, major updates and individual revisions.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a calculation of pair density wave (PDW) polarization.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2023 \u183? September to November\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Iron-based superconductor Fermi surface\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a three-band tight-binding simulation of the Fermi surface of iron-based superconductors.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Topological defects\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the Topological defect tool.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Cyclic color tables\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added two {\f1\cf2 Cyclic_dvg} palettes to the color table collection.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Phase differences at lattice jumps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added FixBnd to remove artifacts that appeared when the moving window crossed a lattice phase jump while comparing two images. The correction preserved the original phase-difference algorithm.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Combined lock-in and FFT filtering\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Combined 2D lock-in analysis and filtering in Lckin/Ftd. Users could fine-tune Q vectors, save them as GlobalQA and GlobalQB, and choose saved or fitted vectors at startup.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Aligned FFT peak searches in Launch with the threefold padding used during processing. Added FFT interpolation and updated MultiM in the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Unified drift correction display\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Grouped the Lawler\u8211?Fujita drift correction plots into subwindows of one graph. Removed {\f1\cf2 LF2()} and its companion routines.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Drift correction for 3D grids\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added separate 2D and 3D Lawler\u8211?Fujita controls. The 3D workflow used the corrected XX and YY coordinates from a 2D reference, typically the matching topograph.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Restored the selected-area FFT option that had disappeared after its October introduction.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 ZRRho map range\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed the map range and added a dedicated ZRRho button.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 QHZ pairing symmetries and normal bands\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected the conversion between k\u183?p and periodic forms of the QWZ and QHZ models and the complex pairing term in the Bogoliubov\u8211?de Gennes equation.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Expanded the gap options to s, s+is, p+ip, s\u177?, d(x\u178?\u8722?y\u178?), d(xy), p\u8339? and p\u7527?. The slab calculation used complex Hamiltonians for s+is, d(xy) and p\u7527?.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a matching normal-state QWZ band plot to the QHZ 3D view.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-11-01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Layer-resolved QHZ spectral weight\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a layer-weighted spectral function for QHZ slab bands. The result could be renamed and updated automatically when model parameters changed.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-31\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 QHZ local density of states\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added band-resolved local density of states (LDOS) by eigenvector index and total LDOS by energy. Corrected the calculation range, parallelized spectral weighting and added edge-mode controls.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added tools to merge rows or columns, sort eigenvectors by eigenvalue, map wavefunctions and LDOS, and reflect a matrix along Y.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-29\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 QHZ slab bands\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added slab calculations for the QHZ model and cursor interaction for bulk bands. Added helpers to build diagonal, superdiagonal and subdiagonal matrices.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-28\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Qi\u8211?Hughes\u8211?Zhang model\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the QHZ model for a two-dimensional Chern insulator coupled to a superconductor. Interactive bands covered \u915?\u8211?X and \u915?\u8211?M. Berry phase and Chern number calculations were limited to selected paths in parameter space.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-28\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Qi\u8211?Wu\u8211?Zhang model\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the QWZ model for a two-dimensional Chern insulator and a square-lattice Chern number calculation with a half-open counting range.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-25\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Topograph and spectrum extraction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Extr. topo to collect topographs from Nanonis {\f1\cf2 .sxm} files loaded through KM. Added the p button to extract a single spectrum in the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-23\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Graphene Landau levels\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the Landau level calculation for monolayer graphene.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Fukui Berry curvature calculation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 HaldaneBCFukui()} and corrected the Haldane Chern number sum to exclude the upper endpoint on both axes.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Haldane Chern number\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Improved Haldane model performance and added {\f1\cf2 ChernN_haldane()}. Added {\f1\cf2 ShrinkDigit()} to limit values to a chosen number of significant digits.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Haldane model and Berry curvature\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the Haldane model and a Berry curvature calculation in Igor Pro. Fixed {\f1\cf2 automatrixC()} and {\f1\cf2 automatrixT()} for 2 \u215? 2 Hamiltonians built from a single Pauli matrix.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-17\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Odd-sized FFT inputs\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Removed the even-size requirement from the Y-direction filter for 1D and 2D waves and the low-pass filter for 2D waves.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-17\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Tight-binding simulation and vertical cuts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a tight-binding simulation based on Nature Physics 15, 41 (2019) and a vertical linecut option in {\f1\cf2 d3d()}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Spectral model fixes\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected the two simulations based on Eqs. (1) and (2) of Physical Review B 98, 214503.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Sublattice-averaged spectra\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added averaging of dI/dV curves over a selected sublattice in the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Spectral functions from eigenvalues\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added simulations of Eqs. (1) and (2) of Physical Review B 98, 214503. Both constructed the spectral function from Hamiltonian eigenvalues.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Hamiltonians from Pauli matrices\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 automatrixT()} and {\f1\cf2 automatrixC()} to construct symbolic and complex numerical Hamiltonians from parameter waves and Pauli matrix sequences. Included examples for both forms.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Pauli matrices, tensor products, symbolic matrix addition and helpers for real, complex and text waves.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Mean-spectrum normalization\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added normalization of STS curves by the average spectrum in the 3D FFT viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-03\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Grid sublattices and regional averages\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended lattice segregation to grids in the 3D viewer. The mean spectrum followed the marquee selection, and grid averaging skipped spectra containing NaNs.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Made energy changes target the active viewer and clear overlaid images. Revised FFT color inversion, added an adjustable sigma range and added a close button for the initial graph.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Selected-area FFT on the main panel\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended the FFT button to transform a selected region.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Marquee FFT in the 3D viewer\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Fourier transforms of regions selected with the marquee in the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice segregation in the 3D viewer\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Brought lattice segregation into the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Sublattice comparisons and FFT input handling\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an Other category, contour and difference plots, and a {\f1\cf2 dif_ave} view to the Extracted panel.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Changed FFT processing to replace NaNs with zeros in the original data.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-10-01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice segregation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Introduced lattice segregation to separate data by sublattice.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-28\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Zero-centered low-pass filtering\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 FTclp()}, a 2D low-pass filter centered at (0, 0).\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-28\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Manual jump removal and incomplete scans\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Enabled the manual 1D jump remover on the panel. Excluded zeros from 3\u963? color scaling so unfinished scans would not skew the display range.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-21\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Multi-peak figure layouts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended the multi-peak layout to any number of plots. Added controls to close the generated figures or all windows belonging to the procedure.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Multi-peak extraction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 t2nddpeak()} to extract multiple peaks from 1D and 2D waves.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-16\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Y normalization and 1D filtering\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Y-direction matrix normalization. Filter Y began detecting and processing 1D waves automatically.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Radial distribution functions\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added RDF to extract a radial distribution function from a 2D plot such as a correlation map.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-14\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 CPR and PDW simulations\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added simulators for current\u8211?phase relations and pair-density-wave linecuts.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Y-direction linecut filter\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 FTlinecutc()} to filter a linecut along Y without a separate Launch step. Users could enter q manually and adjust q and the Gaussian cutoff interactively.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Shear correction across a 3D grid\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Go3D to apply shear correction from a 2D reference, typically a topograph, to a 3D matrix. The implementation required energy on dimension 2.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-09-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Graph transfer\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Integrated graph transfer between Igor experiments.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2023 \u183? July and August\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-27\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Multi 2D-Lock-IN\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Multi 2D-Lock-IN to the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-27\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 FFT stacks and Fourier linecuts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added FFT channel and 2D window choices to the 3D viewer. The resulting FFT stack supported arbitrary linecuts in {\f1\cf2 d3df()}, with X and Y swapped to match the ARPES layout.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-25\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Topograph overlays and map generation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed a Multimap generator bug and documented a naming issue affecting Append T(r) when the 3D viewer displayed g(r,V).\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-25\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Subwindow detection and shear correction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 wavelistsub()} to list waves in subwindows only and {\f1\cf2 ckfig_child()} to detect an existing multi-pane graph. Fixed Shear(V) in the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-24\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Shear(V) in the 3D viewer\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added the Shear(V) tool to the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-23\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Automatic and fixed jump removal\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Revised the 2D jump remover. Auto estimated the jump size and threshold from the data. Given accepted fixed values, such as a 2\u960? jump and a \u960? threshold for wrapped phase.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-23\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Two-point linecuts and phase profiles\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Made two-point cuts in both viewers choose the sampling axis automatically to retain detail on steep paths. Updated the 3D linecut controls.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed jump removal, added an image color scale and introduced \u960? normalization for profiles, with the first point shifted to zero.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-23\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Gap maps and reference overlays\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Integrated gap mapping into the 3D viewer and added overlays for topography T(r) and gap \u916?(r).\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-23\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Bias-linked Multimap display\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a 4 \u215? 3 Multimap view for R, Z, \u961? and I maps when the input was g(r,V) and the maps were available. All panes followed the bias control.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added tools to find the active subwindow, detect open multi-pane graphs, locate a wave in a subwindow, adjust image colors and calculate FFT magnitudes.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-22\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Automatic maps on Nanonis import\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added automatic R, Z and \u961? map generation when loading Nanonis {\f1\cf2 .3ds} grids. Fixed the Lawler\u8211?Fujita layout and the position of the reference circle.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-21\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Advanced profiles in both viewers\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed outstanding issues in Advanced EMDC for 2D images and added Advanced Linecut to the 3D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Circular profile plots and jump removal\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a polar plot for circular EMDC profiles and an initial jump remover.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 EMDC window layout\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Revised the EMDC display, window tiling and formatting.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive EMDC paths\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Introduced line profiles along arbitrary paths with basic EMDC, two-point, circular and freehand modes.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Raw data protection during Z normalization\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed a case where reopening {\f1\cf2 d3d()} with Z normalization enabled overwrote the raw grid. The control began reflecting the current normalization state on launch.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Removed a check from Load Nanonis Grid.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Phase display and scale bars\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected scale bar placement on phase maps and topographs, set the 2D lock-in phase range to \u8722?\u960? through \u960? and resized the FFT width control.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a {\f1\cf2 KMexist()} check at the end of Auto Linecut and Auto Grid.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Live spectra under the cursor\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added real-time extraction of local STS curves as the cursor moved in the 3D viewer. Updated Auto Grid Map to use the new viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-17\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive 3D matrix viewer\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Introduced {\f1\cf2 d3d()} to display a 3D wave directly. Choosing the energy axis and moving through Z linked the slice, FFT and position marker on the average spectrum.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The earlier viewer, developed in 2021\u8211?22, split each grid into 2D slices and reassembled them for display.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added movable and rotatable linecuts with smoothing and normalization, plus a Z normalization option designed to preserve a raw copy.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Linked the active slice to 2D lock-in analysis and FFT filtering. Linecuts could be split into traces for a Z-colored waterfall plot.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Color bar calibration\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a selectable numeric range for the color bar in {\f1\cf2 Intensity_digimage2()}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-14\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Image digitization from a color bar\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 Intensity_digimage2()} to estimate image values from a screenshot of the image and its color bar.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Shared FFT controls and peak selection\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Renamed PreFFT to Launch and grouped an interpolated FFT, Q-vector selection and analysis controls in one view. Added marquee selection of fit limits, improved speed and window layout, and removed temporary Lawler\u8211?Fujita waves.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The filter, drift and lock-in tools then expected QA and QB in quadrants I and IV. C4 shear correction used II and I, respectively.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive color tables\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Matplotlib color maps and interactive palette controls for images, colored waterfall plots and Z-colored waterfall plots.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 2D lock-in analysis\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 t2dlockin()} for 2D lock-in processing and three custom color tables for positive and negative contrast.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Image detrending repair\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Restored the missing core procedure for removing image trends.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Automatic topograph formatting\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Expanded Quick Format with automatic color and scale bars for topographs. Fixed Z_color and linked the curvature tool to the active wave through {\f1\cf2 tpw()}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added error recording to {\f1\cf2 2D_GCB}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Batch graphs and histograms\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 autoallfigure()} to run commands across graphs, tiled 2D STS displays, a single-wave viewer and automatic histogram generation.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Z-colored waterfall plots\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Z_color to the Adjust panel and helpers to find the highest and lowest values across waterfall traces.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Image detrending before padded FFTs\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added interactive polynomial detrending with {\f1\cf2 Conslevel()}. Large jumps at zero-padded edges could affect Lawler\u8211?Fujita correction and FFT filtering.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added color tables from Gwyddion.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Gate leakage correction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Fix gate leak to shift individual dI/dV curves at different gate voltages and assemble a corrected 2D map.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a Get information section and linear background subtraction for waterfall plots.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-08-08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Extensible palette menu\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Cividis, Inferno, Magma, Plasma, Viridis and diverging palettes. The menu automatically detected additional waves in {\f1\cf2 root:Packages:NewColortable}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-31\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive smoothing and offsets\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added continuous smoothing and trace offset controls through {\f1\cf2 Consmoo()} and {\f1\cf2 Consoffset()}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-31\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Panel revision\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the control panel.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-30\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 EDC and MDC slicing\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 sEDC()} and {\f1\cf2 sMDC()} to slice a 2D matrix into 1D waves.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-29\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Automatic gate maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 gatemapauto()} and removed redundant waves from UnevenY.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-24\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive FFT filter width\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 Const2dfilter()} for continuous adjustment of the FFT filter window and fixed a bug.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Interactive drift and shear fitting\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added interactive adjustments for Lawler\u8211?Fujita correction and shear fitting after an initial run. Added {\f1\cf2 grabtable()} to locate a table by any wave it contained.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Shear correction refinement\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Refined the shear correction procedure.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-19\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Rotated-axis shear correction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Fit Shear to estimate a rotated X shear from two FFT peaks and Go to correct the image. Different starting values could yield equally good peak fits with different final image orientations.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added routines to apply a rotated shear and generate paired reference and distorted images for testing.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-16\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Panel layout\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Rearranged the panel controls.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-16\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Repeated phase jump removal\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 cnfyj()} and a dedicated button for repeated phase jumps in Lawler\u8211?Fujita correction. Incomplete jumps and phase vortices could still require the earlier remover and manual adjustment.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Minor fixes\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Corrected several minor bugs.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lawler\u8211?Fujita drift correction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Introduced drift correction using the same PreFFT, GetA and GetB controls as the FFT filter. Added {\f1\cf2 grabwin()} to find the window displaying a given wave.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Single-wave tables\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 cktable()} to suppress duplicate tables. The new {\f1\cf2 ed()} and {\f1\cf2 ed2()} commands could keep an existing table or replace it with a fresh one.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Wavelength-to-energy conversion\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 LtE} to convert the x axis of a 2D wave from wavelength in nm to energy in eV.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Color limits in standard deviations\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an option to set the color range in multiples of the standard deviation.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 FFT filter and peak picker fixes\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed bugs in the FFT filter and the 2D peak picker.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 FFT filtering and 2D peak detection\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an FFT filter and a peak picker that fitted a 2D Gaussian to each peak.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-10\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Smart FFT and line transforms\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Smart FFT for data with arbitrary point counts or NaN values. Line transforms could run along rows or columns of a 2D wave.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 tpw()} to identify the wave in the frontmost image and {\f1\cf2 f()} to transform the first wave in the frontmost graph.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Window tiling\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a command to tile graph windows.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Duplicate graphs and layouts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 ckfig()} and {\f1\cf2 cklayout()} to close duplicate graphs and layouts. Updated Jump Remover 2D to use these checks.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Zero padding for 2D data\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 padm()} to enlarge a matrix by padding its edges with zeros.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Image window reuse\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated {\f1\cf2 di()} to bring an existing graph to the front when it contained only the requested wave. Added {\f1\cf2 di2()} to close and redraw that graph.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-07-08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Jump Remover 2D\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Jump Remover 2D and a demo procedure that generated sample input.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2023 \u183? April to June\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-06-26\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Linecut FFT\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a Fourier transform along the x axis of a linecut.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-06-14\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Nanonis conductance conversion\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a conversion from Nanonis dI/dV values to conductance G.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-06-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Forward and backward scan averaging\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended the Nanonis loader to average dI/dV values from forward and backward scans when the tip drifted during acquisition.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-06-05\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Linecut maps across energy ranges\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Extended linecut mapping to two or three datasets with different energy ranges. All datasets had to share the same energy step.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-05-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Uneven linecuts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a way to join two sets of spectra with different energy ranges and the same energy step. Changed Uneven Y to accept a point count in place of a scale factor.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-21\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Special ARPES build\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed the PXT and DA30 loaders and restored the ARPES main panel for {\f1\cf2 mat3dk} in a separate build.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-14\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Auto Grid Map\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Auto Grid Map and fixed a bug in Reflection Wave.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Automatic figure display\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 di(wave)} to display a selected wave in a figure.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Reflection Wave\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the Reflection Wave tool.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-13\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 FFT phase difference maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Phase Difference Map to compare the Fourier phases of two matrices with matching dimensions and axis scales.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Converted interpolation to a function, fixed bugs and renamed {\f1\cf2 KI_panel.pxp} back to {\f1\cf2 template.pxp}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Partial linecut analysis\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 partial1} and {\f1\cf2 partial2} to limit Auto Linecut analysis to a selected segment.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice alignment in Auto Linecut\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added automatic detection of the lattice offset from the gap fit. Auto Linecut calculated the effective lattice constant from the scan length and the supplied FFT peak position.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Converted the Drawline and offset procedures to functions.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Source paths on linecut layouts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated Auto Linecut to read and print the data path on the figure layout. Converted {\f1\cf2 displaymulti} to a function.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-07\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Automatic KM loading\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated Auto Linecut to call {\f1\cf2 KMloaddata()} automatically and added vertical guides to the layout.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-07\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Nanonis filenames in Auto Linecut\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added automatic detection of Nanonis data filenames and updated how Auto Linecut applied layout preferences. Added an experiment with the KM package preloaded.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-07\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Embedded procedure files\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Embedded the external {\f1\cf2 .ipf} procedures in the experiment and renamed {\f1\cf2 template.pxp} to {\f1\cf2 KI_panel.pxp}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-07\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Auto Linecut\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added automatic linecut size detection, loading, processing and figure layout. Users could stop after any of four analysis stages.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The first stage produced a normalized linecut and spectra. Later stages fitted the superconducting gap, compared gap and height, calculated their normalized correlation and examined their phase difference by FFT.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 One-dimensional gap mapping\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Reorganized the panel and added a 1D gap map using the GCB method.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-03\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Lattice simulation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a lattice simulator.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Linear background subtraction\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added an option to combine Gaussian fitting with linear background subtraction in 2D gap maps.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2023-04-01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Gaussian fits for gap maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Gaussian fitting to 2D gap mapping.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2022 \u183? Imaging and spectroscopy\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-09-20\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Rectangular gap maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Enabled 2D Gap Distribution to handle different numbers of points along x and y.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-09-11\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 2D STS fixes\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed bugs in 2D STS.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-09-08\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 KM detection and color tables\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 KMexist()} and the {\f1\cf2 bwr} color table.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-09-04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Uniform spacing for linecuts\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Uneven Y to resample a 2D linecut onto a uniform y grid before rescaling.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-08-28\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Gap Distribution\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the Gap Distribution tool.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-29\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Energy scaling and the STS line indicator\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed the 2D STS line indicator. After a 3D to 2D conversion, dI/dV(E,x,y) automatically updated the starting energy and energy step through {\f1\cf2 startE} and {\f1\cf2 deltaE}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-29\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Igor Pro 9.01 compatibility\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Adapted the panel and the KM package for Igor Pro 9.01.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-21\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 3D to 2D conversion\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added 3D to 2D and introduced {\f1\cf2 index_x}, {\f1\cf2 index_y} and {\f1\cf2 index_E} to identify the axis order of a 3D matrix.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Known issue with the linecut slicer\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab An experimental change to the slicer at higher rotation quality left horizontal and vertical linecuts with an unresolved out-of-range error.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-18\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 2D STS viewer fix\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed a bug in the 2D STS smart viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Rotation quality\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a rotation quality setting to the smart 2D viewer and reformatted the code.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Simultaneous rotation\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added simultaneous rotation to the smart 2D viewer. Converted Rotate All and dI/dV(x,y,E) to functions.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Normalization and smoothing\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added normalization and smoothing to the smart 2D viewer.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Waterfall display\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a waterfall plot that could be viewed alongside the 2D image.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-12\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Horizontal and vertical slices\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added a slicer to the smart 2D viewer to show linecuts along x and y.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-10\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Default zoom\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Changed the default zoom setting.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-09\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Igor Pro 9 template\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Adapted the experiment template for Igor Pro 9, revised the loading sequence and fixed bugs. Updated the KM package for Igor Pro 9.01.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-06\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Matrix smoothing\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added smoothing along both matrix axes and an option to smooth all matrices. Updated dI/dV(E,x,y) to recognize smoothed input by its name suffix.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-07-05\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 ASCII import fix\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Fixed a bug in the {\f1\cf2 .asc} loader.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-06-24\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Jump Cal\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Jump Cal to calculate the number of steps needed to cover a specified distance. Set the default magnification to 175%.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-06-02\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Peak tracking and grid maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Reorganized the panel and added 2D to 1D for converting a matrix to a wave.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added PeakvsGate and PeakvsGrid to use the fourth derivative to track peaks against gate voltage and map their distribution across a grid.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-06-01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 ASCII import and QPI data\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added {\f1\cf2 .asc} import, unlocked {\f1\cf2 analysis.ipf} and corrected 2D STS handling of dI/dV(x,y,E) data for QPI.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-05-27\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Topography colors\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Data Plotter 2 to apply the Mud color table to topographs.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-04-04\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Linecuts and Fixjump\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Updated the linecut and Fixjump tools.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab The original log dates this entry to 2022 but places it between two April 2023 entries.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2022-02-01\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Topography leveling\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Added Slope TPG to flatten topographs by subtracting the slope.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2021 \u183? First log entry\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2021-09-17\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 Nanonis gap maps\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Adapted 2D STS and Gap Distribution for Nanonis data. The original workflow used the KM package to export a {\f1\cf2 .3ds} grid and required the matrix to be named {\f1\cf2 mat3d}.\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel0\sb320\sa160\fs36\b\cf1\brdrb\brdrs\brdrw12\brdrcf5\brsp60 2016 \u183? Origins\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\sb180\sa30\fs19\cf2\b 2016-04-15\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\keep\keepn\outlinelevel1\fs26\cf1\b\sa60 The first Igor procedures\par}
+{\pard\plain\widctlpar\f0\sl264\slmult1\li320\fi-280\tx320\sa50\fs22\cf3 {\cf2\u8226?}\tab Development of the Igor procedures that would become Kong Panel began on 15 April 2016. The first surviving update entry dates to 17 September 2021.\par}
+}

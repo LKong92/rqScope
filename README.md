@@ -6,7 +6,7 @@ rqScope brings scanning tunneling microscopy and spectroscopy into one Igor Pro 
 
 Developed by [Lingyuan Kong](https://www.westlake.edu.cn/faculty/lingyuan-kong.html) · **Version 9.04.42** · 27 December 2026 · [MIT license](LICENSE)
 
-[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [**Download the PXP template**](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp) · [**Download the complete package**](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip) · [Citation](#citing-rqscope) · [Update log](docs/CHANGELOG.md)
+[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [**Download the PXP template**](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp) · [**Download the complete package**](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip) · [Citation](#citing-rqscope) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
 
 [![rqScope main panel in Igor Pro, with six columns for Workspace, Spectroscopy, Matrices, Fourier analysis, Imaging and plots, and Models](docs/assets/rqscope_main.png)](https://lkong92.github.io/rqScope/explorer.html)
 
