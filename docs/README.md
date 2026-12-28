@@ -1,6 +1,6 @@
 # rqScope user guide
 
-[Getting started](../README.md#getting-started) · [Complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope-9.04.42.zip) · [Source](../src/) · [Update log](CHANGELOG.md)
+[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [Getting started](../README.md#getting-started) · [Complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip) · [Source](../src/) · [Update log](CHANGELOG.md)
 
 ## Choosing a tool
 
@@ -17,6 +17,6 @@
 
 ## Searching the manual
 
-Extract the ZIP and open `index.html` in a browser. In **Panel guide**, search by the label on a control and follow its callback to the **Function book**. You can also search by procedure name or browse the package summary. The search index is included in the HTML files. Rendering some equations requires an internet connection.
+Extract the ZIP and open `index.html` in a browser. In **Panel guide**, search by the label on a control and follow its callback to the **Function book**. You can also search by procedure name or browse the package summary. Keep the HTML files and the included `assets` folder together so the manual can load its search index. The equations also render offline in browsers with MathML support.
 
 For a plain-text reference, open [FUNCTION_INDEX.md](FUNCTION_INDEX.md) in a local editor. The index includes macros, windows, menus and internal routines as well as functions intended for direct use.

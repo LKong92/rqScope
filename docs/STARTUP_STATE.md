@@ -1,18 +1,12 @@
 # rqScope startup state
 
-rqScope restores the color tables, physical constants and display settings used by the panel. The default value of σ in Matrix color scale is 3.
+The initial σ in **Matrix color scale** is 3. This page lists the values rqScope sets when it creates the main panel and explains which settings carry over from an existing experiment.
 
 ## Startup entry point
 
-Compile `#include "Load_rqScope"` and run `rqScope()`. When the panel is created, the `Kong_Igor_panel()` macro performs the following steps in order.
+For a source installation, add `#include "Load_rqScope"` to the procedure window, compile and run `rqScope()`. If the panel is already open, the command brings it to the front. When creating the panel, `Kong_Igor_panel()` first calls `KP_EnsureNewColorTables()`, then `KP_EnsureStartupGlobals()`.
 
-```igorpro
-KP_EnsureNewColorTables()
-KP_EnsureStartupGlobals()
-NewPanel ...
-```
-
-`KP_EnsureNewColorTables()` supplies the 47 custom color-table waves in `root:Packages:NewColortable`. For a source installation, keep `KP_NewColorTables.itx` beside the procedures.
+`KP_EnsureNewColorTables()` checks for 47 named color-table waves in `root:Packages:NewColortable`. It keeps existing tables and loads missing ones from `KP_NewColorTables.itx`. Keep that file beside [KP_ColorTables.ipf](../src/KP_ColorTables.ipf).
 
 `KP_EnsureStartupGlobals()` calls two routines in [KP_GlobalState.ipf](../src/KP_GlobalState.ipf).
 
@@ -25,15 +19,15 @@ These variables are created in `root:` for command-line calculations and modelin
 
 | Variable | Default value | Meaning |
 |---|---:|---|
-| `q0` | `1.602176634e-19` | Elementary charge, \(q_0\), in \(\mathrm{C}\). |
-| `h` | `6.62607015e-34` | Planck constant, \(h\), in \(\mathrm{J\,s}\). |
-| `G0` | `3.87404586493e-5` | Conductance quantum, \(G_0=e^2/h\), in \(\mathrm{S}\). |
-| `muB` | `9.2740100783e-24` | Bohr magneton, \(\mu_B\), in \(\mathrm{J/T}\). |
-| `kB` | `1.380649e-23` | Boltzmann constant, \(k_B\), in \(\mathrm{J/K}\). |
-| `eV` | `1.602176634e-19` | Electron-volt conversion, \(1\,\mathrm{eV}\), in \(\mathrm{J}\). |
-| `meV` | `1.602176634e-22` | Millielectron-volt conversion, \(1\,\mathrm{meV}\), in \(\mathrm{J}\). |
-| `m0` | `9.1093837015e-31` | Electron rest mass, \(m_0\), in \(\mathrm{kg}\). |
-| `epslon0` | `8.8541878128e-12` | Vacuum permittivity, \(\epsilon_0\), in \(\mathrm{F/m}\). The historical spelling `epslon0` is preserved for compatibility. |
+| `q0` | `1.602176634e-19` | Elementary charge in C. |
+| `h` | `6.62607015e-34` | Planck constant in J·s. |
+| `G0` | `3.87404586493e-5` | Conductance per spin channel, e²/h, in S. |
+| `muB` | `9.2740100783e-24` | Bohr magneton in J/T. |
+| `kB` | `1.380649e-23` | Boltzmann constant in J/K. |
+| `eV` | `1.602176634e-19` | Energy of 1 eV in J. |
+| `meV` | `1.602176634e-22` | Energy of 1 meV in J. |
+| `m0` | `9.1093837015e-31` | Electron rest mass in kg. |
+| `epslon0` | `8.8541878128e-12` | Vacuum permittivity in F/m. Use the original variable name `epslon0` in commands. |
 
 ## Template Numeric Globals
 
@@ -65,7 +59,7 @@ These variables are created in `root:` for command-line calculations and modelin
 
 ## Template String Globals
 
-`KP_EnsureTemplateRootGlobals()` creates the following string globals when they are missing.
+`KP_EnsureTemplateRootGlobals()` creates the following string globals when they are missing. The initial values `Graph11` and `Zslice_g2_padFFT_Modula` are placeholders. Creating the strings does not create a graph or load experimental data.
 
 | String | Default value | Typical use |
 |---|---|---|
@@ -84,7 +78,9 @@ These variables are created in `root:` for command-line calculations and modelin
 In a blank experiment, compile `Load_rqScope` and run `rqScope()`. Enter these commands at the root data folder.
 
 ```igorpro
-print ItemsInList(WaveList("*",";","",root:Packages:NewColortable:))
+SetDataFolder root:Packages:NewColortable:
+print ItemsInList(WaveList("*",";",""))
+SetDataFolder root:
 // Expected: 47
 
 print timesg

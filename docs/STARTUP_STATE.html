@@ -1,224 +1,276 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Startup State - rqScope</title>
-<style>
-:root {
-  color-scheme: light;
-  --ink: #172033;
-  --muted: #5b667a;
-  --line: #d8e0ec;
-  --panel: #ffffff;
-  --accent: #1457d9;
-  --accent-2: #b51f4c;
-  --bg: #f4f7fb;
-  --code: #f0f4fb;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-}
-main {
-  width: min(1120px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 42px 0 56px;
-}
-header {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 24px;
-  margin-bottom: 28px;
-}
-h1 {
-  margin: 0 0 10px;
-  font-size: 38px;
-  line-height: 1.08;
-  letter-spacing: 0;
-}
-h2 {
-  margin: 30px 0 12px;
-  font-size: 24px;
-}
-p, li {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.62;
-}
-a { color: var(--accent); text-decoration: none; font-weight: 650; }
-a:hover { text-decoration: underline; }
-.toolbar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-.tool-button {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #fff;
-  padding: 8px 12px;
-  color: var(--accent);
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  margin: 12px 0 22px;
-}
-th, td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-th {
-  background: #edf3fb;
-  color: var(--ink);
-}
-td:first-child, code {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-pre {
-  padding: 14px 16px;
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--code);
-}
-code {
-  font-size: 0.94em;
-}
-.note {
-  padding: 14px 16px;
-  border-left: 4px solid var(--accent);
-  background: #fff;
-}
-section { overflow-x: auto; }
-p code, li code { overflow-wrap: anywhere; }
-@media (max-width: 620px) {
-  main { width: calc(100% - 28px); padding: 24px 0; }
-  h1 { font-size: 30px; }
-  h2 { font-size: 21px; }
-  th, td { padding: 8px; }
-}
-</style>
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)']],
-    displayMath: [['\\[', '\\]']]
-  },
-  svg: { fontCache: 'global' }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup settings and constants · rqScope</title>
+<meta name="description" content="Startup settings and constants for rqScope 9.04.42 in Igor Pro.">
+<link rel="canonical" href="https://lkong92.github.io/rqScope/STARTUP_STATE.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/manual.js"></script>
 </head>
-<body>
-<main>
-<header>
-  <h1>rqScope startup state</h1>
-  <p>rqScope restores the color tables, physical constants and display settings used by the panel. The default value of σ in Matrix color scale is 3.</p>
-  <nav class="toolbar" aria-label="Documentation links">
-    <a class="tool-button" href="index.html">Documentation Home</a>
-    <a class="tool-button" href="PANEL_GUIDE.html">Panel Guide</a>
-    <a class="tool-button" href="FUNCTION_BOOK.html">Function Book</a>
-    <a class="tool-button" href="SUMMARY.html">Package Summary</a>
-    <a class="tool-button" href="STARTUP_STATE.md">Markdown Source</a>
-  </nav>
-</header>
-
-<section>
-  <h2>Startup entry point</h2>
-  <p>Compile <code>#include "Load_rqScope"</code> and run <code>rqScope()</code>. When the panel is created, the <code>Kong_Igor_panel()</code> macro performs the following steps in order.</p>
-  <pre><code>KP_EnsureNewColorTables()
-KP_EnsureStartupGlobals()
-NewPanel ...</code></pre>
-  <p><code>KP_EnsureNewColorTables()</code> supplies the 47 custom color-table waves in <code>root:Packages:NewColortable</code>. For a source installation, keep <code>KP_NewColorTables.itx</code> beside the procedures.</p>
-  <p><code>KP_EnsureStartupGlobals()</code> calls two routines in <code>KP_GlobalState.ipf</code>.</p>
-  <ul>
-    <li><code>KP_EnsurePhysicalConstants()</code> assigns the listed physical constants each time it runs.</li>
-    <li><code>KP_EnsureTemplateRootGlobals()</code> creates missing graph, color, and popup settings while preserving existing values of those settings.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Physical Constants</h2>
-  <table>
-    <thead><tr><th>Variable</th><th>Default value</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><code>q0</code></td><td>1.602176634e-19</td><td>Elementary charge, \(q_0\), in \(\mathrm{C}\).</td></tr>
-      <tr><td><code>h</code></td><td>6.62607015e-34</td><td>Planck constant, \(h\), in \(\mathrm{J\,s}\).</td></tr>
-      <tr><td><code>G0</code></td><td>3.87404586493e-5</td><td>Conductance quantum, \(G_0=e^2/h\), in \(\mathrm{S}\).</td></tr>
-      <tr><td><code>muB</code></td><td>9.2740100783e-24</td><td>Bohr magneton, \(\mu_B\), in \(\mathrm{J/T}\).</td></tr>
-      <tr><td><code>kB</code></td><td>1.380649e-23</td><td>Boltzmann constant, \(k_B\), in \(\mathrm{J/K}\).</td></tr>
-      <tr><td><code>eV</code></td><td>1.602176634e-19</td><td>Electron-volt conversion, \(1\,\mathrm{eV}\), in \(\mathrm{J}\).</td></tr>
-      <tr><td><code>meV</code></td><td>1.602176634e-22</td><td>Millielectron-volt conversion, \(1\,\mathrm{meV}\), in \(\mathrm{J}\).</td></tr>
-      <tr><td><code>m0</code></td><td>9.1093837015e-31</td><td>Electron rest mass, \(m_0\), in \(\mathrm{kg}\).</td></tr>
-      <tr><td><code>epslon0</code></td><td>8.8541878128e-12</td><td>Vacuum permittivity, \(\epsilon_0\), in \(\mathrm{F/m}\). The historical spelling is preserved.</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>Template Numeric Globals</h2>
-  <p><code>KP_EnsureTemplateRootGlobals()</code> supplies these defaults for missing numeric globals in <code>root:</code>.</p>
-  <table>
-    <thead><tr><th>Variable</th><th>Default value</th><th>Typical use</th></tr></thead>
-    <tbody>
-      <tr><td><code>timesg</code></td><td>3</td><td>Initial σ setting on the lower-left <strong>2</strong> tab in a blank template.</td></tr>
-      <tr><td><code>topgraphnum</code></td><td>0</td><td>Active graph/image index used by display helper controls.</td></tr>
-      <tr><td><code>topimagemin</code></td><td>3.39009e-35</td><td>Stored lower color-scale bound for top image display.</td></tr>
-      <tr><td><code>topimagemax</code></td><td>4747.39</td><td>Stored upper color-scale bound for top image display.</td></tr>
-      <tr><td><code>topimageminratio</code></td><td>2.38308e-44</td><td>Stored lower color-scale ratio for top image display.</td></tr>
-      <tr><td><code>topimagemaxratio</code></td><td>0.0432301</td><td>Stored upper color-scale ratio for top image display.</td></tr>
-      <tr><td><code>colorsetedc</code></td><td>5</td><td>Color-table popup/index state for EDC or graph coloring workflows.</td></tr>
-      <tr><td><code>colorsetedc2</code></td><td>6</td><td>Secondary color-table popup/index state.</td></tr>
-      <tr><td><code>colorinverseedc</code></td><td>1</td><td>Inverted-color flag for EDC or graph coloring workflows.</td></tr>
-      <tr><td><code>topgraphnum1</code></td><td>0</td><td>Secondary active graph/image index used by related display helpers.</td></tr>
-      <tr><td><code>topimagemin1</code></td><td>0.0234619</td><td>Secondary lower image color-scale bound.</td></tr>
-      <tr><td><code>topimagemax1</code></td><td>0.120291</td><td>Secondary upper image color-scale bound.</td></tr>
-      <tr><td><code>topimageminratio1</code></td><td>0</td><td>Secondary lower color-scale ratio.</td></tr>
-      <tr><td><code>topimagemaxratio1</code></td><td>1</td><td>Secondary upper color-scale ratio.</td></tr>
-      <tr><td><code>colorindexuser</code></td><td>1</td><td>User color-index selector state.</td></tr>
-      <tr><td><code>colorsetedc3</code></td><td>47</td><td>Custom color-table selector state for 47 color tables.</td></tr>
-      <tr><td><code>typeofdata</code></td><td>4</td><td>Data-type selector state used by panel and loader branches.</td></tr>
-      <tr><td><code>minsetvar</code></td><td>0</td><td>Stored minimum value from display/format controls.</td></tr>
-      <tr><td><code>maxsetvar</code></td><td>0</td><td>Stored maximum value from display/format controls.</td></tr>
-      <tr><td><code>zn_cons</code></td><td>2</td><td>3D matrix Z/energy-plane selector used by smart display and graph controls.</td></tr>
-      <tr><td><code>V_Flag</code></td><td>0</td><td>Branch flag retained for compatibility with older procedures.</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>Template String Globals</h2>
-  <table>
-    <thead><tr><th>String</th><th>Default value</th><th>Typical use</th></tr></thead>
-    <tbody>
-      <tr><td><code>topgraphimage</code></td><td>Zslice_g2_padFFT_Modula</td><td>Stored image-wave name for active graph display workflows.</td></tr>
-      <tr><td><code>topgraphname</code></td><td>Graph11</td><td>Stored graph/window name used by graph helper routines.</td></tr>
-      <tr><td><code>topgraphcolor</code></td><td>root:Packages:NewColortable:dvg_bwr_20_95_c54</td><td>Stored color table path for the active image.</td></tr>
-      <tr><td><code>topgraphcolorinv</code></td><td>0</td><td>Stored inverse-color flag as a string.</td></tr>
-      <tr><td><code>topgraphimage1</code></td><td></td><td>Secondary stored image-wave name.</td></tr>
-      <tr><td><code>topgraphname1</code></td><td></td><td>Secondary stored graph/window name.</td></tr>
-      <tr><td><code>topgraphcolor1</code></td><td>Rainbow256</td><td>Secondary stored color-table name.</td></tr>
-      <tr><td><code>topgraphcolorinv1</code></td><td>0</td><td>Secondary inverse-color flag as a string.</td></tr>
-      <tr><td><code>S_info</code></td><td>""</td><td>Empty on a fresh start. An existing string is preserved. No file-open hook is installed.</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2 id="validation-commands">Validation Commands</h2>
-  <p>In a blank experiment, compile <code>Load_rqScope</code> and run <code>rqScope()</code>. Enter these commands at the root data folder.</p>
-  <pre><code>print ItemsInList(WaveList("*",";","",root:Packages:NewColortable:))
+<body class="guide">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="bar span">
+<a class="brand" href="index.html" aria-label="rqScope manual home"><img src="assets/brand.svg" width="113" height="32" alt="rqScope"><span>Manual</span></a>
+<button id="nav-open" aria-label="Toggle navigation" type="button" aria-controls="global" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="global" aria-label="Main"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Workflows</a><a href="FUNCTION_BOOK.html">Function book</a>
+<details id="more"><summary>Reference <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="PANEL_GUIDE.html">Panel guide</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX</a><a href="STARTUP_STATE.html" aria-current="page">Startup settings</a><a href="VALIDATION.html">Validation</a><a href="SUMMARY.html">Package summary</a><a href="CHANGELOG.html">Update log</a><a href="start.html#citing-rqscope">Citation</a></div></details>
+<a href="https://github.com/LKong92/rqScope" class="remote">GitHub <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+</div></header>
+<main id="main" class="span layout">
+<aside class="side"><div class="sidebox"><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div><button id="jump" type="button" aria-expanded="false" aria-controls="chapters">On this page <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="chapters"><div class="side-title">On this page</div><nav aria-label="Contents"><a href="#startup-entry-point" class="major">Startup entry point</a><a href="#physical-constants" class="major">Physical Constants</a><a href="#template-numeric-globals" class="major">Template Numeric Globals</a><a href="#template-string-globals" class="major">Template String Globals</a><a href="#validation-commands" class="major">Validation Commands</a></nav>
+<div class="side-title">Browse the manual</div><nav aria-label="Related"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Analysis workflows</a><a href="PANEL_GUIDE.html">Panel guide</a><a href="FUNCTION_BOOK.html">Function book</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="VALIDATION.html">Validation</a></nav></div></div></aside>
+<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.42 </div><h1>Startup settings and constants</h1>
+<p>The initial σ in <strong>Matrix color scale</strong> is 3. This page lists the values rqScope sets when it creates the main panel and explains which settings carry over from an existing experiment.</p>
+<h2 id="startup-entry-point">Startup entry point</h2>
+<p>For a source installation, add <code>#include "Load_rqScope"</code> to the procedure window, compile and run <code>rqScope()</code>. If the panel is already open, the command brings it to the front. When creating the panel, <code>Kong_Igor_panel()</code> first calls <code>KP_EnsureNewColorTables()</code>, then <code>KP_EnsureStartupGlobals()</code>.</p>
+<p><code>KP_EnsureNewColorTables()</code> checks for 47 named color-table waves in <code>root:Packages:NewColortable</code>. It keeps existing tables and loads missing ones from <code>KP_NewColorTables.itx</code>. Keep that file beside <a href="https://github.com/LKong92/rqScope/blob/main/src/KP_ColorTables.ipf">KP_ColorTables.ipf</a>.</p>
+<p><code>KP_EnsureStartupGlobals()</code> calls two routines in <a href="https://github.com/LKong92/rqScope/blob/main/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a>.</p>
+<ul>
+<li><code>KP_EnsurePhysicalConstants()</code> assigns the listed physical constants each time it runs.</li>
+<li><code>KP_EnsureTemplateRootGlobals()</code> creates missing graph, color, and popup settings while preserving existing values of those settings.</li>
+</ul>
+<h2 id="physical-constants">Physical Constants</h2>
+<p>These variables are created in <code>root:</code> for command-line calculations and modeling routines.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th style="text-align: right;">Default value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q0</code></td>
+<td style="text-align: right;"><code>1.602176634e-19</code></td>
+<td>Elementary charge in C.</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td style="text-align: right;"><code>6.62607015e-34</code></td>
+<td>Planck constant in J·s.</td>
+</tr>
+<tr>
+<td><code>G0</code></td>
+<td style="text-align: right;"><code>3.87404586493e-5</code></td>
+<td>Conductance per spin channel, e²/h, in S.</td>
+</tr>
+<tr>
+<td><code>muB</code></td>
+<td style="text-align: right;"><code>9.2740100783e-24</code></td>
+<td>Bohr magneton in J/T.</td>
+</tr>
+<tr>
+<td><code>kB</code></td>
+<td style="text-align: right;"><code>1.380649e-23</code></td>
+<td>Boltzmann constant in J/K.</td>
+</tr>
+<tr>
+<td><code>eV</code></td>
+<td style="text-align: right;"><code>1.602176634e-19</code></td>
+<td>Energy of 1 eV in J.</td>
+</tr>
+<tr>
+<td><code>meV</code></td>
+<td style="text-align: right;"><code>1.602176634e-22</code></td>
+<td>Energy of 1 meV in J.</td>
+</tr>
+<tr>
+<td><code>m0</code></td>
+<td style="text-align: right;"><code>9.1093837015e-31</code></td>
+<td>Electron rest mass in kg.</td>
+</tr>
+<tr>
+<td><code>epslon0</code></td>
+<td style="text-align: right;"><code>8.8541878128e-12</code></td>
+<td>Vacuum permittivity in F/m. Use the original variable name <code>epslon0</code> in commands.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="template-numeric-globals">Template Numeric Globals</h2>
+<p><code>KP_EnsureTemplateRootGlobals()</code> supplies these defaults for missing numeric globals in <code>root:</code>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th style="text-align: right;">Default value</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timesg</code></td>
+<td style="text-align: right;"><code>3</code></td>
+<td>Initial σ setting on the lower-left <strong>2</strong> tab in a blank template.</td>
+</tr>
+<tr>
+<td><code>topgraphnum</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>Active graph/image index used by display helper controls.</td>
+</tr>
+<tr>
+<td><code>topimagemin</code></td>
+<td style="text-align: right;"><code>3.39009e-35</code></td>
+<td>Stored lower color-scale bound for top image display.</td>
+</tr>
+<tr>
+<td><code>topimagemax</code></td>
+<td style="text-align: right;"><code>4747.39</code></td>
+<td>Stored upper color-scale bound for top image display.</td>
+</tr>
+<tr>
+<td><code>topimageminratio</code></td>
+<td style="text-align: right;"><code>2.38308e-44</code></td>
+<td>Stored lower color-scale ratio for top image display.</td>
+</tr>
+<tr>
+<td><code>topimagemaxratio</code></td>
+<td style="text-align: right;"><code>0.0432301</code></td>
+<td>Stored upper color-scale ratio for top image display.</td>
+</tr>
+<tr>
+<td><code>colorsetedc</code></td>
+<td style="text-align: right;"><code>5</code></td>
+<td>Color-table popup/index state for EDC or graph coloring workflows.</td>
+</tr>
+<tr>
+<td><code>colorsetedc2</code></td>
+<td style="text-align: right;"><code>6</code></td>
+<td>Secondary color-table popup/index state.</td>
+</tr>
+<tr>
+<td><code>colorinverseedc</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td>Inverted-color flag for EDC or graph coloring workflows.</td>
+</tr>
+<tr>
+<td><code>topgraphnum1</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>Secondary active graph/image index used by related display helpers.</td>
+</tr>
+<tr>
+<td><code>topimagemin1</code></td>
+<td style="text-align: right;"><code>0.0234619</code></td>
+<td>Secondary lower image color-scale bound.</td>
+</tr>
+<tr>
+<td><code>topimagemax1</code></td>
+<td style="text-align: right;"><code>0.120291</code></td>
+<td>Secondary upper image color-scale bound.</td>
+</tr>
+<tr>
+<td><code>topimageminratio1</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>Secondary lower color-scale ratio.</td>
+</tr>
+<tr>
+<td><code>topimagemaxratio1</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td>Secondary upper color-scale ratio.</td>
+</tr>
+<tr>
+<td><code>colorindexuser</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td>User color-index selector state.</td>
+</tr>
+<tr>
+<td><code>colorsetedc3</code></td>
+<td style="text-align: right;"><code>47</code></td>
+<td>Custom color-table selector state for 47 color tables.</td>
+</tr>
+<tr>
+<td><code>typeofdata</code></td>
+<td style="text-align: right;"><code>4</code></td>
+<td>Data-type selector state used by panel and loader branches.</td>
+</tr>
+<tr>
+<td><code>minsetvar</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>Stored minimum value from display/format controls.</td>
+</tr>
+<tr>
+<td><code>maxsetvar</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>Stored maximum value from display/format controls.</td>
+</tr>
+<tr>
+<td><code>zn_cons</code></td>
+<td style="text-align: right;"><code>2</code></td>
+<td>3D matrix Z/energy-plane selector used by smart display and graph controls.</td>
+</tr>
+<tr>
+<td><code>V_Flag</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td>Branch flag retained for compatibility with older procedures.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="template-string-globals">Template String Globals</h2>
+<p><code>KP_EnsureTemplateRootGlobals()</code> creates the following string globals when they are missing. The initial values <code>Graph11</code> and <code>Zslice_g2_padFFT_Modula</code> are placeholders. Creating the strings does not create a graph or load experimental data.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>String</th>
+<th>Default value</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>topgraphimage</code></td>
+<td><code>Zslice_g2_padFFT_Modula</code></td>
+<td>Stored image-wave name for active graph display workflows.</td>
+</tr>
+<tr>
+<td><code>topgraphname</code></td>
+<td><code>Graph11</code></td>
+<td>Stored graph/window name used by graph helper routines.</td>
+</tr>
+<tr>
+<td><code>topgraphcolor</code></td>
+<td><code>root:Packages:NewColortable:dvg_bwr_20_95_c54</code></td>
+<td>Stored color table path for the active image.</td>
+</tr>
+<tr>
+<td><code>topgraphcolorinv</code></td>
+<td><code>0</code></td>
+<td>Stored inverse-color flag as a string.</td>
+</tr>
+<tr>
+<td><code>topgraphimage1</code></td>
+<td>empty string</td>
+<td>Secondary stored image-wave name.</td>
+</tr>
+<tr>
+<td><code>topgraphname1</code></td>
+<td>empty string</td>
+<td>Secondary stored graph/window name.</td>
+</tr>
+<tr>
+<td><code>topgraphcolor1</code></td>
+<td><code>Rainbow256</code></td>
+<td>Secondary stored color-table name.</td>
+</tr>
+<tr>
+<td><code>topgraphcolorinv1</code></td>
+<td><code>0</code></td>
+<td>Secondary inverse-color flag as a string.</td>
+</tr>
+<tr>
+<td><code>S_info</code></td>
+<td><code>""</code></td>
+<td>Empty on a fresh start. An existing string is preserved. No file-open hook is installed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="validation-commands">Validation Commands</h2>
+<p>In a blank experiment, compile <code>Load_rqScope</code> and run <code>rqScope()</code>. Enter these commands at the root data folder.</p>
+<pre class="igorpro"><code>SetDataFolder root:Packages:NewColortable:
+print ItemsInList(WaveList(&quot;*&quot;,&quot;;&quot;,&quot;&quot;))
+SetDataFolder root:
 // Expected: 47
 
 print timesg
@@ -229,8 +281,8 @@ print topgraphnum, colorsetedc3, G0, epslon0
 
 print topgraphcolor, S_info
 // Expected: root:Packages:NewColortable:dvg_bwr_20_95_c54 followed by an empty string</code></pre>
-  <p class="note">Repeat the checks in a separate blank experiment using <code>Load_KongPanel</code> or <code>KongPanel</code> and the original <code>Kong_Igor_panel()</code> command to check the legacy entry point.</p>
-</section>
-</main>
-</body>
-</html>
+<p>Repeat the checks in a separate blank experiment using <code>Load_KongPanel</code> or <code>KongPanel</code> and the original <code>Kong_Igor_panel()</code> command to check the legacy entry point.</p>
+
+<div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
+<footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>

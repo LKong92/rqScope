@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validation and test cases · rqScope</title>
+<meta name="description" content="Validation and test cases for rqScope 9.04.42 in Igor Pro.">
+<link rel="canonical" href="https://lkong92.github.io/rqScope/VALIDATION.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/manual.js"></script>
+</head>
+<body class="guide">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="bar span">
+<a class="brand" href="index.html" aria-label="rqScope manual home"><img src="assets/brand.svg" width="113" height="32" alt="rqScope"><span>Manual</span></a>
+<button id="nav-open" aria-label="Toggle navigation" type="button" aria-controls="global" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="global" aria-label="Main"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Workflows</a><a href="FUNCTION_BOOK.html">Function book</a>
+<details id="more"><summary>Reference <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="PANEL_GUIDE.html">Panel guide</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX</a><a href="STARTUP_STATE.html">Startup settings</a><a href="VALIDATION.html" aria-current="page">Validation</a><a href="SUMMARY.html">Package summary</a><a href="CHANGELOG.html">Update log</a><a href="start.html#citing-rqscope">Citation</a></div></details>
+<a href="https://github.com/LKong92/rqScope" class="remote">GitHub <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+</div></header>
+<main id="main" class="span layout">
+<aside class="side"><div class="sidebox"><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div><button id="jump" type="button" aria-expanded="false" aria-controls="chapters">On this page <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="chapters"><div class="side-title">On this page</div><nav aria-label="Contents"><a href="#panel-and-viewers" class="major">Panel and viewers</a><a href="#ideal-full-period-reference" class="sub">Ideal full-period reference</a><a href="#recorded-checks-for-90442-in-igor-pro-904" class="sub">Recorded checks for 9.04.42 in Igor Pro 9.04</a><a href="#running-the-included-tests" class="major">Running the included tests</a></nav>
+<div class="side-title">Browse the manual</div><nav aria-label="Related"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Analysis workflows</a><a href="PANEL_GUIDE.html">Panel guide</a><a href="FUNCTION_BOOK.html">Function book</a><a href="ANALYSIS_LOG.html">Analysis Log</a></nav></div></div></aside>
+<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.42 </div><h1>Validation and test cases</h1>
+<p>For a quick check, load <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_color_limits.itx">test_color_limits.itx</a> as Igor Text with the main panel open. In a separate disposable copy of the template, load <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_junction.itx">test_junction.itx</a> with the <strong>P(E)</strong> window closed. Each script should report zero failures in History.</p>
+<h2 id="panel-and-viewers">Panel and viewers</h2>
+<p>Open a fresh copy of the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp">template</a> in Igor Pro 9.04. See the <a href="WORKFLOWS.html">workflow guide</a> for the controls and their conventions.</p>
+<ol type="1">
+<li>Open the main panel and check its position, dimensions, version, separator and “Developed by Lingyuan Kong” footer. Inspect all five tabs and the single-line <strong>3D to 2Ds (Grid Map)</strong> button. The panel contains 431 controls and 420 callback bindings. With an internet connection, choose <strong>rqScope → About rqScope... → Documentation</strong> and check that the <a href="https://lkong92.github.io/rqScope/">web manual</a> opens in the browser.</li>
+<li>Run <strong>C4 Lckin/Ftd → Correct Amp</strong> on a periodic test image with fixed W and Q vectors. Start at zero offset. Check the two factors and their mean, then confirm that the gain is applied once to each amplitude map. Check that all four displayed distributions use the same 80 bins, sum to 100% individually and share axis ranges.</li>
+<li>Change <strong>Map min</strong> and <strong>Map max</strong>. Verify equal limits on the amplitude maps and unchanged data and gain. Adjust <strong>Offset (°)</strong> and compare against sampling with that angle added to both original directions. Check Q and the raw lock-in amplitudes. Use <strong>Reset</strong> and confirm recovery of the original factors. Test <strong>Auto range</strong>, then change W and QB independently and compare the live result with a new calibration. Check <strong>Cr</strong> separately with an absolute QA angle.</li>
+<li>Open a calibrated cube and <strong>Launch Linecut</strong>. Verify that the map and cut fit on the same screen without overlap. Exercise <strong>2Point</strong>, <strong>FreeHand → Go</strong> and <strong>Circular</strong>. Compare each extracted spectrum with the corresponding source pixels.</li>
+</ol>
+<h3 id="ideal-full-period-reference">Ideal full-period reference</h3>
+<p>Run <code>python3 -B scripts/check_conventions.py</code> for a separate check of the gain formula. The synthetic image is 4 cos(u) + cos(3u) + 3 cos(v), with u = 2πi/8 and v = 2πj/10 on an 8 × 10 grid. The half ranges are 5 and 3. The normalized fundamental Fourier magnitudes are 2 and 1.5. The two factors are 2.5 and 2, giving a gain of 2.25 and calibrated magnitudes of 4.5 and 3.375. These values describe ideal full-period Fourier coefficients. Igor uses a finite Gaussian window.</p>
+<h3 id="recorded-checks-for-90442-in-igor-pro-904">Recorded checks for 9.04.42 in Igor Pro 9.04</h3>
+<p>The following measurements come from the original 9.04.42 validation run, before the Documentation link was updated. Opening the template directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. Use the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/SHA256SUMS.txt">template checksum</a> to verify the file distributed with this manual.</p>
+<p><strong>C4 Correct Amp.</strong> Twelve comparisons against 9.04.41 used the same synthetic image and matched sampling angles, periods and lock-in settings in each pair. Cases included changes to W, QA and QB, a shared offset, manual angles and live refreshes. Both plots used the same 80 bins and identical horizontal and vertical limits. The linked calibration also refreshed with Lawler–Fujita correction enabled.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Largest absolute difference from 9.04.41</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual QA or QB factor</td>
+<td style="text-align: right;">2.665 × 10⁻¹⁵</td>
+</tr>
+<tr>
+<td>Shared gain</td>
+<td style="text-align: right;">1.777 × 10⁻¹⁵</td>
+</tr>
+<tr>
+<td>Calibrated amplitude</td>
+<td style="text-align: right;">2.132 × 10⁻¹⁴ pm</td>
+</tr>
+<tr>
+<td>Signed or absolute contrast</td>
+<td style="text-align: right;">2.221 × 10⁻¹⁶</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, the initial directions of 0° and 90° gave a gain of 2.012575. An offset of +7° changed the sampling directions to 7° and 97° and the gain to 2.164478. <strong>Reset</strong> restored 2.012575.</p>
+<p><strong>3D viewer and Linecut.</strong> On a 1,512 × 982 screen the viewer measured 707 × 657 on the left and Linecut measured 751 × 657 on the right, with a 14-point gap. A 33-point <strong>FreeHand</strong> path sampled 81 biases per point. All 2,673 source values matched exactly. The exported cut matched the 9.04.41 file byte for byte. Its 13,365 interpolated values differed from an independent reference by at most 5.96 × 10⁻⁸. The straight, circular and short circular cuts matched all 8,181, 9,801 and 1,377 source values respectively.</p>
+<p><strong>Additional checks.</strong> The 768 × 768 Lawler–Fujita displacement fields, corrected image and two-layer output matched 9.04.41 byte for byte. Five synthetic gate rows retained their coordinates and the expected valid bias range. The matrix color and junction scripts each reported zero failures in separate copies of the template.</p>
+<h2 id="running-the-included-tests">Running the included tests</h2>
+<p>Use a separate, disposable experiment for each Igor test. Some tests create waves, replace named outputs or open windows. The <a href="WORKFLOWS.html#a-five-layer-example">five-layer example</a> is a short interactive check.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>How to run it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color limits, junctions, GapMap, layer means, PR-QPI, line scans, numbered waves, summul2 and the analysis log</td>
+<td>Load the corresponding <code>test_*.itx</code> in <a href="https://github.com/LKong92/rqScope/tree/main/scripts/">scripts</a> as Igor Text. Read its first lines for setup and check the failure count in History.</td>
+</tr>
+<tr>
+<td>Bias matching</td>
+<td>Load <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_grid_maps.ipf">test_grid_maps.ipf</a> alongside rqScope and run <code>rqScopeTestGridMaps()</code>. Expect <code>25/25 cases passed</code>.</td>
+</tr>
+<tr>
+<td>Lattice drift</td>
+<td>Load <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_lf.ipf">test_lf.ipf</a> and run <code>rqScopeTestLF()</code>. Inspect the output in <code>root:rqScopeLFTest</code>.</td>
+</tr>
+<tr>
+<td>Grid reader</td>
+<td>From the extracted package root, run <code>python3 -B scripts/make_test_grids.py scratch</code> to create a new directory of synthetic grids. Load <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_grid.ipf">test_grid.ipf</a> alongside rqScope in Igor, run <code>Print RqGridReadTest("")</code> and select <code>uPair.3ds</code> without holding modifier keys. Check for <code>rte=0</code> and three wave references (height, current and LIX).</td>
+</tr>
+</tbody>
+</table></div>
+<p>The synthetic grids test the direct Nanonis reader. They contain no lock-in Y channel, so use the reader test above to inspect them.</p>
+<p>The optional Python checks use the standard library. They check mathematical conventions and generate synthetic inputs independently of Igor. Opening the template and running the analysis tools require only Igor Pro.</p>
+
+<div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
+<footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>

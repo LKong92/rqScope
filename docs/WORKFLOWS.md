@@ -1,6 +1,6 @@
 # rqScope analysis workflows
 
-This guide follows an STM/STS measurement from the instrument file to a spectrum, map or Fourier analysis in rqScope 9.04.42. For a first run, open a copy of the [experiment template](../templates/rqScope_Template_20261227_v90442.pxp) and try the [layer mean example](#layer-means) without loading any data. See the [README](../README.md) for installation and the [panel guide](PANEL_GUIDE.md) for individual controls.
+This guide follows an STM/STS measurement from the instrument file to a spectrum, map or Fourier analysis in rqScope 9.04.42. For a first run, open a copy of the [experiment template](../templates/rqScope_Template_20261227_v90442.pxp) and try the [five-layer example](#a-five-layer-example) without loading any data. See the [README](../README.md) for installation and the [panel guide](PANEL_GUIDE.md) for individual controls.
 
 | I want to… | Start here | Check before interpreting the result |
 |---|---|---|
@@ -20,11 +20,11 @@ Keep the acquisition files and a separate copy of the original waves. Some comma
 
 Retain the original file, acquisition settings, channel headers and unprocessed sweeps. Record the chosen column or channel, units, sweep order, bias convention, lock-in gain, phase, modulation amplitude and amplitude convention with each analysis.
 
-Use the direct reader to inspect the channels individually. For a grid with Current, LI Demod 1 Y and a height channel, [Auto GridMp](#auto-gridmp) also builds maps and opens a viewer. For text spectra, select columns in the [.dat loader](#text-spectra).
+To open the file picker for the direct reader, enter `KP_LoadNanonisData("")` in Igor. Find the imported waves in the new folder under `root:`. Paired sweeps are [combined by default](#forward-and-backward-sweeps). For a grid with Current, LI Demod 1 Y and a height channel, [Auto GridMp](#auto-gridmp) also builds maps and opens a viewer. For text spectra, select columns in the [.dat loader](#text-spectra).
 
 ### Direct grid import
 
-`KP_LoadNanonisData` reads `.3ds`, `.sxm` and `.nsp`. For a regular `.3ds` grid, the spatial axes and height are converted from metres to ångströms (Igor spatial label `A`). The channel header `(A)` denotes amperes. For a linear bias sweep, the reader takes `Sweep Start` and `Sweep End` from the first pixel, converts volts to mV on dimension 2 and applies `Reverse/DIM=2` to every channel for descending endpoints. Check the returned bias coordinates and sample order against a known spectrum, especially if the pixel endpoints vary. Multiline segments use layer labels in mV. Read those labels with `KP_LoadNanonis3dsGetMLSBias` before assuming a uniform step.
+`KP_LoadNanonisData` reads `.3ds`, `.sxm` and `.nsp`. For a regular `.3ds` grid, the spatial axes and height are converted from metres to ångströms (Igor spatial label `A`). The channel header `(A)` denotes amperes. For a linear bias sweep, the reader takes `Sweep Start` and `Sweep End` from the first pixel, converts volts to mV on dimension 2 and applies `Reverse/DIM=2` to every channel for descending endpoints. Check the returned bias coordinates and sample order against a known spectrum, especially if the pixel endpoints vary. Multiline segments use layer labels in mV. For a segmented cube named `grid`, use `KP_LoadNanonis3dsGetMLSBias(grid,1)` to retrieve the measured layer coordinates. The second argument selects the output convention. A value of 1 requests the layer centers. Other values return bin edges. Check the spacing before assuming a uniform step.
 
 | Header example | Conversion in the direct reader | Interpretation to verify |
 |---|---|---|
@@ -42,11 +42,11 @@ For a current response Y, use `g = Y/α` only after establishing the effective c
 
 The direct reader turns a terminal `[bwd]` channel marker into the suffix `_bwd`. By default a matching pair F and B is combined **at the same array indices**. The forward wave becomes `(F+B)/2`, `_sub` holds `F−B`, and the matched backward wave is removed. Single channels survive. Pairing is skipped when `GetKeyState(1) & 4` is set during import. The global descending-sweep reversal does not align a backward channel independently. Verify that both arrays refer to the same bias at each index before interpreting their average. If necessary, preserve the individual sweeps, align them on a common bias grid and inspect their difference first.
 
-The direct reader returns the topograph followed by the surviving channels in input order. Identify each wave by name when a file mixes paired and unpaired channels.
+For a single `.3ds` file, the reader returns the topograph followed by the surviving channels in input order. The `_sub` difference waves remain in the import folder and are excluded from that return list. Identify each wave by name when a file mixes paired and unpaired channels.
 
 ### Text spectra
 
-**Ld_Nnis** (`LoadDataFromNewmk`) uses zero-based column numbers for bias and one signal. **Ave** (`LoadDataFromNewmkfab`) uses bias and two already aligned signal columns. Read each file's header before choosing columns. The defaults are examples. These paths interpolate to a regular axis using `Interpolate2/T=2` with the original point count. They do not apply the `.3ds` channel conversions. Preserve the original sampling and perform any required voltage, current and conductance conversions explicitly.
+Under **Spectroscopy → Load individual STS**, **Ld_Nnis** (`LoadDataFromNewmk`) uses zero-based column numbers for bias and one signal. **Ave** (`LoadDataFromNewmkfab`) uses bias and two already aligned signal columns. Read each file's header before choosing columns. The defaults are examples. These paths interpolate to a regular axis using `Interpolate2/T=2` with the original point count. They do not apply the `.3ds` channel conversions. Preserve the original sampling and perform any required voltage, current and conductance conversions explicitly.
 
 **Ave** rescales the sum to the first forward sample. Before interpolation the result at index i is `(Fᵢ+Bᵢ)F₀/(F₀+B₀)`. It agrees with an arithmetic mean when the first forward and backward samples match and are nonzero. Check both F₀ and F₀+B₀ for zero or instability. For separate sweeps or an unscaled mean, load each column independently and keep the original files.
 
@@ -109,7 +109,7 @@ On the lower-left **2** tab, choose the image in **Matrix color scale** using **
 
 ## Layer means
 
-Choose **It3/2** for a real 3D wave. Select **All range? → No** for an interval or **Yes** for the entire sweep. For a Fourier stack, switch to its source folder and choose **Sum(E)** in the FFT window. Both tools return an arithmetic mean of finite samples at each pixel. Three values 2, 4 and 6 give 4. If the last sample is missing, the mean becomes 3. A pixel without finite values gives `NaN`.
+Choose **Matrices → Matrix Engineer → It3/2** for a real 3D wave. Select **All range? → No** for an interval or **Yes** for the entire sweep. For a Fourier stack, choose **Apply 3D FFT** in the 3D viewer, switch to the data folder containing the stack and choose **Sum(E)** in the FFT window. Both tools return an arithmetic mean of finite samples at each pixel. Three values 2, 4 and 6 give 4. If the last sample is missing, the mean becomes 3. A pixel without finite values gives `NaN`.
 
 ### A five-layer example
 
@@ -197,7 +197,9 @@ The SC-SC calculation uses the same empirical form for the tip with the shifted 
 
 ## GapMap
 
-Open the cube with **3D Multifunc. Displayer**, confirm the energy dimension and inspect the spectrum. In **GapMap**, enter the limits of each search window from lower to higher energy in the units of that axis.
+Open the cube with **Workspace → Smart Displayer → 3D Multifunc. Displayer**. Confirm the energy dimension and inspect a spectrum. Click **Gap map** in the viewer, choose the **Mode** and enter each search window from lower to higher energy in the units of that axis. The **Spectroscopy → Gap Map** group on the main panel provides separate tools for curves and linecuts.
+
+The viewer converts the window limits to point indices using the bias offset and step. For a segmented sweep, first check the [individual layer coordinates](#direct-grid-import). If they are uneven, resample a copy onto a calibrated uniform axis and record the interpolation method.
 
 **Copy all three output waves before comparing modes or changing the limits.** A new run on the same cube replaces them. The `<name>_Gap_map` holds the estimate at each spatial pixel. The `<name>_Gap_QC` records how the value was selected. The `<name>_Gap_fit` records the input and fit diagnostics separately. For example, the outputs for `demo_G` are `demo_G_Gap_map`, `demo_G_Gap_QC` and `demo_G_Gap_fit`.
 
@@ -218,7 +220,7 @@ The notes on both diagnostic waves identify the source, rqScope version, mode, e
 | 5 | **G(+)** or **G(−)** | Signed Gaussian center |
 | 6 | **L(+)** or **L(−)** | Absolute peak position after linear background subtraction |
 
-For **GCB(±)** the algorithm smooths the trace and accepts each Gaussian center strictly inside its window. If neither qualifies it uses the two background-subtracted maxima. For example, centers of −1.8 and +2.2 inside the chosen windows give 2.0 with QC 1. If only −1.8 qualifies, the estimate is 1.8 with QC 2. The single-window **G(−)** mode keeps the sign.
+For **GCB(±)** the algorithm applies Igor’s `Smooth 5` to the trace and accepts each Gaussian center strictly inside its window. If neither qualifies it uses the two background-subtracted maxima. For example, centers of −1.8 and +2.2 inside the chosen windows give 2.0 with QC 1. If only −1.8 qualifies, the estimate is 1.8 with QC 2. The single-window **G(−)** mode keeps the sign.
 
 ### Inspect a pixel in the fit wave
 
@@ -234,7 +236,7 @@ Read `<name>_Gap_fit[x][y][layer]` at the same spatial indices as the map. The 1
 
 In **GCB(±)**, window 1 is negative and window 2 is positive. In every single-window mode, window 1 is the selected side, including **G(+)** or **L(+)**. Fields for unattempted fits remain `NaN`. For example, inspect the first pixel of a **G(+)** result with `Print demo_G_Gap_QC[0][0], demo_G_Gap_fit[0][0][3]`. The second number is the center from `G1Center`.
 
-**A positive QC code identifies the calculation used.** Inspect the corresponding `Err` and `Quit` fields (Igor's `V_FitError` and `V_FitQuitReason`) and the original spectrum before interpreting a peak. A finite map value alone cannot establish fit quality.
+**A positive QC code identifies the calculation used.** Inspect the corresponding `Err` and `Quit` fields (Igor's `V_FitError` and `V_FitQuitReason`) and the original spectrum before interpreting a peak. A finite map value alone cannot establish fit quality. In **GCB(±)** both linear fits run even if the Gaussian centers qualify. A recorded linear fit therefore does not tell you whether the fallback was used. Check for QC 4. The second linear fit uses the residual after the first subtraction.
 
 The input check covers the whole trace before smoothing. A single zero, a mixture of zeros and missing values, or a constant nonzero spectrum still reaches the fitting routine. An in-bounds window needs at least four finite points for the Gaussian fit or two for the line. A fit with a nonzero error code supplies no estimate.
 
@@ -244,9 +246,9 @@ The viewer attempts an automatic histogram fit only when all pixels are finite, 
 
 ## PR-QPI
 
-Choose **Fourier analysis → PR-QPI → Do it** or call `DBD_PRQPI` on a conductance cube. All four modes write `<input>_PR_QPI`. Record the mode and duplicate the result before changing it.
+Choose **Fourier analysis → PR-QPI → Do it**. For a conductance cube named `grid`, the equivalent command for the default mode is `DBD_PRQPI("grid",1)`. All four modes write `<input>_PR_QPI`. Record the mode and duplicate the result before changing it.
 
-**Use a uniform bias axis in dimension 2.** The procedure pairs indices using the origin and increment. Zero can fall halfway between samples. If only some layers have opposite-bias partners, unmatched layers become `NaN`. If none pair, the procedure stops. A list of bias labels alone cannot calibrate this calculation.
+**Use a uniform bias axis in dimension 2.** For an origin V₀ and increment ΔV, layer i pairs with `round(−2V₀/ΔV) − i`. The mirror index −2V₀/ΔV must be within 0.001 of an integer. Zero can fall halfway between samples. If only some layers have opposite-bias partners, unmatched layers become `NaN`. If none pair, the procedure stops. A list of bias labels alone cannot calibrate this calculation.
 
 At the same wavevector, let A be the complex Fourier coefficient at the selected bias and B the coefficient at the opposite bias.
 
@@ -257,15 +259,19 @@ At the same wavevector, let A be the complex Fourier coefficient at the selected
 | 3 · Phase Cal. & cvtcmplx(src) | Project A onto the phase of B. | Full complex FFT |
 | 4 · Phase Cal. & real(src) | Project first, then average over four rotations. | Same requirement as mode 2 plus a square grid and equal absolute spacing on both axes |
 
-Modes 3 and 4 compute `Re(A × conj(B)) / abs(B)` before averaging. A zero reference B gives `NaN`. If A is zero and B is nonzero, the projection is zero. For example, A = 3 + 4i and B = 2i give a projection of 4. Reversing the reference phase by π changes the sign.
+Modes 3 and 4 compute `Re(A × conj(B)) / abs(B)`. Only mode 4 applies a subsequent rotational average. A zero reference B gives `NaN`. If A is zero and B is nonzero, the projection is zero. For example, A = 3 + 4i and B = 2i give a projection of 4. Reversing the reference phase by π changes the sign.
 
 Mode 4 rotates Fourier bins around the zero-frequency bin with periodic indexing. On a 16 × 16 grid this keeps the origin at (8, 8). A missing contribution leaves the fourfold average undefined. Choose a mode without averaging to inspect directional differences.
 
 ## C4 and C6
 
-Open a calibrated real 2D image. In **Fourier analysis → FFT Engineer**, choose **Launch C4** for two directions or **Launch C6** for three directions on a triangular or honeycomb lattice. Use the A and B peak controls beside the selected launch button. The C6 workspace stores its own vectors and results.
+Open a calibrated real 2D image. In **Fourier analysis → FFT Engineer**, choose **Launch C4** for two directions or **Launch C6** for three directions on a triangular or honeycomb lattice. Use the A and B peak controls beside the selected launch button. The C6 workspace stores its own vectors and results. The coordinates in both windows are in cycles per spatial unit.
 
-After **Launch C4** or **Launch C6**, select the peaks and save Q. In **Lckin/Ftd**, edit QAX/QAY or QBX/QBY below the enlarged peaks. C6 also offers constrained QCX/QCY. The standalone C4 **Old** lock-in shows read-only coordinates. Its separate **FFT Filter** shows the stored half-spectrum at the same reciprocal scale as the full spectrum. Partial coverage is expected.
+For **C4**, draw a marquee around the first Bragg peak in the FFT window and click **Get A**. Repeat for the second peak with **Get B**. Choose **Lckin/Ftd** and leave **Which Q?** on **Just Fitted** to use the measured vectors. Edit **QAX/QAY** or **QBX/QBY** below the enlarged peaks. To reuse that selection, click **Save Q** in this window. This replaces `GlobalQA` and `GlobalQB` in the source data folder. Choose **Global** in a subsequent calculation to read those waves.
+
+For **C6**, the FFT window has its own **Save Q** and **Global Q** controls. See [sixfold analysis](#sixfold-analysis) for the third peak and the constrained QCX/QCY fields.
+
+The standalone C4 **Old** lock-in shows read-only coordinates. Its separate **FFT Filter** shows the stored half-spectrum at the same reciprocal scale as the full spectrum. Partial coverage is expected.
 
 For C4, missing values are zero-filled in a working image. Check the mask around defects. The combined filter can address the conjugate peak in a real FFT half-spectrum while demodulation keeps the signed Q.
 
@@ -321,7 +327,7 @@ For a closer look at a peak, draw a small marquee and use **Refine Q**. The calc
 | Tool | Read the result |
 |---|---|
 | Lock-in | `r6AmpA` and `r6PhiA` give amplitude and phase in radians for A, with corresponding B and C waves. For amplitudes a, b and c, `r6FrA` is (2a − b − c)/(2a + b + c). The other two contrasts cycle the labels. |
-| Correct Amp | A common gain preserves the relative contrasts. The corrected amplitudes are `r6GainA`, `r6GainB` and `r6GainC`. |
+| Correct Amp | The three ratios in `r6AmpRatios` give one common gain, their arithmetic mean. The corrected amplitudes are `r6GainA`, `r6GainB` and `r6GainC`. |
 | FFT Filter | `r6FtdA`, `r6FtdB` and `r6FtdC` each retain a pair of opposite peaks. `r6FtdAll` combines their contributions. |
 | LF drift | The fit unwraps and subtracts the mean of each phase separately. It fits two displacement components to all three phases by least squares, using φᵢ = 2π Qᵢ · u. Inspect `r6Ux`, `r6Uy` and the residuals `r6ResA`, `r6ResB`, `r6ResC` in radians. The corrected image is `r6LF`. Apply the field to a stack on the same XY grid to obtain `r6LF3D`. |
 | Cal Tensor | Inspect the signed strain components `r6Exx`, `r6Eyy`, `r6Exy` and the rotation `r6Rotation` in radians. Plane subtraction changes the uniform part of the strain. |
@@ -329,9 +335,11 @@ For a closer look at a peak, draw a small marquee and use **Refine Q**. The calc
 | Shear | Use **Go** for an image or the adjacent **3D** for a stack. The corrected waves are `r6Sheared` and `r6Sheared3D`. |
 | Symmetrization | Use a real FFT magnitude image with both axes spanning Q = 0. **C6** averages six rotations. **D6** also includes the six reflections. **M0** through **M150** use individual mirror axes spaced by 30° from the reference axis. **Sym. All** compares all eight averages with the input. |
 
+**How C6 calibrates amplitudes.** For each direction, the routine first subtracts the lock-in reconstructions of the other two directions. It measures half the peak-to-peak range along a centered line segment on that residual image. **Periods** sets the segment length in periods of the selected Q vector. The default is one period. **Offset (°)** rotates all three segments. Each segment must fit entirely inside the image. The calibration ratio uses the mean half range and mean lock-in amplitude over the same valid pixels. Keep these settings with the gain when comparing images.
+
 ## Drift and strain
 
-Open **Results** to compare the input, corrected image and both displacement components. Both symmetries provide **Phase** and **FFT**. C4 adds **Jumps** and **Padded IFFT**. C6 adds **Residual** for the phase left after the displacement fit. Switching tabs only changes what is visible. W edits recalculate the data and keep the active tab.
+Choose **LF drift** in the C4 or C6 FFT window after selecting the Bragg peaks. Open **Results** to compare the input, corrected image and both displacement components. Both symmetries provide **Phase** and **FFT**. C4 adds **Jumps** and **Padded IFFT**. C6 adds **Residual** for the phase left after the displacement fit. Switching tabs only changes what is visible. W edits recalculate the data and keep the active tab.
 
 ### Apply the displacement field
 
@@ -345,7 +353,10 @@ A source point outside the image gives `NaN`. Four updates can leave substantial
 
 ### Read strain components
 
-Compare signed components under the same displacement and background-subtraction settings. The panel defaults to second-order polynomial subtraction. Near the boundary it uses one-sided derivatives where possible and returns `NaN` where a derivative cannot be estimated. Angle scans report unsigned magnitudes. Removing a plane can change uniform strain, and scanner distortion can contribute to apparent strain.
+On the **Fourier analysis** tab, find **Tensor 4** and **Tensor 6** under **Nano. Strain**. Check the background settings before comparing signed components. Subtracting a displacement plane changes uniform strain, and scanner distortion can contribute to apparent strain.
+
+- **C4 · Tensor 4** starts with a polynomial order of 2. Set the order to 0 to retain the original displacement background. Each derivative uses the previous sample if finite, then the next sample if necessary. A missing center or no usable neighbor gives `NaN`. Angle scans report unsigned magnitudes.
+- **C6 · Cal Tensor** starts with **Subtract fitted displacement planes** unchecked. The derivatives use centered differences in the interior and one-sided differences at the image edges. `r6Exy` stores half the sum of the two cross derivatives. `r6Rotation` stores half their signed difference in radians.
 
 ## Models
 
@@ -404,7 +415,7 @@ To assign a topological phase to a selected pairing, check the bulk gap over the
 
 **Standard** is active by default, including when the log window is closed. For a workflow that must run without new analysis log entries, call `RQL_Set(0)` before the first operation. Save the PXP to retain that choice. Use `RQL_Set(1)` to resume Standard or `RQL_Set(2)` for frequent control changes. The levels apply to the current experiment.
 
-Choose **rqScope → Analysis Log…** or enter `RQL_Open()` to inspect entries. The window can take focus. Return to your data graph before running a command that uses the front graph or its cursors. Reserve `root:Packages:rqScope:AnalysisLog:` for the logger and review saved paths and parameters before sharing the experiment.
+Choose **rqScope → Analysis Log…** or enter `RQL_Open()` to inspect entries. Click **Refresh** after a calculation. The [Analysis Log guide](ANALYSIS_LOG.md) explains how to compare runs and export the records. The window can take focus. Return to your data graph before running a command that uses the front graph or its cursors. Reserve `root:Packages:rqScope:AnalysisLog:` for the logger and review saved paths and parameters before sharing the experiment.
 
 For a reproducible comparison, save the original data, chosen channels, bias convention, axis units, calibration, selected region and processing parameters. Keep the map, diagnostic waves and any masks together. C6 writes a separate `r6History` wave. Check both histories for file paths and identifiers before sharing a PXP.
 

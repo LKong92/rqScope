@@ -75,7 +75,7 @@ Function RQS_AboutAction(ctrlName) : ButtonControl
 	RQL_Event("button","RQS_AboutAction","ctrlName="+RQL_S(ctrlName),1) // RQL29
 	strswitch(ctrlName)
 		case "rqsDocs":
-			BrowseURL "https://github.com/LKong92/rqScope/tree/main/docs"
+			BrowseURL "https://lkong92.github.io/rqScope/"
 			break
 		case "rqsCite":
 //			DoAlert 0, "Kong, Lingyuan (2026). rqScope, version 9.04.37 [Computer software].\rhttps://github.com/LKong92/rqScope\r\rCite the version used in your analysis."

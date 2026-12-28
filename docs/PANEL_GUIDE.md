@@ -6,7 +6,7 @@ For new installations, include `Load_rqScope` and run `rqScope()`. Existing proj
 
 ## Six-column layout
 
-Use the [interactive panel guide](PANEL_GUIDE.html#six-column-layout) to search by control or procedure name. The six columns contain 283 controls in 44 fixed groups. The five tabs and hidden controls have separate entries.
+Use the [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) to search by control or procedure name. The six columns contain 283 controls in 44 fixed groups. The five tabs and hidden controls have separate entries.
 
 ![rqScope main interface](assets/rqscope_main.png)
 
@@ -14,7 +14,7 @@ rqScope 9.04.42 opens on the right. The panel measures 1,104 × 830 logical poin
 
 - [**Workspace → Utilities**](#utilities) · Jump Cal is the pink button above CtG and LtE. It opens stepmove for signed X and Y distances in nm.
 - [**Workspace → Smart Displayer**](#smart-displayer) · Choose Launch Linecut in the 3D viewer to see the path beside the extracted spectra. Choose FreeHand, draw with A and click Go. Multi-map compares g, I, T, Z, signed R, ρ and L with their FFTs at the bias set in the viewer.
-- [**Spectroscopy → Gap Map**](#gap-map) · Find spectrum and linecut tools here. For a cube, open the 3D Viewer from Workspace → Smart Displayer and choose GapMap.
+- [**Spectroscopy → Gap Map**](#gap-map) · Find spectrum and linecut tools here. For a cube, open the 3D Viewer from Workspace → Smart Displayer and choose Gap map.
 - [**Matrices → Matrix Engineer**](#matrix-engineer) · Pad 2D sits beside 1D. The yellow box groups Shear and Demo.
 - [**Fourier analysis → FFT Engineer**](#fft-engineer) · Choose Launch C4 for the original two directions or Launch C6 for triangular and honeycomb lattices. Mark peaks A and B with separate marquees. C6 derives C and also accepts a third measurement.
 - [**Fourier analysis → 2D Lock-in**](#2d-lock-in) · Use Lckin/Ftd to edit the Q coordinates below each peak. The standalone C4 Old window displays read-only vectors. In C4 Correct Amp, Offset (°) rotates both moving windows relative to their own Q vectors. The standalone Cr dialog takes a QA angle and a common period for perpendicular directions. Map min and Map max adjust both amplitude maps. Gain stays fixed when only the color limits change. Each C4 or C6 contrast map uses its own color scale, including in Correct Amp. Check the limits before comparing colors.
@@ -3315,9 +3315,9 @@ In Matrix color scale, click Capture with the image graph in front. The top slid
 - Source: `Kong_Igor_panel.ipf:972`
 
 
-## 3D Viewer → GapMap
+## 3D viewer → Gap map
 
-In **3D Multifunc. Displayer**, select **GapMap** and set the search windows in energy-axis units. Save `<name>_Gap_map`, `<name>_Gap_QC` and `<name>_Gap_fit` together before changing modes. See the [status codes and examples](WORKFLOWS.md#gapmap).
+In **3D Multifunc. Displayer**, select **Gap map** and set the search windows in energy-axis units. Save `<name>_Gap_map`, `<name>_Gap_QC` and `<name>_Gap_fit` together before changing modes. See the [status codes and examples](WORKFLOWS.md#gapmap).
 
 ## Internal Panels and Secondary Windows
 

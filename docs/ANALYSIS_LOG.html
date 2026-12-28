@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis Log · rqScope</title>
+<meta name="description" content="Analysis Log for rqScope 9.04.42 in Igor Pro.">
+<link rel="canonical" href="https://lkong92.github.io/rqScope/ANALYSIS_LOG.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/manual.js"></script>
+</head>
+<body class="guide">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="bar span">
+<a class="brand" href="index.html" aria-label="rqScope manual home"><img src="assets/brand.svg" width="113" height="32" alt="rqScope"><span>Manual</span></a>
+<button id="nav-open" aria-label="Toggle navigation" type="button" aria-controls="global" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="global" aria-label="Main"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Workflows</a><a href="FUNCTION_BOOK.html">Function book</a>
+<details id="more"><summary>Reference <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="PANEL_GUIDE.html">Panel guide</a><a href="ANALYSIS_LOG.html" aria-current="page">Analysis Log</a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX</a><a href="STARTUP_STATE.html">Startup settings</a><a href="VALIDATION.html">Validation</a><a href="SUMMARY.html">Package summary</a><a href="CHANGELOG.html">Update log</a><a href="start.html#citing-rqscope">Citation</a></div></details>
+<a href="https://github.com/LKong92/rqScope" class="remote">GitHub <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+</div></header>
+<main id="main" class="span layout">
+<aside class="side"><div class="sidebox"><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div><button id="jump" type="button" aria-expanded="false" aria-controls="chapters">On this page <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="chapters"><div class="side-title">On this page</div><nav aria-label="Contents"><a href="#c6-history" class="major">C6 history</a><a href="#choose-a-recording-level" class="major">Choose a recording level</a><a href="#reading-filter-and-fit-records" class="major">Reading filter and fit records</a><a href="#check-a-layer-mean" class="major">Check a layer mean</a><a href="#read-a-viewer-gapmap" class="major">Read a viewer GapMap</a><a href="#inspect-compare-and-export" class="major">Inspect, compare and export</a><a href="#event-fields" class="major">Event fields</a><a href="#what-each-stage-establishes" class="sub">What each stage establishes</a><a href="#coverage-and-limits" class="major">Coverage and limits</a><a href="#before-sharing-an-experiment" class="major">Before sharing an experiment</a></nav>
+<div class="side-title">Browse the manual</div><nav aria-label="Related"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Analysis workflows</a><a href="PANEL_GUIDE.html">Panel guide</a><a href="FUNCTION_BOOK.html">Function book</a><a href="VALIDATION.html">Validation</a></nav></div></div></aside>
+<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.42 </div><h1>Analysis Log</h1>
+<p>Choose <strong>rqScope → Analysis Log…</strong> or enter <code>RQL_Open()</code> in Igor. The log opens in a separate window. You can work with the window closed, open it after a calculation and click <strong>Refresh</strong> to see the latest entries. Save the packed experiment (PXP) to keep the records and the selected level.</p>
+<p><a href="#check-a-layer-mean">Try a layer mean</a> · <a href="#read-a-viewer-gapmap">Interpret a GapMap</a> · <a href="#event-fields">Look up a field</a> · <a href="#before-sharing-an-experiment">Check before sharing</a></p>
+<h2 id="c6-history">C6 history</h2>
+<p><a href="WORKFLOWS.html#sixfold-analysis">Launch C6</a> keeps a separate text wave, <code>r6History</code>, in the image’s C6 results folder. It timestamps launches, accepted Q selections, calculation updates and <strong>Save Q</strong>. An update records the mode, W and whether LF was needed. The recording levels and CSV export below apply only to the standard Analysis Log. Check <code>r6History</code> for Igor wave paths before sharing an experiment.</p>
+<h2 id="choose-a-recording-level">Choose a recording level</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Igor command</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td><code>RQL_Set(0)</code></td>
+<td>Stops adding events. Existing rows remain available.</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td><code>RQL_Set(1)</code></td>
+<td>Default. Records button callbacks, procedure entries and arguments, popup and checkbox changes, and selected calculation details.</td>
+</tr>
+<tr>
+<td>Detailed</td>
+<td><code>RQL_Set(2)</code></td>
+<td>Adds frequent events from editable controls, sliders, tabs and list boxes, plus selected marquee and cursor spectrum calls.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose a level in <strong>Recording</strong> or use the command for the current experiment. Use <code>Print RQL_Mode()</code> to check the active value. A successful <code>RQL_Set</code> call returns the requested level. A return value of −1 means the change failed. Standard and Detailed capture rows quietly. Igor still shows its usual commands, messages and errors in History. Use Detailed when investigating a sequence of edits and return to Standard afterwards to limit log growth.</p>
+<h2 id="reading-filter-and-fit-records">Reading filter and fit records</h2>
+<p>The <code>args</code> entries retain their original parameter order. For the Gaussian workflows, <code>avedia</code> is W in spatial axis units. Selected <code>call</code> entries, including <code>lockinpnew</code> and <code>FTnew</code>, also report <code>FWHM_real</code> as W/π. The two empirical spectroscopy buttons add <code>model=empirical_real_numerator</code> to their <code>button</code> entries. A direct call can omit the button event. Record the procedure name, fixed coefficients and input waves as well as the fitted values.</p>
+<p>The suggested command uses only the original <code>args</code> fields. <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_width_log.itx">Check the suggestions</a> for an example with W = 40. See the <a href="WORKFLOWS.html#gaussian-width">Gaussian width convention</a> and <a href="WORKFLOWS.html#spectral-fits">empirical fit parameters</a>.</p>
+<h2 id="check-a-layer-mean">Check a layer mean</h2>
+<p>To see the difference between requested coordinates and sampled layers, use a fresh copy of the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp">template</a>. Enter each line in Igor. The example creates a small test cube and a result wave.</p>
+<pre class="igorpro"><code>Make/D/N=(4,3,5) logCube=2*r+10*p+100*q
+SetScale/P z,-2,1,&quot;mV&quot;,logCube
+RQS_MeanLayers(logCube,1,-1,2)
+Print logCube_integ[0][0], logCube_integ[3][2]
+RQL_Open()</code></pre>
+<p>Expect <strong>4</strong> and <strong>234</strong>. With Standard recording, the calculation adds four rows for <code>RQS_MeanLayers</code> under one run ID. The window lists the newest event at the top, so read these rows from the bottom up.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>How to read this example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>call</code></td>
+<td>The requested endpoints are +1 and −1 mV on dimension 2. A direct function call can start here without a button row.</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>Check the full wave path and the five layers starting at −2 mV with a 1 mV step.</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>The requested order gives indices 3 and 1. The calculation uses indices 1 through 3 inclusive, so <code>layers=3</code>.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Look for <code>logCube_integ</code>. The result retains the first two dimensions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The following commands reuse the same output name. Duplicate the first output now if you need to keep it.</p>
+<ol type="1">
+<li>Enter <code>RQS_MeanLayers(logCube,2,1,2)</code>. The mean at the origin should now be <strong>7</strong>.</li>
+<li>Click <strong>Refresh</strong>. Select the newest <code>axis</code> row for <code>RQS_MeanLayers</code> and click <strong>Compare previous</strong>. The new interval uses layers 3 and 4. The earlier interval used layers 1 through 3.</li>
+<li>To try a parameterized procedure, enter <code>SumlayerFFT3D2("logCube",1,-1,2)</code>. Refresh and select its <code>args</code> row. Check the suggestion under <strong>Selected event</strong> before using <strong>Copy command</strong>.</li>
+</ol>
+<p>For a viewer FFT stack, choose <strong>Apply 3D FFT</strong> in the 3D viewer. Keep the folder containing the stack active and choose <strong>Sum(E)</strong> in the FFT window. Check <code>args</code> for the accepted limits and <code>axis</code> for the layer count. In the viewer test, +1 to −1 mV resolved to indices 110 through 90, or 21 layers. Seven rows shared a run ID from the button callback to the output. Your indices depend on the stack's bias coordinates.</p>
+<h2 id="read-a-viewer-gapmap">Read a viewer GapMap</h2>
+<p>Choose <strong>Gap map</strong> in the 3D viewer, then check the mode and window limits. The <code>call</code> row captures the arguments of the calculation function. The <code>axis</code> row includes the bias dimension, offset, step, units and rounded point indices. For two windows, check both pairs of indices.</p>
+<p>At the end of the map calculation, the <code>summary</code> row gives counts from the QC wave. The two-window categories are <code>both</code>, <code>left</code>, <code>right</code> and <code>fallback</code>. The single-window categories are <code>G</code> and <code>L</code>. Check <code>zero</code>, <code>noFinite</code>, <code>noEstimate</code> and <code>pending</code> for missing or unfinished estimates.</p>
+<p>The fit flags can overlap these categories. In GCB(±), the routine attempts both linear fits even when it uses a Gaussian estimate. Check the pixel’s QC code to identify the estimate that contributed to the map. <code>errorPixels</code> and <code>nonzeroQuitPixels</code> count pixels with a recorded nonzero fit error or termination code. <code>negativeAmpPixels</code> counts pixels with a negative Gaussian amplitude. Inspect the <a href="WORKFLOWS.html#gapmap">QC codes and fit layers</a> before interpreting a peak. A recorded output does not establish convergence or peak quality. Preserve the map, QC and fit waves before changing the settings.</p>
+<p>Detailed can produce the same number of events as Standard. In the three-level viewer check, each recorded GCB(±) calculation added nine rows. The gap map and both diagnostic waves matched the Off run byte for byte.</p>
+<h2 id="inspect-compare-and-export">Inspect, compare and export</h2>
+<p>The upper list shows up to <strong>1,000 recent events</strong>, newest first. The status line shows how many events are displayed and how many are stored. Select a row to see the full details, data folder, run and build in <strong>Selected event</strong>.</p>
+<ul>
+<li><strong>Refresh</strong> reloads the list and selects the newest event. Until you refresh, the window keeps the displayed rows so another calculation cannot shift your selection to a different event.</li>
+<li><strong>Compare previous</strong> finds the nearest earlier row from a different run with the same procedure and stage. It compares the recorded details as text. When a stage has several waves, check that the two paths refer to the inputs or outputs you meant to compare. Matching details alone do not establish that all settings or results matched.</li>
+<li><strong>Copy event</strong> puts one CSV row with all nine fields on the clipboard. The row has no header.</li>
+<li><strong>Copy command</strong> is enabled for supported <code>args</code> rows with finite numbers or simple quoted identifiers such as <code>"logCube"</code>. Free text, missing values and ambiguous details can leave the command blank. The <strong>Sum(E)</strong> callback and <code>makeshearXimagec</code> have no command suggestion because they record wave references. Check the data folder, active graph, input waves and global settings before running a suggestion. Copying a command never runs it.</li>
+<li><strong>Export CSV…</strong> writes a header followed by <strong>all stored events</strong>, oldest first, including entries outside the visible list. Both CSV actions quote fields and double embedded quotes. Fields beginning with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> after optional whitespace receive a leading apostrophe. Use the event wave for the original text.</li>
+</ul>
+<h2 id="event-fields">Event fields</h2>
+<p>The experiment stores a text wave named <code>root:Packages:rqScope:AnalysisLog:Events</code>. Each row has nine fields. A saved <code>Level</code> variable in the same folder overrides Standard. To count the rows after logging starts, enter <code>Print DimSize(root:Packages:rqScope:AnalysisLog:Events,0)</code>. The window uses <code>Recent</code>, <code>Headings</code> and <code>Fields</code> in that folder only for display. Use <code>Events</code> for the full record and leave its note and row order intact.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ID</code></td>
+<td>Sequential row identifier in this log.</td>
+</tr>
+<tr>
+<td><code>Time</code></td>
+<td>Local date and time recorded by Igor. Use ID to order entries within the same second.</td>
+</tr>
+<tr>
+<td><code>Stage</code></td>
+<td>The kind of event recorded. See the table below.</td>
+</tr>
+<tr>
+<td><code>Procedure</code></td>
+<td>Callback, procedure, window macro or function that recorded the event.</td>
+</tr>
+<tr>
+<td><code>Folder</code></td>
+<td>Igor data folder active at that point. Check the full wave path in Detail when a wave lives elsewhere.</td>
+</tr>
+<tr>
+<td><code>Detail</code></td>
+<td>Named values, wave descriptions or a message specific to the stage.</td>
+</tr>
+<tr>
+<td><code>Version</code></td>
+<td>rqScope build that wrote the row.</td>
+</tr>
+<tr>
+<td><code>Command</code></td>
+<td>Optional command suggestion. Empty when reconstruction is unavailable.</td>
+</tr>
+<tr>
+<td><code>Run</code></td>
+<td>Groups related events while the enclosing operation is active. A later command can start a separate group.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-each-stage-establishes">What each stage establishes</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code>, <code>control</code></td>
+<td>A callback started. A script can invoke the same callback as a click.</td>
+</tr>
+<tr>
+<td><code>window</code>, <code>proc</code></td>
+<td>A window macro or a procedure without arguments started.</td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>A parameterized procedure or macro received these arguments, or the Sum(E) dialog returned accepted parameters. Values can also come from a script.</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>A selected internal prompt returned. Check its flag before using the values.</td>
+</tr>
+<tr>
+<td><code>call</code>, <code>state</code>, <code>region</code></td>
+<td>Selected function arguments, settings or marquee coordinates observed at the recorded point.</td>
+</tr>
+<tr>
+<td><code>input</code>, <code>output</code></td>
+<td>A selected wave was inspected. A numeric wave description can include a data checksum, dimension lengths, offsets, steps and units.</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>Axis or index choices for selected calculations.</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>A calculation reached a point that reports counts or results. Inspect the actual output for scientific quality.</td>
+</tr>
+<tr>
+<td><code>cancel</code>, <code>reject</code></td>
+<td>A specifically monitored dialog returned without a selection, or a monitored validation branch rejected the input.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A lone <code>button</code> row can mean that a dialog was dismissed, a window opened or a procedure returned early. Check later rows, the result waves and Igor History. Many callbacks have no explicit completion or cancellation event.</p>
+<h2 id="coverage-and-limits">Coverage and limits</h2>
+<p>Use the <a href="PANEL_GUIDE.html">panel guide</a> to identify a control and the <a href="FUNCTION_BOOK.html">function index</a> to look up its callback.</p>
+<p>The logger captures selected steps in imports, map processing, Fourier analysis, strain analysis and simulation. A viewer GapMap supplies a QC summary. The separate Map76 calculation records its own input, indices and output without the viewer's QC and fit waves.</p>
+<p>Some details need a separate check. The two MATRIX folder loaders use one exit for both cancellation and an invalid path. In the legacy <code>ReturnFermiEandRes</code> procedure, the temperature prompt uses <code>FTemp1</code> while the signature uses <code>FTemp</code>. The log identifies that mismatch and records the prompt value.</p>
+<p>Keep scripts, original inputs and settings needed to reproduce the analysis. The log omits some internal functions, dialog outcomes, cursor positions and graph settings. Arbitrary Igor commands can bypass the logger. Wave names can be reused. A changed checksum can flag different data under the same name, but the log cannot restore overwritten samples.</p>
+<h2 id="before-sharing-an-experiment">Before sharing an experiment</h2>
+<p>The log can include file and folder paths, wave names and entered parameters. Check the PXP, copied text and exported CSV before sending them to someone else. <strong>Off</strong> leaves earlier entries intact. The logger stores events in the experiment and writes a separate file only on explicit export. Saving a PXP retains its event data independently of the length of Igor History.</p>
+
+<div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
+<footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>

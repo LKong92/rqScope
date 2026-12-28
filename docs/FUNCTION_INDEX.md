@@ -1075,7 +1075,7 @@ proc automultiSV(grid,Kc,Db,deltaGs,deltaGt,tem,xrange,Erange,num,mat)
 - Usage: run from Igor with parameters `grid`, `Kc`, `Db`, `deltaGs`, `deltaGt`, `tem`, `xrange`, `Erange`.
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; linecut, slice, or region extraction; spectroscopy, superconducting-gap, or vortex-model analysis. Dialog prompts: Grid = Number of data point; Kc = Coherent length (nm); db = Dyne broadenig (meV); deltaGs = Gap Amplitude of sample (meV); deltaGt = Gap Amplitude of tip (meV); tem = Temperature (K). Code behavior: duplicates or stages waves for downstream processing; asks the user for parameters through Igor prompts. Main internal calls: `testint()`.
 - Parameters:
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
   - `Kc`: Coherent length (nm)
   - `Db`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `deltaGs`: Gap Amplitude of sample (meV)
@@ -1132,7 +1132,7 @@ proc Batchscalingoure(xmin,xmax,ymin,ymax,po,grid)
   - `ymin`: Axis limit or numeric range boundary used for cropping, fitting, or display.
   - `ymax`: Axis limit or numeric range boundary used for cropping, fitting, or display.
   - `po`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
 - Source: `Models.ipf:411`
 
 #### `d3dsimu`
@@ -1348,7 +1348,7 @@ proc indivlinecut(grid,Kc,Db,deltaGs,deltaGt,tem,xrange,Erange,rv)//
 - Usage: run from Igor with parameters `grid`, `Kc`, `Db`, `deltaGs`, `deltaGt`, `tem`, `xrange`, `Erange`.
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; linecut, slice, or region extraction; matrix resampling, scaling, or reshaping. Dialog prompts: Grid = Number of data point; Kc = Coherent length (nm); db = Dyne broadenig (meV); deltaGs = Gap Amplitude of sample (meV); deltaGt = Gap Amplitude of tip (meV); tem = Temperature (K). Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; differentiates wave data; asks the user for parameters through Igor prompts. Main internal calls: `integrate1d()`.
 - Parameters:
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
   - `Kc`: Coherent length (nm)
   - `Db`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `deltaGs`: Gap Amplitude of sample (meV)
@@ -1451,7 +1451,7 @@ proc linkstsmap_P2(name,num,haha,start)
 - Parameters:
   - `name`: Batch name
   - `num`: Total number of STSs
-  - `haha`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `haha`: String argument.
   - `start`: Start point, index, or coordinate for the selected range.
 - Source: `Miscellaneous_Codes.ipf:7344`
 
@@ -1547,7 +1547,7 @@ proc normstsline(mat)/////delete a line fitted all range
 - Purpose: fits a line to each numbered spectrum and subtracts the fitted background in place.
 - Usage: `normstsline("sts")` checks the current folder for consecutive spectra starting at `sts1`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `mat`: String argument.
 - Source: `Miscellaneous_Codes.ipf:5763`
 
 #### `openmat3dslicer`
@@ -1577,7 +1577,7 @@ Proc slice1ddpro(matt)
 - Usage: run from Igor with parameters `matt`.
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; linecut, slice, or region extraction; Igor wave/matrix/cube data operation. Main internal calls: `slice1dd()`.
 - Parameters:
-  - `matt`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `matt`: String argument.
 - Source: `UNISOKU3dscutextract.ipf:31`
 
 #### `STSev`
@@ -1610,7 +1610,7 @@ proc testint(grid,Kc,Db,deltaGs,deltaGt,tem,xrange,Erange,rv)//
 - Usage: run from Igor with parameters `grid`, `Kc`, `Db`, `deltaGs`, `deltaGt`, `tem`, `xrange`, `Erange`.
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; differentiates wave data. Main internal calls: `integrate1d()`.
 - Parameters:
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
   - `Kc`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `Db`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `deltaGs`: Step size or energy/voltage increment used by the calculation.
@@ -1661,7 +1661,7 @@ Function calGS(xmin,xmax,ymin,ymax,po,grid)
   - `ymin`: Axis limit or numeric range boundary used for cropping, fitting, or display.
   - `ymax`: Axis limit or numeric range boundary used for cropping, fitting, or display.
   - `po`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
 - Source: `Models.ipf:428`
 
 #### `calGSpo`
@@ -1676,7 +1676,7 @@ Function calGSpo(xmin,xmax,tem,po,grid)
   - `xmax`: Axis limit or numeric range boundary used for cropping, fitting, or display.
   - `tem`: Temperature parameter, usually in kelvin when used in spectral modeling.
   - `po`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
 - Source: `Models.ipf:522`
 
 #### `color3s_followtopo`
@@ -1686,7 +1686,7 @@ Function color3s_followtopo(name,tt,topo)
 ```
 - Notes: V.Auxiliary Functions Usage: call as `color3s_followtopo(name, tt, topo)`. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `gethistgram_npcolor()`, `grabwinchild()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `topo`: Topography wave or topography-derived reference data.
 - Source: `Lattice Segregation.ipf:1672`
@@ -1699,7 +1699,7 @@ Function color3s_followtopo2(name,tt,topo)
 - Usage: call as `color3s_followtopo2(name, tt, topo)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; graph display, formatting, or window management. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `gethistgram_npcolor()`, `grabwinchild2()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `topo`: Topography wave or topography-derived reference data.
 - Source: `Lattice Segregation.ipf:1696`
@@ -1712,7 +1712,7 @@ Function color3s_followtopof(name,tt,topo)
 - Usage: call as `color3s_followtopof(name, tt, topo)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; graph display, formatting, or window management. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `gethistgram_npcolor()`, `grabwinchild()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `topo`: Topography wave or topography-derived reference data.
 - Source: `Lattice Segregation.ipf:1720`
@@ -1739,11 +1739,11 @@ Function func_give_area1(namex,namey,surfx_x,surfx_y,griddelta,lattice)//extrapo
 - Usage: call as `func_give_area1(namex, namey, surfx_x, surfx_y, griddelta, lattice)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `namex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `namey`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `surfx_x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfx_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `namex`: Igor wave reference.
+  - `namey`: Igor wave reference.
+  - `surfx_x`: Igor wave reference.
+  - `surfx_y`: Igor wave reference.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:7687`
 
@@ -1757,9 +1757,9 @@ Function func_give_area2(surfx_x,surfx_y,inside_out,sizegrid,griddelta,lattice)/
 - Parameters:
   - `surfx_x`: Used in: Make/O/N=(3*dimsize(surfx_x,0)) tempx
   - `surfx_y`: Used in: Make/O/N=(3*dimsize(surfx_y,0)) tempy
-  - `inside_out`: Step size or energy/voltage increment used by the calculation.
-  - `sizegrid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `inside_out`: Igor wave reference.
+  - `sizegrid`: Numeric argument.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:7743`
 
@@ -1771,10 +1771,10 @@ Function func_give_area2_old(surfx_x,surfx_y,sizegrid,griddelta,lattice)
 - Usage: call as `func_give_area2_old(surfx_x, surfx_y, sizegrid, griddelta, lattice)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `surfx_x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfx_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `sizegrid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `surfx_x`: Igor wave reference.
+  - `surfx_y`: Igor wave reference.
+  - `sizegrid`: Numeric argument.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:7975`
 
@@ -1786,15 +1786,15 @@ Function func_homework5a(namex,namey,surfx_x,surfx_y,surfy_x,surfy_y,xnoise,ynoi
 - Usage: call as `func_homework5a(namex, namey, surfx_x, surfx_y, surfy_x, surfy_y, xnoise, ynoise)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `namex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `namey`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `surfx_x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfx_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfy_x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfy_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `xnoise`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `ynoise`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `sizegrid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `namex`: Igor wave reference.
+  - `namey`: Igor wave reference.
+  - `surfx_x`: Igor wave reference.
+  - `surfx_y`: Igor wave reference.
+  - `surfy_x`: Igor wave reference.
+  - `surfy_y`: Igor wave reference.
+  - `xnoise`: Igor wave reference.
+  - `ynoise`: Igor wave reference.
+  - `sizegrid`: Numeric argument.
   - `thenumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - ... 2 additional parameters
 - Source: `Pierre's Template.ipf:22505`
@@ -1807,8 +1807,8 @@ Function func_vol_lac0(namex,namey)//extrapolates the curve on the x-grid and y-
 - Usage: call as `func_vol_lac0(namex, namey)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `namex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `namey`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `namex`: Igor wave reference.
+  - `namey`: Igor wave reference.
 - Source: `Pierre's Template.ipf:22678`
 
 #### `func_vol_lac1`
@@ -1819,11 +1819,11 @@ Function func_vol_lac1(namex,namey,surfx_x,surfx_y,griddelta,lattice)//extrapola
 - Usage: call as `func_vol_lac1(namex, namey, surfx_x, surfx_y, griddelta, lattice)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `namex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `namey`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `surfx_x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfx_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `namex`: Igor wave reference.
+  - `namey`: Igor wave reference.
+  - `surfx_x`: Igor wave reference.
+  - `surfx_y`: Igor wave reference.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:22692`
 
@@ -1837,9 +1837,9 @@ Function func_vol_lac2(surfx_x,surfx_y,inside_out,sizegrid,griddelta,lattice)//c
 - Parameters:
   - `surfx_x`: Used in: Make/O/N=(3*dimsize(surfx_x,0)) tempx
   - `surfx_y`: Used in: Make/O/N=(3*dimsize(surfx_y,0)) tempy
-  - `inside_out`: Step size or energy/voltage increment used by the calculation.
-  - `sizegrid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `inside_out`: Igor wave reference.
+  - `sizegrid`: Numeric argument.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:22750`
 
@@ -1852,14 +1852,14 @@ Function func_vol_lac3(tsurfx_x,tsurfx_y,sizegrid,griddelta,lattice,px,py,pdeep,
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward.
 - Parameters:
   - `tsurfx_x`: Used in: Duplicate/O tsurfx_x sq_distance2
-  - `tsurfx_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `sizegrid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `tsurfx_y`: Igor wave reference.
+  - `sizegrid`: Numeric argument.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `px`: Used in: Duplicate/O px mxtemp
   - `py`: Used in: Duplicate/O py mytemp
-  - `pdeep`: Step size or energy/voltage increment used by the calculation.
-  - `inside_out`: Step size or energy/voltage increment used by the calculation.
+  - `pdeep`: Igor wave reference.
+  - `inside_out`: Igor wave reference.
 - Source: `Pierre's Template.ipf:22845`
 
 #### `getsinglests`
@@ -1871,7 +1871,7 @@ Function getsinglests(name,pp,qq,zn)
 - Usage: call as `getsinglests(name, pp, qq, zn)`.
 - Notes: Utility function for matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `RQS_NormalizeSpectrum()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `pp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `qq`: Momentum or Q-vector coordinate/index.
   - `zn`: Layer/index value selecting a slice of a 3D wave or energy stack. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -1886,7 +1886,7 @@ Function getsinglestsf(name,pp,qq,zn)
 - Usage: call as `getsinglestsf(name, pp, qq, zn)`.
 - Notes: Utility function for matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; extracts image/wave statistics. Main internal calls: `autoremovejump1D()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `pp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `qq`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `zn`: Layer/index value selecting a slice of a 3D wave or energy stack. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -1931,7 +1931,7 @@ Function/S KP_GridSafeStem(stem)
 ```
 - Purpose: converts a grid or linecut folder name to a prefix suitable for Igor wave names.
 - Parameters:
-  - `stem`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `stem`: String argument.
 - Source: `UNISOKU3dscutextract.ipf:854`
 
 #### `KP_GridStemFromG`
@@ -2063,7 +2063,7 @@ Function KP_NanonisCommonConversion(w, [driveamp, modulated])
 - Parameters:
   - `w`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `[driveamp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `modulated]`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `modulated]`: String argument.
 - Source: `KP_NanonisLoaders.ipf:712`
 
 #### `KP_NanonisCommonDataAvg`
@@ -2097,7 +2097,7 @@ Function KP_NanonisCommonVariableString(name, value)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; linecut, slice, or region extraction. Main internal calls: `char2num()`, `RemoveEnding()`, `GrepString()`, `str2num()`.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `value`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `value`: String argument.
 - Source: `KP_NanonisLoaders.ipf:804`
 
 #### `KP_RecordLoadedFile`
@@ -2148,7 +2148,7 @@ function linkstsmap2(name,num,haha,start)
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `num`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `haha`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `haha`: String argument.
   - `start`: Start point, index, or coordinate for the selected range.
 - Source: `Miscellaneous_Codes.ipf:7355`
 
@@ -2315,7 +2315,7 @@ Function Matrixtranspose_off(name)
 - Usage: call as `Matrixtranspose_off(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:438`
 
 #### `MX9NextSTSName`
@@ -2349,8 +2349,8 @@ Function MX9TopoShowSourceTable(nameLog, fileLog, folder)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `MX9SpectraListSlotOK()`, `MX9SpectraArchiveList()`, `num2istr()`, `width()`.
 - Parameters:
   - `nameLog`: Used in: Duplicate nameLog, $namesPath
-  - `fileLog`: File name or file-derived label used by the loader/export routine.
-  - `folder`: File-system path or data-folder string used for loading or saving data.
+  - `fileLog`: Igor wave reference.
+  - `folder`: String argument.
 - Source: `OmicronMatrixLoader.ipf:685`
 
 #### `RQS_PRFourfoldGrid`
@@ -2372,10 +2372,10 @@ Function RQV3Cuts(grid,lh,lv,fh,fv,xn,yn,zn)
 - Purpose: Display horizontal and vertical linecuts with their Fourier transforms in the 3D viewer.
 - Parameters:
   - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `lh`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `lv`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `fh`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `fv`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `lh`: Igor wave reference.
+  - `lv`: Igor wave reference.
+  - `fh`: Igor wave reference.
+  - `fv`: Igor wave reference.
   - `xn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `zn`: Layer/index value selecting a slice of a 3D wave or energy stack. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -2390,7 +2390,7 @@ Function RQV3Image(grid,slice,xn,yn)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; symmetry or reflection processing; linecut, slice, or region extraction. Code behavior: opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `StringMatch()`, `elseif()`, `RQV3PairFrame()`, `max()`, `min()`, `ceil()`.
 - Parameters:
   - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `slice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `slice`: Igor wave reference.
   - `xn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:11420`
@@ -2405,7 +2405,7 @@ Function Selnumavests_n(name,prefwave,thresh,stsname)
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; lattice, moire, or twist-angle simulation/analysis. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
   - `name`: 3D wave the STS come from
-  - `prefwave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `prefwave`: String argument.
   - `thresh`: threshold for defining a lattice position (max=1)
   - `stsname`: String name used to locate an Igor wave, graph, folder, or output object.
 - Source: `Smart_3D_Viewer_New.ipf:10717`
@@ -2420,7 +2420,7 @@ Function Selnumavests_p(name,prefwave,thresh,stsname)
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; lattice, moire, or twist-angle simulation/analysis. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
   - `name`: 3D wave the STS come from
-  - `prefwave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `prefwave`: String argument.
   - `thresh`: threshold for defining a lattice position (max=1)
   - `stsname`: String name used to locate an Igor wave, graph, folder, or output object.
 - Source: `Smart_3D_Viewer_New.ipf:10661`
@@ -2433,7 +2433,7 @@ Function slice1dd(matt)
 - Usage: call as `slice1dd(matt)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; linecut, slice, or region extraction; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `matt`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `matt`: String argument.
 - Source: `UNISOKU3dscutextract.ipf:37`
 
 #### `stsnormlize`
@@ -2459,7 +2459,7 @@ Function stsnormlizesingle(namehaha,normhaha)
 - Notes: Function for smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
   - `namehaha`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `normhaha`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `normhaha`: String argument.
 - Source: `Miscellaneous_Codes.ipf:5357`
 
 #### `wavelistsub`
@@ -2499,9 +2499,9 @@ Static Function KP_ConvertNanonisChannel(w, channel, driveamp, modulated)
 - Notes: For Auto GridMp, Current and LI Demod 1 Y are scaled to nA. The Y signal requires calibration before interpretation as differential conductance. For LIX (A) with Bias (V) modulation, the reader scales by 1e9 divided by the header amplitude in volts. Verify phase, gain and modulation conventions before reporting nS.
 - Parameters:
   - `w`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `channel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `channel`: String argument.
   - `driveamp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `modulated`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `modulated`: String argument.
 - Source: `KP_NanonisLoaders.ipf:721`
 
 #### `KP_GridBiasAxis`
@@ -2533,7 +2533,7 @@ Static Function KP_GridNameBusy(stem)
 ```
 - Purpose: checks for existing root objects and data folders under all seven proposed output names and the names of their viewer waves.
 - Parameters:
-  - `stem`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `stem`: String argument.
 - Source: `UNISOKU3dscutextract.ipf:862`
 
 #### `KP_LoadNanonis3dsGetData`
@@ -2572,7 +2572,7 @@ Static Function/WAVE KP_LoadNanonis3dsGetDataSpec(w, namew, s)
 - Notes: The reader passes the channel descriptor from the header to `KP_ConvertNanonisChannel`. A filename containing Bias, LIX or Current_PSD leaves the channel scale unchanged.
 - Parameters:
   - `w`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `namew`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `namew`: Igor wave reference.
   - `s`: Used in: Make/N=(s.xpnts, s.ypnts, s.zpnts) $namew[i]/WAVE=specw / SetScale/I x, 0, s.xscale * 1e10, "A", specw
 - Source: `KP_NanonisLoaders.ipf:295`
 
@@ -2599,7 +2599,7 @@ Static Function KP_LoadNanonis3dsGetHeader(pathStr, s)
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Main internal calls: `KP_NanonisCommonGetHeader()`, `NumVarOrDefault()`, `StrVarOrDefault()`.
 - Parameters:
   - `pathStr`: File-system path or data-folder string used for loading or saving data.
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `KP_NanonisLoaders.ipf:162`
 
 #### `KP_LoadNanonis3dsSetMLSBias`
@@ -2612,7 +2612,7 @@ Static Function KP_LoadNanonis3dsSetMLSBias(specw, mlsw)
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; graph display, formatting, or window management; Igor wave/matrix/cube data operation.
 - Parameters:
   - `specw`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `mlsw`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `mlsw`: Igor wave reference.
 - Source: `KP_NanonisLoaders.ipf:337`
 
 #### `KP_LoadNanonisNSPGetData`
@@ -2635,7 +2635,7 @@ Static Function KP_LoadNanonisNSPGetHeaderCvt(s)
 - Usage: call as `KP_LoadNanonisNSPGetHeaderCvt(s)`.
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Main internal calls: `date2secs()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `KP_NanonisLoaders.ipf:556`
 
 #### `KP_LoadNanonisSXMGetData`
@@ -2658,7 +2658,7 @@ Static Function KP_LoadNanonisSXMGetHeaderCvt(s)
 - Usage: call as `KP_LoadNanonisSXMGetHeaderCvt(s)`.
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping. Main internal calls: `time()`, `width()`, `height()`, `x()`, `y()`, `angle()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `KP_NanonisLoaders.ipf:518`
 
 #### `KP_LoadNanonisSXMGetHeaderDI`
@@ -2695,7 +2695,7 @@ Static Function KP_LoadNanonisSxmNspGetHeader(pathStr, s)
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation. Code behavior: loads data from files or paths; creates, switches, or removes Igor data folders. Main internal calls: `KP_LoadNanonisSXMGetHeaderZC()`, `KP_LoadNanonisSXMGetHeaderDI()`, `KP_NanonisCommonVariableString()`, `NumVarOrDefault()`, `elseif()`, `KP_LoadNanonisSxmNspGetHeaderEnd()`.
 - Parameters:
   - `pathStr`: File-system path or data-folder string used for loading or saving data.
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `KP_NanonisLoaders.ipf:404`
 
 #### `KP_LoadNanonisSxmNspGetHeaderEnd`
@@ -2730,7 +2730,7 @@ Static Function/S RQS_CursorGrid(traceName)
 ```
 - Notes: &#123;&#123;&#123;&#123;&#123;&#123;&#123;&#123;&#123;&#123; Interactive Cursor, to get 1D sts }}}}}}}}}} Usage: call as `RQS_CursorGrid(traceName)`. Main internal calls: `StringMatch()`, `KP_GridFromSlice()`, `WaveDims()`, `SVAR_Exists()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:292`
 
 
@@ -4900,7 +4900,7 @@ Proc comparehotandcoldc(name,prefwave,thresh)
 - Notes: Interactive Igor procedure for smoothing, normalization, or background removal; spectroscopy, superconducting-gap, or vortex-model analysis; lattice, moire, or twist-angle simulation/analysis. Dialog prompts: name = 3D wave G(r,E) the STS come from; Prefwave = Gap map; thresh = Threshold for defining a sublattice. Code behavior: duplicates or stages waves for downstream processing; extracts image/wave statistics; asks the user for parameters through Igor prompts. Main internal calls: `getall3dwave()`, `levelimage2()`, `comparehotandcold()`.
 - Parameters:
   - `name`: 3D wave G(r,E) the STS come from
-  - `prefwave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `prefwave`: String argument.
   - `thresh`: Threshold for defining a sublattice
 - Source: `Smart_3D_Viewer_New.ipf:10568`
 
@@ -5309,7 +5309,7 @@ Macro Load_Wisconsin_Table_Onegroup(PATHName, FileName, waveBase, startNum, grou
 - Parameters:
   - `PATHName`: File-system path or data-folder string used for loading or saving data.
   - `FileName`: File name or file-derived label used by the loader/export routine.
-  - `waveBase`: Igor wave reference used as input or output.
+  - `waveBase`: String argument.
   - `startNum`: Start point, index, or coordinate for the selected range.
   - `groupNum`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Pierre's Template.ipf:18131`
@@ -5323,7 +5323,7 @@ Macro Load_Wisconsin_TableData(Wavebase, DataSetStartNum)
 - Usage: run from Igor with parameters `Wavebase`, `DataSetStartNum`.
 - Notes: Igor macro entry point for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Dialog prompts: DataSetStartNum = From Which Number and Above, / Default is 1. Code behavior: loads data from files or paths; asks the user for parameters through Igor prompts. Main internal calls: `IndexedFile()`, `Load_Wisconsin_Table_Onegroup()`, `num2istr()`.
 - Parameters:
-  - `Wavebase`: Igor wave reference used as input or output.
+  - `Wavebase`: String argument.
   - `DataSetStartNum`: From Which Number and Above, / Default is 1
 - Source: `Pierre's Template.ipf:18107`
 
@@ -5468,7 +5468,7 @@ Proc ShowGraph(WaveName)
 - Usage: run from Igor with parameters `WaveName`.
 - Notes: Interactive Igor procedure for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: opens or updates graph/image displays; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `WaveName`: Igor wave reference used as input or output.
+  - `WaveName`: String argument.
 - Source: `Pierre's Template.ipf:1879`
 
 #### `Table_Notthesepoints`
@@ -6269,7 +6269,7 @@ Function autoremovejump1D(name,mode,valueif2,givencriteria)
 - Usage: call as `autoremovejump1D(name, mode, valueif2, givencriteria)`.
 - Notes: #3 Excellent 1D jump remover Purpose: removes waves/windows/data points or cleans intermediate state. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `median()`, `sign()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `mode`: 1 for auto, 2 for specified value
   - `valueif2`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `givencriteria`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -6343,7 +6343,7 @@ Function color3s(name,tt)
 ```
 - Notes: Function can be called in a procedure (3*sigma) Usage: call as `color3s(name, tt)`. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `SmartDisplay.ipf:721`
 
@@ -6354,7 +6354,7 @@ Function color3s_for3d(name,tt)
 ```
 - Notes: ## 02 Special Color Range Usage: call as `color3s_for3d(name, tt)`. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`, `grabwinnonew()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:2400`
 
@@ -6367,7 +6367,7 @@ Function color3s_for3dFFT(name,tt)
 - Usage: call as `color3s_for3dFFT(name, tt)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`, `grabwinnonew()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:2408`
 
@@ -6380,7 +6380,7 @@ Function color3s_for3dinv(name,tt)
 - Usage: call as `color3s_for3dinv(name, tt)`.
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`, `grabwinnonew()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:2416`
 
@@ -6393,7 +6393,7 @@ Function color3s_for3dinvqpirange(name,tt)
 - Usage: call as `color3s_for3dinvqpirange(name, tt)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `gethistgram_npcolor()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Models.ipf:12704`
 
@@ -6404,7 +6404,7 @@ Function color3s_for3dm(name,tt)
 ```
 - Notes: #4 Special Color Range for childwindows Usage: call as `color3s_for3dm(name, tt)`. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`, `SVAR_Exists()`, `GetUserData()`, `GetWavesDataFolder()`, `grabwinchild()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:3873`
 
@@ -6416,7 +6416,7 @@ Function color3s_for3dm2(name,tt)
 - Usage: call as `color3s_for3dm2(name, tt)`.
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`, `grabwinchild2()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:10032`
 
@@ -6440,7 +6440,7 @@ Function color3s_for3dmfMoire(name,tt)
 - Usage: call as `color3s_for3dmfMoire(name, tt)`.
 - Notes: grabwinchild() and the custom colortable::Packages:NewColortable:XLiu_G tt controls the displayed color interval. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `gethistgram_npcolor()`, `grabwinchild()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Moire_STM_Topography_Simulator.ipf:1903`
 
@@ -6452,7 +6452,7 @@ Function color3s_for3dmLS(name,tt)
 - Usage: call as `color3s_for3dmLS(name, tt)`.
 - Notes: Function for lattice, moire, or twist-angle simulation/analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `gethistgram_npcolor()`, `grabwinchild()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lattice Segregation.ipf:1775`
 
@@ -6465,7 +6465,7 @@ Function color3s_subfor3dFFT(name,tt)
 - Usage: call as `color3s_subfor3dFFT(name, tt)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; graph display, formatting, or window management. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`, `grabwinchild()`, `WinType()`, `WhichListItem()`, `ImageNameList()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:1299`
 
@@ -6478,7 +6478,7 @@ Function color3sfft(name,tt)
 - Usage: call as `color3sfft(name, tt)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `RQS_ImageColorRange()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `SmartDisplay.ipf:711`
 
@@ -6518,7 +6518,7 @@ Function comparehotandcold(name,prefwave,thresh)
 - Notes: Function for smoothing, normalization, or background removal; spectroscopy, superconducting-gap, or vortex-model analysis; lattice, moire, or twist-angle simulation/analysis. Code behavior: duplicates or stages waves for downstream processing; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; reads or updates panel controls. Main internal calls: `Selnumavests_p()`, `Selnumavests_n()`, `rgb()`, `axRGB()`, `tlblRGB()`, `alblRGB()`.
 - Parameters:
   - `name`: 3D wave the STS come from
-  - `prefwave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `prefwave`: String argument.
   - `thresh`: threshold for defining a lattice position (max=1)
 - Source: `Smart_3D_Viewer_New.ipf:10584`
 
@@ -6530,7 +6530,7 @@ Function Complextoimag(name1w)
 - Usage: call as `Complextoimag(name1w)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:6311`
 
 #### `Complextorealf13dp`
@@ -6541,7 +6541,7 @@ Function Complextorealf13dp(name1w,select)
 - Usage: call as `Complextorealf13dp(name1w, select)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `Smart_3D_Viewer_New.ipf:8745`
 
@@ -6553,7 +6553,7 @@ Function Complextorealf13dpls(name1w,select)
 - Usage: call as `Complextorealf13dpls(name1w, select)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `Smart_3D_Viewer_New.ipf:9711`
 
@@ -6566,7 +6566,7 @@ Function Complextorealf_3dplot(name1w)
 - Usage: call as `Complextorealf_3dplot(name1w)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:1350`
 
 #### `Complextorealf_for3d`
@@ -6577,7 +6577,7 @@ Function Complextorealf_for3d(name1w,select)
 - Usage: call as `Complextorealf_for3d(name1w, select)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `Smart_3D_Viewer_New.ipf:2381`
 
@@ -6629,7 +6629,7 @@ Function d(name)
 - Usage: call as `d(name)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations; extracts image/wave statistics; reads or updates panel controls; cleans up waves/windows or brings an existing window forward. Main internal calls: `di()`, `margin()`, `CtabList()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `SmartDisplay.ipf:4211`
 
 #### `di`
@@ -6651,7 +6651,7 @@ Function di2(name)
 - Usage: call as `di2(name)`.
 - Notes: Display mode 2: kill the graph with same single wave and redisplay Purpose: displays waves, images, contours, or graph overlays. Code behavior: opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `killgraphonlyhavethewave()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `SmartDisplay.ipf:447`
 
 #### `di2lf`
@@ -6662,7 +6662,7 @@ Function di2lf(name)
 - Usage: call as `di2lf(name)`.
 - Notes: End display Purpose: displays waves, images, contours, or graph overlays. Code behavior: opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `killgraphonlyhavethewave()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `SmartDisplay.ipf:494`
 
 #### `dic`
@@ -6746,8 +6746,8 @@ Function Dopolarfig(datay,datax,sel)
 - Usage: call as `Dopolarfig(datay, datax, sel)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; creates output waves; duplicates or stages waves for downstream processing; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `lsize()`, `rgb()`, `mode()`, `lstyle()`, `mrkThick()`, `useMrkStrokeRGB()`.
 - Parameters:
-  - `datay`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `datax`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `datay`: String argument.
+  - `datax`: String argument.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `SmartDisplay.ipf:3706`
 
@@ -6760,8 +6760,8 @@ Function Dopolarfig_nondis(datay,datax,sel)
 - Usage: call as `Dopolarfig_nondis(datay, datax, sel)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `datay`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `datax`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `datay`: String argument.
+  - `datax`: String argument.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `SmartDisplay.ipf:3793`
 
@@ -6863,7 +6863,7 @@ Function ed2(name)
 ```
 - Notes: Smart edit table for single wave table Usage: call as `ed2(name)`. Main internal calls: `killgraphonlyhavethewavetable()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `SmartDisplay.ipf:547`
 
 #### `f_for3d`
@@ -6882,7 +6882,7 @@ Function f_for3dmulti(name)
 - Purpose: computes the Hanning-windowed FFT and its magnitude for a displayed slice.
 - Notes: Missing pixels are zero-filled in a temporary copy for this FFT. A slice without finite pixels yields a missing FFT. The source slice retains its zeros and `NaN` values.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:3821`
 
 #### `ff3dp`
@@ -6893,7 +6893,7 @@ Function ff3dp(name)
 - Usage: call as `ff3dp(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: performs Fourier-transform or inverse-transform operations; formats graph axes, labels, colors, or annotations; reads or updates panel controls; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf13dp()`, `twoDinterpolatexyFFT3dp()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:8721`
 
 #### `ff3dpls`
@@ -6904,7 +6904,7 @@ Function ff3dpls(name,sel)
 - Usage: call as `ff3dpls(name, sel)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; formats graph axes, labels, colors, or annotations; reads or updates panel controls; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf13dpls()`, `twoDinterpolatexyFFT3dpls()`, `min()`, `margin()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:9668`
 
@@ -6916,7 +6916,7 @@ Function ff_3dplot(name)
 - Usage: call as `ff_3dplot(name)`.
 - Notes: #0_2 PreFFT: Main Purpose: displays waves, images, contours, or graph overlays. Code behavior: performs Fourier-transform or inverse-transform operations; reads or updates panel controls; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf1()`, `twoDinterpolatexyFFT_3dplot()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:4897`
 
 #### `ff_3dplotn`
@@ -6927,7 +6927,7 @@ Function ff_3dplotn(name)
 - Usage: call as `ff_3dplotn(name)`.
 - Notes: #2_04_01 Extract Shearing: Main called Interoplate FFT without display Purpose: displays waves, images, contours, or graph overlays. Code behavior: performs Fourier-transform or inverse-transform operations; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf1()`, `twoDinterpolatexyFFT_3dplotn()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:5827`
 
 #### `findendpp`
@@ -6937,7 +6937,7 @@ Function findendpp(mat,angle,Zn,addY)
 ```
 - Notes: ## 03 Determine the Last P for assignment loop Usage: call as `findendpp(mat, angle, Zn, addY)`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -6950,7 +6950,7 @@ Function findendppf(mat,angle,Zn,addY)
 ```
 - Notes: ## 03 Determine the Last P for assignment loop Usage: call as `findendppf(mat, angle, Zn, addY)`. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -6963,7 +6963,7 @@ Function findendqq(mat,angle,Zn,addX)
 ```
 - Notes: ## 03 Determine the Last Q for assignment loop Usage: call as `findendqq(mat, angle, Zn, addX)`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -6976,7 +6976,7 @@ Function findendqqf(mat,angle,Zn,addX)
 ```
 - Notes: ## 03 Determine the Last Q for assignment loop Usage: call as `findendqqf(mat, angle, Zn, addX)`. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -6989,7 +6989,7 @@ Function findstartpp(mat,angle,Zn,addY)
 ```
 - Notes: ## 02 Determine the First P for assignment loop Usage: call as `findstartpp(mat, angle, Zn, addY)`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -7002,7 +7002,7 @@ Function findstartppf(mat,angle,Zn,addY)
 ```
 - Notes: ## 02 Determine the First P for assignment loop Usage: call as `findstartppf(mat, angle, Zn, addY)`. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -7015,7 +7015,7 @@ Function findstartqq(mat,angle,Zn,addX)
 ```
 - Notes: ## 02 Determine the First Q for assignment loop Usage: call as `findstartqq(mat, angle, Zn, addX)`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -7028,7 +7028,7 @@ Function findstartqqf(mat,angle,Zn,addX)
 ```
 - Notes: ## 02 Determine the First Q for assignment loop Usage: call as `findstartqqf(mat, angle, Zn, addX)`. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -7043,7 +7043,7 @@ Function FTgremover_3dploty(name,sigma)
 - Usage: call as `FTgremover_3dploty(name, sigma)`.
 - Notes: Function for linecut, slice, or region extraction; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `Gauss1D()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `sigma`: Width or sigma parameter for smoothing, fitting, or Fourier filtering.
 - Source: `Smart_3D_Viewer_New.ipf:1362`
 
@@ -7124,7 +7124,7 @@ Function getpeakfromwaterfall(left,right,ss)
 - Parameters:
   - `left`: Used in: CurveFit/Q/N=2/W=2 gauss, matusew(left,right)/D=$ddd
   - `right`: Used in: CurveFit/Q/N=2/W=2 gauss, matusew(left,right)/D=$ddd
-  - `ss`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ss`: String argument.
 - Source: `Miscellaneous_Codes.ipf:11342`
 
 #### `getpeakfromwaterfall2`
@@ -7138,7 +7138,7 @@ Function getpeakfromwaterfall2(left,right,ss)
 - Parameters:
   - `left`: Used in: CurveFit/Q/N=2/W=2 gauss, matusew(left,right)/D=$ddd
   - `right`: Used in: CurveFit/Q/N=2/W=2 gauss, matusew(left,right)/D=$ddd
-  - `ss`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ss`: String argument.
 - Source: `Miscellaneous_Codes.ipf:11393`
 
 #### `getratiohis`
@@ -7267,7 +7267,7 @@ Function killgraphonlyhavethewave(dest)
 - Usage: call as `killgraphonlyhavethewave(dest)`.
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Main internal calls: `listMatch()`, `Killsinglewindow()`.
 - Parameters:
-  - `dest`: Step size or energy/voltage increment used by the calculation.
+  - `dest`: String argument.
 - Source: `SmartDisplay.ipf:464`
 
 #### `killgraphonlyhavethewavetable`
@@ -7279,7 +7279,7 @@ Function killgraphonlyhavethewavetable(dest)
 - Usage: call as `killgraphonlyhavethewavetable(dest)`.
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Main internal calls: `listMatch()`, `Killsinglewindow()`.
 - Parameters:
-  - `dest`: Step size or energy/voltage increment used by the calculation.
+  - `dest`: String argument.
 - Source: `SmartDisplay.ipf:553`
 
 #### `Killsinglewindow`
@@ -7311,7 +7311,7 @@ Function levelimage2(name,sel)
 - Usage: call as `levelimage2(name, sel)`.
 - Notes: Function for smoothing, normalization, or background removal; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `sel`: Used in: CurveFit/Q/W=0 Poly sel, figpara1D /D = figpara1Dfit
 - Source: `SmartDisplay.ipf:2568`
 
@@ -7323,7 +7323,7 @@ Function levelimage2_2D(name,sel)
 - Usage: call as `levelimage2_2D(name, sel)`.
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `sel`: Used in: CurveFit/Q/W=0 poly2D sel, name/D = destfitw
 - Source: `SmartDisplay.ipf:2554`
 
@@ -7461,8 +7461,8 @@ Function MX9SpectraShowSourceTable(nameLog,fileLog,folder)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `MX9SpectraArchiveList()`, `width()`.
 - Parameters:
   - `nameLog`: Used in: Duplicate nameLog,root:File_Name
-  - `fileLog`: File name or file-derived label used by the loader/export routine.
-  - `folder`: File-system path or data-folder string used for loading or saving data.
+  - `fileLog`: Igor wave reference.
+  - `folder`: String argument.
 - Source: `OmicronMatrixLoader.ipf:959`
 
 #### `myCursorMovedHook`
@@ -7473,7 +7473,7 @@ Function myCursorMovedHook(s)
 - Usage: call as `myCursorMovedHook(s)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction. Main internal calls: `GetUserData()`, `RQS_CursorGrid()`, `GetWavesDataFolder()`, `UpdateControls_3dp()`, `grabwinnonew()`, `UpdateControls_3dpf()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:312`
 
 #### `myCursorMovedHook2`
@@ -7484,7 +7484,7 @@ Function myCursorMovedHook2(s)
 - Usage: call as `myCursorMovedHook2(s)`.
 - Notes: Function for linecut, slice, or region extraction; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Main internal calls: `UpdateControls_3dp()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:429`
 
 #### `myCursorMovedHook2c`
@@ -7495,7 +7495,7 @@ Function myCursorMovedHook2c(s)
 - Usage: call as `myCursorMovedHook2c(s)`.
 - Notes: Function for linecut, slice, or region extraction; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Main internal calls: `InsertPoints()`, `hcsr()`, `vcsr()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `SmartDisplay.ipf:5821`
 
 #### `myCursorMovedHook2Dcc`
@@ -7505,7 +7505,7 @@ Function myCursorMovedHook2Dcc(s)
 ```
 - Notes: #3_06 Cursor Hook Usage: call as `myCursorMovedHook2Dcc(s)`. Main internal calls: `Lineprofilefromcircle()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `SmartDisplay.ipf:3508`
 
 #### `myCursorMovedHook2Dfdn`
@@ -7515,7 +7515,7 @@ Function myCursorMovedHook2Dfdn(s)
 ```
 - Notes: #3_01 Cursor Hook Usage: call as `myCursorMovedHook2Dfdn(s)`. Main internal calls: `twopgetline()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `SmartDisplay.ipf:3010`
 
 #### `myCursorMovedHook2Dfreehand`
@@ -7525,7 +7525,7 @@ Function myCursorMovedHook2Dfreehand(s)
 ```
 - Notes: #3_03 Cursor Hook Usage: call as `myCursorMovedHook2Dfreehand(s)`. Main internal calls: `UpdateControls_2df()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `SmartDisplay.ipf:3313`
 
 #### `myCursorMovedHook3Dcc`
@@ -7535,7 +7535,7 @@ Function myCursorMovedHook3Dcc(s)
 ```
 - Notes: #3_06 Cursor Hook Usage: call as `myCursorMovedHook3Dcc(s)`. Main internal calls: `Lineprofilefromcircle3d()`, `UpdateControls_3dp()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:3393`
 
 #### `myCursorMovedHook3Dccf`
@@ -7545,7 +7545,7 @@ Function myCursorMovedHook3Dccf(s)
 ```
 - Notes: #3_06 Cursor Hook Usage: call as `myCursorMovedHook3Dccf(s)`. Main internal calls: `Lineprofilefromcircle3df()`, `UpdateControls_3dpf1()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:8515`
 
 #### `myCursorMovedHook3Dfdn`
@@ -7555,7 +7555,7 @@ Function myCursorMovedHook3Dfdn(s)
 ```
 - Notes: #3_01 Cursor Hook Usage: call as `myCursorMovedHook3Dfdn(s)`. Main internal calls: `twopgetline3d()`, `UpdateControls_3dp()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:2723`
 
 #### `myCursorMovedHook3Dfdnf`
@@ -7565,7 +7565,7 @@ Function myCursorMovedHook3Dfdnf(s)
 ```
 - Notes: #3_01 Cursor Hook Usage: call as `myCursorMovedHook3Dfdnf(s)`. Main internal calls: `twopgetline3df()`, `UpdateControls_3dpf1()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:7757`
 
 #### `myCursorMovedHook3Dfreehand`
@@ -7575,7 +7575,7 @@ Function myCursorMovedHook3Dfreehand(s)
 ```
 - Notes: #3_03 Cursor Hook Usage: call as `myCursorMovedHook3Dfreehand(s)`. Main internal calls: `UpdateControls_3df()`, `UpdateControls_3dp()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:3092`
 
 #### `myCursorMovedHook3Dfreehandf`
@@ -7585,7 +7585,7 @@ Function myCursorMovedHook3Dfreehandf(s)
 ```
 - Notes: #3_03 Cursor Hook Usage: call as `myCursorMovedHook3Dfreehandf(s)`. Main internal calls: `UpdateControls_3dff()`, `UpdateControls_3dpf1()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:8196`
 
 #### `myCursorMovedHookf`
@@ -7596,7 +7596,7 @@ Function myCursorMovedHookf(s)
 - Usage: call as `myCursorMovedHookf(s)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Main internal calls: `UpdateControls_3dpf()`, `UpdateControls_3dp()`.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Smart_3D_Viewer_New.ipf:6630`
 
 #### `Normalinecut`
@@ -7608,7 +7608,7 @@ Function Normalinecut(name)
 - Usage: call as `Normalinecut(name)`.
 - Notes: Function for linecut, slice, or region extraction; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:1711`
 
 #### `NormalinecutX`
@@ -7620,7 +7620,7 @@ Function NormalinecutX(name)
 - Usage: call as `NormalinecutX(name)`.
 - Notes: Function for linecut, slice, or region extraction; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:1753`
 
 #### `NormalinecutY`
@@ -7630,7 +7630,7 @@ Function NormalinecutY(name)
 ```
 - Notes: Divides each fixed-x profile by its own finite Y mean in place. Checks all divisors before writing. The result is dimensionless. The original matrix and its units are in Raw_<name>.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:1777`
 
 #### `RebuildAppendCmd`
@@ -7642,7 +7642,7 @@ Function/S RebuildAppendCmd(cmd)
 - Usage: call as `RebuildAppendCmd(cmd)`.
 - Notes: String-returning helper for graph display, formatting, or window management.
 - Parameters:
-  - `cmd`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `cmd`: String argument.
 - Source: `transfergraph.ipf:94`
 
 #### `recalindicativeline`
@@ -7673,7 +7673,7 @@ Function/S RemoveSingleQuote(s0)
 - Usage: call as `RemoveSingleQuote(s0)`.
 - Notes: String-returning helper for graph display, formatting, or window management.
 - Parameters:
-  - `s0`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s0`: String argument.
 - Source: `transfergraph.ipf:85`
 
 #### `revoverongraph`
@@ -7693,9 +7693,9 @@ Function RQMapTile(mapHost,mapIndex,mapData,mapLabel,colM,rowM,nColsM,cellM,pitc
 - Purpose: Display one Multi-map image with its own title, color scale and axis proportions.
 - Parameters:
   - `mapHost`: Used in: Display/HOST=$mapHost/N=$tagM/W=(leftM/wideM,(topM+18)/highM,(leftM+plotWM+barM)/wideM,(topM+18+plotHM)/highM)
-  - `mapIndex`: Step size or energy/voltage increment used by the calculation.
+  - `mapIndex`: Numeric argument.
   - `mapData`: Used in: AppendImage mapData
-  - `mapLabel`: Igor wave or matrix input consumed by the calculation.
+  - `mapLabel`: String argument.
   - `colM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `rowM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `nColsM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -7713,11 +7713,11 @@ Function RQMultiL(srcM,dimM,idxM,gPlane,iPlane)
 - Purpose: Display a layer of the matching _L_map cube.
 - Notes: For older grids without a matching cube, derive L = g(V) / [I(V) / V] at the selected bias. Zero bias or zero current gives NaN in this calculation.
 - Parameters:
-  - `srcM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `srcM`: Igor wave reference.
   - `dimM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `idxM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `gPlane`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `iPlane`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `gPlane`: Igor wave reference.
+  - `iPlane`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:11632`
 
 #### `RQS_BatchLabel`
@@ -7753,7 +7753,7 @@ Function RQS_LayerAxis(data)
 ```
 - Notes: Resolves the stored FFT axis, bound viewer, unique bias unit or matching legacy viewer. Ambiguous standalone inputs use dimension 2.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:10844`
 
 #### `RQS_LayerEnd`
@@ -7763,7 +7763,7 @@ Function RQS_LayerEnd(data,last)
 ```
 - Notes: Returns the coordinate of the first or last layer in storage order.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Igor wave reference.
   - `last`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:10903`
 
@@ -7773,12 +7773,12 @@ Function RQS_LayerEnd(data,last)
 Function RQS_MeanLayers(data,startE,endE,axis)
 ```
 - Usage: RQS_MeanLayers(cube, -1, 1, 0) averages layers along dimension 0.
-- Notes: It ignores missing samples at each pixel and returns NaN where no valid values remain.
+- Notes: Writes the pixelwise mean of finite samples to a 2D wave with the suffix _integ. A pixel with no finite samples becomes NaN. The function returns 0 on success or −1 for invalid input.
 - Parameters:
-  - `data`: Used in: SetScale/P x,DimOffset(data,xd),DimDelta(data,xd),WaveUnits(data,xd),total / SetScale/P y,DimOffset(data,yd),DimDelta(data,yd),WaveUnits(data,yd),total
-  - `startE`: Start point, index, or coordinate for the selected range.
-  - `endE`: End point, index, or coordinate for the selected range.
-  - `axis`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Real 3D wave. Supply the wave reference directly. Layer coordinates must be finite and strictly monotonic.
+  - `startE`: First coordinate in the units of the selected axis. The nearest layer is included.
+  - `endE`: Second coordinate in the same units. Either order is accepted. Both endpoints must lie within the calibrated range.
+  - `axis`: Dimension to average (0, 1 or 2). The other two dimensions retain their scales and units.
 - Source: `Smart_3D_Viewer_New.ipf:10915`
 
 #### `RQS_PrepareSliceLabels`
@@ -7798,7 +7798,7 @@ Function rqTwoControls(src)
 - Usage: call as `rqTwoControls(src)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; smoothing, normalization, or background removal. Code behavior: reads or updates panel controls. Main internal calls: `str2num()`, `GetUserData()`, `WaveUnits()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
 - Source: `SmartDisplay.ipf:5998`
 
 #### `rqTwoMap`
@@ -7819,7 +7819,7 @@ Function rqTwoProfiles(src,m2,e2)
 ```
 - Purpose: Align the horizontal and vertical profiles with their corresponding image axes in the 2D viewer.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
   - `m2`: Used in: Display/HOST=$host2/N=G0/W=((a2-48)/wide2,(high2-178)/high2,(a2+pw2+14)/wide2,(high2-10)/high2) m2
   - `e2`: Used in: Display/HOST=$host2/N=G1/W=((wide2-283)/wide2,(b2-10)/high2,(wide2-9)/wide2,(b2+ph2+30)/high2)/VERT e2
 - Source: `SmartDisplay.ipf:5976`
@@ -7835,9 +7835,9 @@ Function RQV3CutTile(im,col3,row3,heading,xt,yt)
   - `im`: Used in: AppendImage im
   - `col3`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row3`: Igor wave reference used as input or output.
-  - `heading`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `xt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `yt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `heading`: String argument.
+  - `xt`: String argument.
+  - `yt`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:11535`
 
 #### `RQV3Inverse`
@@ -7848,7 +7848,7 @@ Function/S RQV3Inverse(u)
 - Usage: call as `RQV3Inverse(u)`.
 - Notes: String-returning helper for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `u`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `u`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:11352`
 
 #### `RQV3KTile`
@@ -7860,10 +7860,10 @@ Function RQV3KTile(im,caption,row3,u,v,sigma)
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; graph display, formatting, or window management. Code behavior: opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `max()`, `min()`, `ceil()`, `num2istr()`, `margin()`, `RQV3Label()`.
 - Parameters:
   - `im`: Used in: AppendImage im
-  - `caption`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `caption`: String argument.
   - `row3`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
-  - `u`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `v`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `u`: String argument.
+  - `v`: String argument.
   - `sigma`: Width or sigma parameter for smoothing, fitting, or Fourier filtering.
 - Source: `Smart_3D_Viewer_New.ipf:11493`
 
@@ -7875,8 +7875,8 @@ Function/S RQV3Label(caption,u)
 - Usage: call as `RQV3Label(caption, u)`.
 - Notes: Grid display helpers. Axis labels come from the 3D source without changing wave metadata.
 - Parameters:
-  - `caption`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `u`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `caption`: String argument.
+  - `u`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:11331`
 
 #### `RQV3LayerLabel`
@@ -7900,7 +7900,7 @@ Function RQV3Section(topEdge,txt)
 - Notes: Function for linecut, slice, or region extraction; graph display, formatting, or window management; Igor wave/matrix/cube data operation.
 - Parameters:
   - `topEdge`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `txt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `txt`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:11360`
 
 #### `RQV3Spectrum`
@@ -7911,10 +7911,10 @@ Function RQV3Spectrum(host,child,sp,energy,height3)
 - Usage: call as `RQV3Spectrum(host, child, sp, energy, height3)`.
 - Notes: Function for symmetry or reflection processing; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `margin()`, `mirror()`, `lsize()`, `rgb()`, `axRGB()`, `tlblRGB()`.
 - Parameters:
-  - `host`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `child`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `sp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `energy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `host`: String argument.
+  - `child`: String argument.
+  - `sp`: Igor wave reference.
+  - `energy`: String argument.
   - `height3`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:11469`
 
@@ -8068,7 +8068,7 @@ Function UpdateControls_2df(traceName, cursorName, pointNumber, yPointNumber)
 - Usage: call as `UpdateControls_2df(traceName, cursorName, pointNumber, yPointNumber)`.
 - Notes: #3_04 Extract line profile by free hand draw {Note: this function will be called every time cursor moves} Purpose: updates parameters, controls, scales, or display state. Code behavior: creates output waves; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `tpw()`, `lsize()`, `rgb()`, `mode()`, `lstyle()`, `mrkThick()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
   - `cursorName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `pointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `yPointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -8082,7 +8082,7 @@ Function UpdateControls_3df(traceName, cursorName, pointNumber, yPointNumber)
 - Usage: call as `UpdateControls_3df(traceName, cursorName, pointNumber, yPointNumber)`.
 - Notes: #3_04 Extract line profile by free hand draw {Note: this function will be called every time cursor moves} Purpose: updates parameters, controls, scales, or display state. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `numpnts()`, `grabwinnonew()`, `lsize()`, `rgb()`, `mode()`, `lstyle()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
   - `cursorName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `pointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `yPointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -8096,7 +8096,7 @@ Function UpdateControls_3dff(traceName, cursorName, pointNumber, yPointNumber)
 - Usage: call as `UpdateControls_3dff(traceName, cursorName, pointNumber, yPointNumber)`.
 - Notes: #3_04 Extract line profile by free hand draw {Note: this function will be called every time cursor moves} Purpose: updates parameters, controls, scales, or display state. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; extracts image/wave statistics. Main internal calls: `lsize()`, `rgb()`, `mode()`, `lstyle()`, `mrkThick()`, `useMrkStrokeRGB()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
   - `cursorName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `pointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `yPointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -8111,7 +8111,7 @@ Function UpdateControls_3dp(traceName, cursorName, pointNumber, yPointNumber)
 - Usage: call as `UpdateControls_3dp(traceName, cursorName, pointNumber, yPointNumber)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction. Main internal calls: `RQS_CursorGrid()`, `RQS_LayerAxis()`, `numtype()`, `getsinglests()`, `grabwinnonew()`, `grabwin_sfft()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
   - `cursorName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `pointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `yPointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -8126,7 +8126,7 @@ Function UpdateControls_3dpf(traceName, cursorName, pointNumber, yPointNumber)
 - Usage: call as `UpdateControls_3dpf(traceName, cursorName, pointNumber, yPointNumber)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction. Main internal calls: `RQS_CursorGrid()`, `RQS_LayerAxis()`, `numtype()`, `getsinglestsf()`, `grabwinnonew()`, `grabwin()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
   - `cursorName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `pointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `yPointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -8141,7 +8141,7 @@ Function UpdateControls_3dpf1(traceName, cursorName, pointNumber, yPointNumber)
 - Usage: call as `UpdateControls_3dpf1(traceName, cursorName, pointNumber, yPointNumber)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; Igor wave/matrix/cube data operation. Main internal calls: `getsinglests()`.
 - Parameters:
-  - `traceName`: Igor wave or matrix input consumed by the calculation.
+  - `traceName`: String argument.
   - `cursorName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `pointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `yPointNumber`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
@@ -8178,7 +8178,7 @@ Static Function KP_LoadNewColorTablesFrom(folderPath)
 - Purpose: checks a candidate folder for `KP_NewColorTables.itx` and imports missing palettes.
 - Notes: This helper is local to the color-table procedure file.
 - Parameters:
-  - `folderPath`: File-system path or data-folder string used for loading or saving data.
+  - `folderPath`: String argument.
 - Source: `KP_ColorTables.ipf:75`
 
 #### `RQS_ApplyDivColor`
@@ -8217,7 +8217,7 @@ Static Function/S RQS_RecipUnit(unit)
 ```
 - Notes: Forms a reciprocal unit for an FFT coordinate. Unknown units stay blank.
 - Parameters:
-  - `unit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `unit`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:11289`
 
 #### `RQS_SetFFTScale`
@@ -8231,7 +8231,7 @@ Static Function RQS_SetFFTScale(data,out,plane,axis,mode)
   - `out`: Used in: SetScale/P x,DimOffset(data,axis),DimDelta(data,axis),eu,out / SetScale/P y,DimOffset(plane,0),DimDelta(plane,0),xu,out
   - `plane`: Used in: SetScale/P y,DimOffset(plane,0),DimDelta(plane,0),xu,out / SetScale/P z,DimOffset(plane,1),DimDelta(plane,1),yu,out
   - `axis`: Used in: SetScale/P x,DimOffset(data,axis),DimDelta(data,axis),eu,out / SetScale/P y,DimOffset(data,axis),DimDelta(data,axis),eu,out
-  - `mode`: Step size or energy/voltage increment used by the calculation.
+  - `mode`: Numeric argument.
 - Source: `Smart_3D_Viewer_New.ipf:11297`
 
 #### `RQS_ShowLayerMean`
@@ -8241,7 +8241,7 @@ Static Function RQS_ShowLayerMean(data)
 ```
 - Notes: Displays the calculated map on a symmetric scale determined by its data.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:10987`
 
 #### `RQV3CutCaption`
@@ -8252,8 +8252,8 @@ Static Function RQV3CutCaption(kind,source,axisZ)
 - Purpose: Label the active two-point, hand-drawn, circular or horizontal path and its Fourier transform.
 - Notes: Circular samples follow the normalized pixel sequence.
 - Parameters:
-  - `kind`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `source`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `kind`: String argument.
+  - `source`: String argument.
   - `axisZ`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Smart_3D_Viewer_New.ipf:11571`
 
@@ -9439,7 +9439,7 @@ Proc cvtcmplx2(data)
 - Usage: run from Igor with parameters `data`.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: String argument.
 - Source: `FFT.ipf:631`
 
 #### `d3dfft`
@@ -9654,8 +9654,8 @@ Proc FTclp(avedia,ind1,ind2)
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; Igor wave/matrix/cube data operation. Dialog prompts: avedia = Gaussian W (real-space FWHM = W/pi). Code behavior: asks the user for parameters through Igor prompts. Main internal calls: `tpw()`, `FTlp()`, `Const2dfilterlp()`.
 - Parameters:
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-  - `ind1`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `ind2`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ind1`: String argument.
+  - `ind2`: String argument.
 - Source: `FFT.ipf:2339`
 
 #### `FTlinecutc`
@@ -9769,7 +9769,7 @@ proc offtheset(mat,delta,num)
 - Usage: run from Igor with parameters `mat`, `delta`, `num`.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `offset()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `mat`: String argument.
   - `delta`: Step size or energy/voltage increment used by the calculation.
   - `num`: Number of spectra, waves, points, bins, or iterations to process. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Miscellaneous_Codes.ipf:6273`
@@ -9881,7 +9881,7 @@ Function color3s_for3dmprqpi(name,tt)
 ```
 - Notes: ## Return the sigma range value Usage: call as `color3s_for3dmprqpi(name, tt)`. Main internal calls: `RQS_ImageColorRange()`, `max()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `tt`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `PR_QPI.ipf:276`
 
@@ -9901,7 +9901,7 @@ Function Complextorealf(name1w,select)
 - Usage: call as `Complextorealf(name1w, select)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `di()`, `color3s_for3dFFT()`.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `FFT.ipf:600`
 
@@ -9913,7 +9913,7 @@ Function Complextorealf1(name1w,select)
 - Usage: call as `Complextorealf1(name1w, select)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `FFT.ipf:1379`
 
@@ -9925,8 +9925,8 @@ Function correctboundPhMap(nn,ref,block)
 - Usage: call as `correctboundPhMap(nn, ref, block)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `findjumpphMap()`, `di()`.
 - Parameters:
-  - `nn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `ref`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `nn`: Igor wave reference.
+  - `ref`: Igor wave reference.
   - `block`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Map_the_phase_difference_between_two_image.ipf:533`
 
@@ -9991,7 +9991,7 @@ Function di3(name)
 - Usage: call as `di3(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; graph display, formatting, or window management. Code behavior: opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `killgraphonlyhavethewave()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `FFT.ipf:1780`
 
 #### `DoFFT_3dplot`
@@ -10039,7 +10039,7 @@ Function extendffterealimage(name)
 - Usage: call as `extendffterealimage(name)`.
 - Notes: ## Half-FFT to full FFT image, do not rely on cvtcmplx() Igor stores real-input FFT rows 0... Nx/2 and centered columns. The centered full grid includes -Nx/2 once, and keeps the entire DC row. This helper extends an even *real* quantity such as the phase pro Purpose: performs Fourier, filtering, phase, or lock-in processing.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `PR_QPI.ipf:290`
 
 #### `extendffterealimage_c`
@@ -10051,7 +10051,7 @@ Function extendffterealimage_c(name)
 - Usage: call as `extendffterealimage_c(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping. Code behavior: duplicates or stages waves for downstream processing; reshapes existing waves; assigns Igor axis scaling/units to the output. Main internal calls: `conj()`, `WaveUnits()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `PR_QPI.ipf:302`
 
 #### `f`
@@ -10071,7 +10071,7 @@ Function ff(name)
 - Usage: call as `ff(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing. Code behavior: performs Fourier-transform or inverse-transform operations; opens or updates graph/image displays; cleans up waves/windows or brings an existing window forward. Main internal calls: `rq4FFTInput()`, `Complextorealf1()`, `rqLckGrid()`, `rq4LaunchBar()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `FFT.ipf:1310`
 
 #### `ff2`
@@ -10082,7 +10082,7 @@ Function ff2(name)
 - Usage: call as `ff2(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: performs Fourier-transform or inverse-transform operations; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf1()`, `twoDinterpolatexyFFT()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `FFT.ipf:1359`
 
 #### `ffnointer`
@@ -10093,7 +10093,7 @@ Function ffnointer(name)
 - Usage: call as `ffnointer(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: performs Fourier-transform or inverse-transform operations; opens or updates graph/image displays; cleans up waves/windows or brings an existing window forward. Main internal calls: `rq4FFTInput()`, `rq4LaunchBar()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `FFT.ipf:1280`
 
 #### `FFTL2`
@@ -10105,7 +10105,7 @@ Function FFTL2(name,sel)
 - Usage: call as `FFTL2(name, sel)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction. Code behavior: performs Fourier-transform or inverse-transform operations. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf()`, `tpw()`, `mean()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `sel`: 1 for x, 2 for y
 - Source: `FFT.ipf:836`
 
@@ -10117,7 +10117,7 @@ Function FFTL2_3dplot(name)
 - Usage: call as `FFTL2_3dplot(name)`.
 - Notes: ##000 1D FT along y for the linecuts Purpose: displays waves, images, contours, or graph overlays. Code behavior: performs Fourier-transform or inverse-transform operations; formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf_3dplot()`, `mean()`, `FTgremover_3dploty()`, `WinType()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:1317`
 
 #### `FFTr`
@@ -10129,7 +10129,7 @@ Function FFTr(name,sel)
 - Usage: call as `FFTr(name, sel)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `di()`, `color3sfft()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `FFT.ipf:1116`
 
@@ -10141,7 +10141,7 @@ Function FFTrls(name,sel)
 - Usage: call as `FFTrls(name, sel)`.
 - Notes: #IV.3_1 Special FFT Function Purpose: performs Fourier, filtering, phase, or lock-in processing. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealfls()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lattice Segregation.ipf:1414`
 
@@ -10154,7 +10154,7 @@ Function FFTrls2(name,sel,inter)
 - Usage: call as `FFTrls2(name, sel, inter)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `twoDinterpFFTover()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `inter`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `FFT.ipf:1032`
@@ -10168,7 +10168,7 @@ Function FFTrQPIsimu(name)
 - Usage: call as `FFTrQPIsimu(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Models.ipf:12673`
 
 #### `FFTsymind`
@@ -10180,7 +10180,7 @@ Function FFTsymind(mat)
 - Usage: call as `FFTsymind(mat)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `mat`: String argument.
 - Source: `FFT.ipf:93`
 
 #### `FFTsymind2`
@@ -10192,7 +10192,7 @@ Function FFTsymind2(mat)
 - Usage: call as `FFTsymind2(mat)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `mat`: String argument.
 - Source: `Miscellaneous_Codes.ipf:4963`
 
 #### `FFTsymind2r`
@@ -10204,7 +10204,7 @@ Function FFTsymind2r(mat)
 - Usage: call as `FFTsymind2r(mat)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `mat`: String argument.
 - Source: `Miscellaneous_Codes.ipf:4168`
 
 #### `findjumpphMap`
@@ -10215,7 +10215,7 @@ Function findjumpphMap(nn)
 - Usage: call as `findjumpphMap(nn)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `nn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `nn`: Igor wave reference.
 - Source: `Map_the_phase_difference_between_two_image.ipf:576`
 
 #### `findpolarization`
@@ -10240,7 +10240,7 @@ Function FT(name,avedia)
 - Usage: call as `FT(name, avedia)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping. Code behavior: performs Fourier-transform or inverse-transform operations; creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `unpadding()`, `rq4Solo()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
 - Source: `FFT.ipf:1624`
 
@@ -10252,7 +10252,7 @@ Function FTcons(name,avedia)
 - Usage: call as `FTcons(name, avedia)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `unpadding()`, `rq4SoloUpdate()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
 - Source: `FFT.ipf:1895`
 
@@ -10275,7 +10275,7 @@ Function FTlinecut(name,avedia,q0)
 - Usage: call as `FTlinecut(name, avedia, q0)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `di()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
   - `q0`: = 0.28483
 - Source: `FFT.ipf:2105`
@@ -10288,7 +10288,7 @@ Function FTlinecut1D(name,avedia,q0)
 - Usage: call as `FTlinecut1D(name, avedia, q0)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; matrix resampling, scaling, or reshaping. Code behavior: performs Fourier-transform or inverse-transform operations; creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `ysame()`, `lsize()`, `rgb()`, `ckfig()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
   - `q0`: = 0.28483
 - Source: `FFT.ipf:2183`
@@ -10363,7 +10363,7 @@ Function getslopmap(name)
 - Usage: call as `getslopmap(name)`.
 - Notes: Utility function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; differentiates wave data. Main internal calls: `median()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `FFT.ipf:2917`
 
 #### `GoldFittingp`
@@ -10433,7 +10433,7 @@ Function GpA_twistgofit(nameFFT,marqueewave)
 - Usage: call as `GpA_twistgofit(nameFFT, marqueewave)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; lattice, moire, or twist-angle simulation/analysis. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `nameFFTw()`, `nametempw()`.
 - Parameters:
-  - `nameFFT`: Igor wave or matrix input consumed by the calculation.
+  - `nameFFT`: String argument.
   - `marqueewave`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Triangle Lattice_Graphene_like.ipf:186`
 
@@ -10491,7 +10491,7 @@ Function GpB_twistgofit(nameFFT,marqueewave)
 - Usage: call as `GpB_twistgofit(nameFFT, marqueewave)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; lattice, moire, or twist-angle simulation/analysis. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `nameFFTw()`, `nametempw()`.
 - Parameters:
-  - `nameFFT`: Igor wave or matrix input consumed by the calculation.
+  - `nameFFT`: String argument.
   - `marqueewave`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Triangle Lattice_Graphene_like.ipf:209`
 
@@ -10515,7 +10515,7 @@ Function GpC_twistgofit(nameFFT,marqueewave)
 - Usage: call as `GpC_twistgofit(nameFFT, marqueewave)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; linecut, slice, or region extraction; lattice, moire, or twist-angle simulation/analysis. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `nameFFTw()`, `nametempw()`.
 - Parameters:
-  - `nameFFT`: Igor wave or matrix input consumed by the calculation.
+  - `nameFFT`: String argument.
   - `marqueewave`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Triangle Lattice_Graphene_like.ipf:232`
 
@@ -10667,7 +10667,7 @@ Function R6CheckMap(src)
 - Usage: call as `R6CheckMap(src)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: performs Fourier-transform or inverse-transform operations. Main internal calls: `WaveDims()`, `min()`, `WaveType()`, `numtype()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
 - Source: `rqScope_C6.ipf:509`
 
 #### `R6Commit`
@@ -10792,7 +10792,7 @@ ThreadSafe Function R6HalfRange(src,ix,iy,hx,hy,nSteps)
 - Usage: call as `R6HalfRange(src, ix, iy, hx, hy, nSteps)`.
 - Notes: Half peak-to-peak on a full line segment in physical space. The signed pixel increments account for axis reversals and unequal pixels. Main internal calls: `R6ResampleCubic()`, `max()`, `min()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
   - `ix`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `iy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `hx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -10840,7 +10840,7 @@ Function R6LFColours(src)
 - Usage: call as `R6LFColours(src)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `min()`, `max()`, `numtype()`, `WaveUnits()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
 - Source: `rqScope_C6.ipf:2193`
 
 #### `R6Log`
@@ -10862,8 +10862,8 @@ ThreadSafe Function R6Orbit(src,tr,px,py,v0)
 - Usage: call as `R6Orbit(src, tr, px, py, v0)`.
 - Notes: Sixfold projections in physical reciprocal coordinates. The invariant point is Q=0. Each row maps physical coordinates to source column and row. Ignore unsupported orbit samples.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `tr`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
+  - `tr`: Igor wave reference.
   - `px`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `py`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `v0`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -10911,12 +10911,12 @@ Function R6Resample(src,xyz,dest,nx,ny,geometry)
 ```
 - Purpose: Resample a C6 displacement field using four inverse updates and bicubic interpolation.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `xyz`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `dest`: Step size or energy/voltage increment used by the calculation.
+  - `src`: Igor wave reference.
+  - `xyz`: Igor wave reference.
+  - `dest`: String argument.
   - `nx`: Used in: Make/O/D/N=(nx,ny) $dest
   - `ny`: Used in: Make/O/D/N=(nx,ny) $dest
-  - `geometry`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `geometry`: String argument.
 - Source: `rqScope_C6.ipf:6`
 
 #### `R6ResampleCubic`
@@ -10927,7 +10927,7 @@ ThreadSafe Function R6ResampleCubic(z,sx,sy)
 - Usage: call as `R6ResampleCubic(z, sx, sy)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Main internal calls: `numtype()`, `limit()`, `min()`, `max()`, `R6ResampleKeys()`.
 - Parameters:
-  - `z`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `z`: Igor wave reference.
   - `sx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `sy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `rqScope_C6.ipf:78`
@@ -10955,9 +10955,9 @@ ThreadSafe Function R6ResampleLF(z,ux,uy,col,row,bx,by)
 - Usage: call as `R6ResampleLF(z, ux, uy, col, row, bx, by)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Main internal calls: `limit()`, `min()`, `R6ResampleCubic()`.
 - Parameters:
-  - `z`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `ux`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `uy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `z`: Igor wave reference.
+  - `ux`: Igor wave reference.
+  - `uy`: Igor wave reference.
   - `col`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row`: Igor wave reference used as input or output.
   - `bx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -11118,7 +11118,7 @@ Function R6ViewBar(im,[darkInk])
 ```
 - Notes: Function R6ViewBar(im) Usage: call as `R6ViewBar(im, [darkInk])`. Main internal calls: `ParamIsDefault()`, `min()`, `log()`, `WaveUnits()`.
 - Parameters:
-  - `im`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `im`: Igor wave reference.
   - `[darkInk]`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `rqScope_C6.ipf:779`
 
@@ -11132,9 +11132,9 @@ Function R6ViewControls(parent,src,qs,mode,cell,pitch)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; writes or exports data; reads or updates panel controls. Main internal calls: `min()`.
 - Parameters:
   - `parent`: Used in: Button r6Save,win=$parent,title="Save Q",pos={116,3},size={70,19},fsize=11,proc=R6Btn
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `qs`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
-  - `mode`: Step size or energy/voltage increment used by the calculation.
+  - `src`: Igor wave reference.
+  - `qs`: Igor wave reference.
+  - `mode`: Numeric argument.
   - `cell`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `pitch`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `rqScope_C6.ipf:884`
@@ -11147,11 +11147,11 @@ Function R6ViewOverlay(parent,src,qs,ww,mode,fresh)
 - Usage: call as `R6ViewOverlay(parent, src, qs, ww, mode, fresh)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; Igor wave/matrix/cube data operation. Code behavior: performs Fourier-transform or inverse-transform operations; creates output waves; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `min()`, `WaveUnits()`, `R6LFColours()`, `R6LFPage()`.
 - Parameters:
-  - `parent`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `qs`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
+  - `parent`: String argument.
+  - `src`: Igor wave reference.
+  - `qs`: Igor wave reference.
   - `ww`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
-  - `mode`: Step size or energy/voltage increment used by the calculation.
+  - `mode`: Numeric argument.
   - `fresh`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `rqScope_C6.ipf:942`
 
@@ -11166,7 +11166,7 @@ Function R6ViewTile(parent,tag,img,heading,col,row,rows,style,cell,pitch)
   - `parent`: Used in: Display/HOST=$parent/N=$tag/W=(px/(4*cell),py/high,(px+pw+sw)/(4*cell),(py+ph)/high)
   - `tag`: Used in: Display/HOST=$parent/N=$tag/W=(px/(4*cell),py/high,(px+pw+sw)/(4*cell),(py+ph)/high)
   - `img`: Used in: AppendImage img
-  - `heading`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `heading`: String argument.
   - `col`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `rows`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -11195,7 +11195,7 @@ Function rq4LaunchBar(raw4,fft4,inter4)
 - Usage: call as `rq4LaunchBar(raw4, fft4, inter4)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: performs Fourier-transform or inverse-transform operations; formats graph axes, labels, colors, or annotations; reads or updates panel controls; cleans up waves/windows or brings an existing window forward. Main internal calls: `WaveUnits()`, `min()`, `userdata()`, `GetWavesDataFolder()`, `rq4Plan()`, `margin()`.
 - Parameters:
-  - `raw4`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `raw4`: Igor wave reference.
   - `fft4`: Igor wave or matrix input consumed by the calculation.
   - `inter4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `FFT.ipf:3089`
@@ -11207,7 +11207,7 @@ Function rq4Plan(im,h)
 ```
 - Purpose: Give one unit the same screen length on both spatial or reciprocal axes in the C4 view.
 - Parameters:
-  - `im`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `im`: Igor wave reference.
   - `h`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `FFT.ipf:3076`
 
@@ -11233,8 +11233,8 @@ Function RQV3FFT(grid,raw,sym,xn,yn,sigma)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing. Code behavior: performs Fourier-transform or inverse-transform operations; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `margin()`, `RQV3Inverse()`, `WaveUnits()`, `RQV3KTile()`.
 - Parameters:
   - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `raw`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `sym`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `raw`: Igor wave reference.
+  - `sym`: Igor wave reference.
   - `xn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `sigma`: Width or sigma parameter for smoothing, fitting, or Fourier filtering.
@@ -11280,7 +11280,7 @@ Function SumlayerFFT3D(name,startE,endE)
 ```
 - Notes: Averages the selected layers at each pixel. Both endpoints are included after rounding to the nearest sample. The output keeps the suffix _integ and the units of the source.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `startE`: Start point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `endE`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Smart_3D_Viewer_New.ipf:10835`
@@ -11399,7 +11399,7 @@ Function ysame(name,ref)
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; Igor wave/matrix/cube data operation. Code behavior: extracts image/wave statistics.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
-  - `ref`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ref`: String argument.
 - Source: `FFT.ipf:2288`
 
 
@@ -11413,8 +11413,8 @@ Static Function R6AmpCompute(src,qs)
 - Usage: call as `R6AmpCompute(src, qs)`.
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; extracts image/wave statistics. Main internal calls: `R6GridKey()`, `R6Swing()`, `max()`, `R6AmpHist()`, `R6Contrast()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `qs`: Momentum or Q-vector coordinate/index.
+  - `src`: Igor wave reference.
+  - `qs`: Igor wave reference.
 - Source: `rqScope_C6.ipf:1240`
 
 #### `R6AmpHist`
@@ -11425,9 +11425,9 @@ Static Function R6AmpHist(data,binWidth,dest)
 - Usage: call as `R6AmpHist(data, binWidth, dest)`.
 - Notes: Internal helper function for Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Igor wave reference.
   - `binWidth`: Igor wave reference used as input or output.
-  - `dest`: Step size or energy/voltage increment used by the calculation.
+  - `dest`: String argument.
 - Source: `rqScope_C6.ipf:1227`
 
 #### `R6Band`
@@ -11440,11 +11440,11 @@ Static Function R6Band(data,full6,total6,qa,qb,widthQ,letter)
 - Parameters:
   - `data`: Used in: Duplicate/O data $outName
   - `full6`: Used in: Duplicate/FREE full6 slice6
-  - `total6`: Number of spectra, waves, points, bins, or iterations to process. In this context it is used for Fourier/QPI or phase-map processing.
+  - `total6`: Igor wave reference.
   - `qa`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qb`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `widthQ`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
-  - `letter`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `letter`: String argument.
 - Source: `rqScope_C6.ipf:221`
 
 #### `R6Contrast`
@@ -11456,8 +11456,8 @@ Static Function R6Contrast(first,second,third,outputName)
 - Notes: Internal helper function for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output.
 - Parameters:
   - `first`: Used in: Duplicate/O first $outputName
-  - `second`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `third`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `second`: Igor wave reference.
+  - `third`: Igor wave reference.
   - `outputName`: Used in: Duplicate/O first $outputName
 - Source: `rqScope_C6.ipf:209`
 
@@ -11470,7 +11470,7 @@ Static Function R6ContrastStyle(im,child)
 - Notes: Use ±M, where M is the largest absolute finite contrast. Use ±1 if M is zero or no pixel is finite. The dvg_seismic palette falls back to dvg_LKong3.
 - Parameters:
   - `im`: Used in: WaveStats/Q/M=1 im
-  - `child`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `child`: String argument.
 - Source: `rqScope_C6.ipf:2209`
 
 #### `R6ExtraRefresh`
@@ -11481,7 +11481,7 @@ Static Function R6ExtraRefresh(host6,plane6,recalc)
 - Usage: call as `R6ExtraRefresh(host6, plane6, recalc)`.
 - Notes: Internal helper function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations; creates, switches, or removes Igor data folders. Main internal calls: `GetUserData()`, `R6TensorCompute()`, `R6AmpCompute()`, `R6ContrastStyle()`, `num2istr()`.
 - Parameters:
-  - `host6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `host6`: String argument.
   - `plane6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `recalc`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `rqScope_C6.ipf:1328`
@@ -11496,7 +11496,7 @@ Static Function R6ExtraTile(host6,img,caption,col6,row6,style6)
 - Parameters:
   - `host6`: Used in: Display/HOST=$host6/N=$tag/W=(left6,top6,left6+(ww6+55)/900,top6+hh6/820)
   - `img`: Used in: AppendImage img
-  - `caption`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `caption`: String argument.
   - `col6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row6`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `style6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -11512,7 +11512,7 @@ Static Function R6Filter(data,qs,widthQ)
 - Notes: Internal helper function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: performs Fourier-transform or inverse-transform operations; creates output waves; duplicates or stages waves for downstream processing. Main internal calls: `R6Band()`.
 - Parameters:
   - `data`: Used in: Duplicate/O data r6FtdAll
-  - `qs`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
+  - `qs`: Igor wave reference.
   - `widthQ`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `rqScope_C6.ipf:239`
 
@@ -11524,7 +11524,7 @@ Static Function/S R6GridKey(src)
 - Usage: call as `R6GridKey(src)`.
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation. Main internal calls: `WaveUnits()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
 - Source: `rqScope_C6.ipf:347`
 
 #### `R6GuardSource`
@@ -11535,7 +11535,7 @@ Static Function R6GuardSource(src)
 - Usage: call as `R6GuardSource(src)`.
 - Notes: Internal helper function for FFT, QPI, phase, or lock-in analysis; Igor wave/matrix/cube data operation. Main internal calls: `GetWavesDataFolder()`, `WhichListItem()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
 - Source: `rqScope_C6.ipf:260`
 
 #### `R6LevelForTensor`
@@ -11559,11 +11559,11 @@ Static Function R6LockChannel(data,weight,qa,qb,widthQ,letter)
 - Notes: Internal helper function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output. Main internal calls: `R6LowPass()`, `atan2()`.
 - Parameters:
   - `data`: Used in: Duplicate/FREE data carrier6 / Duplicate/O data $ampName,$phiName
-  - `weight`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `weight`: Igor wave reference.
   - `qa`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qb`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `widthQ`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
-  - `letter`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `letter`: String argument.
 - Source: `rqScope_C6.ipf:192`
 
 #### `R6LowPass`
@@ -11574,7 +11574,7 @@ Static Function/WAVE R6LowPass(data,widthQ)
 - Usage: call as `R6LowPass(data, widthQ)`.
 - Notes: C6. All q coordinates are cycles per axis unit. Phase uses +sin, as in LF. Pad only the far ends.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Igor wave reference.
   - `widthQ`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `rqScope_C6.ipf:179`
 
@@ -11587,7 +11587,7 @@ Static Function R6Swing(src,qs,idx,span6,theta)
 - Notes: Internal helper function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; reshapes existing waves; extracts image/wave statistics. Main internal calls: `ceil()`, `max()`, `R6HalfRange()`, `numtype()`.
 - Parameters:
   - `src`: Used in: Duplicate/FREE src isolated6
-  - `qs`: Momentum or Q-vector coordinate/index.
+  - `qs`: Igor wave reference.
   - `idx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `span6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `theta`: Angle parameter used for ARPES momentum conversion or rotation.
@@ -11601,8 +11601,8 @@ Static Function R6TensorCompute(src,qs,removePlane)
 - Usage: call as `R6TensorCompute(src, qs, removePlane)`.
 - Notes: Internal helper function for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output. Main internal calls: `R6GridKey()`, `R6LevelForTensor()`, `min()`, `max()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `qs`: Momentum or Q-vector coordinate/index.
+  - `src`: Igor wave reference.
+  - `qs`: Igor wave reference.
   - `removePlane`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `rqScope_C6.ipf:1135`
 
@@ -11625,8 +11625,8 @@ Static Function R6UnitRatio(before6,after6)
 - Usage: call as `R6UnitRatio(before6, after6)`.
 - Notes: Q is expressed in cycles per spatial unit. One cycle/nm is 0.1 cycle/Å. Main internal calls: `R6UnitMetres()`.
 - Parameters:
-  - `before6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `after6`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `before6`: String argument.
+  - `after6`: String argument.
 - Source: `rqScope_C6.ipf:1602`
 
 #### `R6Unwrap`
@@ -13135,7 +13135,7 @@ Proc ChangeOneWaveLook(Waveoffset, R,G,B, size)
 - Usage: run from Igor with parameters `Waveoffset`, `R`, `G`, `B`, `size`.
 - Notes: Interactive Igor procedure for ARPES-style loading, plotting, or momentum conversion; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `num2istr()`, `lsize()`, `rgb()`.
 - Parameters:
-  - `Waveoffset`: Igor wave reference used as input or output.
+  - `Waveoffset`: Numeric argument.
   - `R`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `G`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -13150,7 +13150,7 @@ proc correct2Dmapc(indicate,zbwavename)
 - Usage: run from Igor with parameters `indicate`, `zbwavename`.
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; linecut, slice, or region extraction; graph display, formatting, or window management. Dialog prompts: Indicate = Notice!!! Before Lauch; zbwavename = please enter the name of a 1D wave containing the real zero bias voltage of different gate voltages, / if this wave can be extracted from the same watefall, please enter /. Code behavior: asks the user for parameters through Igor prompts. Main internal calls: `getZB()`, `str2num()`, `correct2Dmap()`.
 - Parameters:
-  - `indicate`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `indicate`: String argument.
   - `zbwavename`: please enter the name of a 1D wave containing the real zero bias voltage of different gate voltages, / if this wave can be extracted from the same watefall, please enter /
 - Source: `Miscellaneous_Codes.ipf:11173`
 
@@ -13400,7 +13400,7 @@ proc madewavebytemplatec(datawave,templatewave,notes)
 - Parameters:
   - `datawave`: A wave
   - `templatewave`: B wave
-  - `notes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `notes`: String argument.
 - Source: `Miscellaneous_Codes.ipf:13479`
 
 #### `makedata`
@@ -13412,7 +13412,7 @@ proc makedata(thiswave)
 - Usage: run from Igor with parameters `thiswave`.
 - Notes: Interactive Igor procedure for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; reshapes existing waves; writes or exports data; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `thiswave`: Igor wave reference used as input or output.
+  - `thiswave`: String argument.
 - Source: `Miscellaneous_Codes.ipf:1151`
 
 #### `mat3d_eplot`
@@ -13701,10 +13701,10 @@ Macro Matrix_To_Wave(Matname, WaveBase, StartNum, toFolder)
 - Usage: run from Igor with parameters `Matname`, `WaveBase`, `StartNum`, `toFolder`.
 - Notes: Igor macro entry point for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Dialog prompts: MatName = Input the matrix name. Code behavior: creates output waves; asks the user for parameters through Igor prompts. Main internal calls: `num2istr()`.
 - Parameters:
-  - `Matname`: Name or reference of the source wave/matrix being processed.
-  - `WaveBase`: Igor wave reference used as input or output.
+  - `Matname`: String argument.
+  - `WaveBase`: String argument.
   - `StartNum`: Start point, index, or coordinate for the selected range.
-  - `toFolder`: File-system path or data-folder string used for loading or saving data.
+  - `toFolder`: String argument.
 - Source: `Pierre's Template.ipf:2236`
 
 #### `NaN0mat3d`
@@ -13993,7 +13993,7 @@ Proc rescalegroupc(ratiowave,batchname,num,notes)
   - `ratiowave`: Divider ratio wave
   - `batchname`: Batch name
   - `num`: Total spectra in Batch
-  - `notes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `notes`: String argument.
 - Source: `Miscellaneous_Codes.ipf:13436`
 
 #### `rescaleload`
@@ -14005,7 +14005,7 @@ proc rescaleload(wavenames)
 - Usage: run from Igor with parameters `wavenames`.
 - Notes: Interactive Igor procedure for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: assigns Igor axis scaling/units to the output. Main internal calls: `RQS_BatchCount()`.
 - Parameters:
-  - `wavenames`: Igor wave reference used as input or output.
+  - `wavenames`: String argument.
 - Source: `Miscellaneous_Codes.ipf:1232`
 
 #### `rescalemapasa1dcurve`
@@ -14205,7 +14205,7 @@ proc smoothallmatrix(total,OldM,num,box)
 - Notes: Interactive Igor procedure for smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Main internal calls: `SmoothMat_k23()`.
 - Parameters:
   - `total`: =dimsize(File_name,0)-1
-  - `OldM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `OldM`: String argument.
   - `num`: Number of spectra, waves, points, bins, or iterations to process.
   - `box`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Miscellaneous_Codes.ipf:6396`
@@ -14498,7 +14498,7 @@ Function/Wave automatrixC(paralist,xyzseq)
 - Notes: # 02. Main Function for complex numerical wave [This useful for model calculation in function] Usage: call as `automatrixC(paralist, xyzseq)`. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `mpc()`, `s0()`, `sx()`, `sy()`, `sz()`.
 - Parameters:
   - `paralist`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `xyzseq`: Momentum or Q-vector coordinate/index.
+  - `xyzseq`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:216`
 
 #### `automatrixT`
@@ -14509,7 +14509,7 @@ Function automatrixT(paralist,xyzseq)
 - Notes: # 02. Main Function for Text wave [This useful for derivation equation] Usage: call as `automatrixT(paralist, xyzseq)`. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `mpt()`, `st0()`, `stx()`, `sty()`, `stz()`, `plust()`.
 - Parameters:
   - `paralist`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `xyzseq`: Momentum or Q-vector coordinate/index.
+  - `xyzseq`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:105`
 
 #### `bkremover`
@@ -14580,7 +14580,7 @@ Function/Wave cvtcmplx(data)
 - Usage: call as `cvtcmplx(data)`.
 - Notes: Wave-returning helper for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: assigns Igor axis scaling/units to the output; uses Igor matrix operations for vectorized calculation.
 - Parameters:
-  - `data`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `data`: Igor wave reference.
 - Source: `FFT.ipf:643`
 
 #### `DeNaN`
@@ -14626,8 +14626,8 @@ Function DoLSegreXY(name,prefwave,prefwave2,thresh,mode)
 - Notes: #IV.4 Main Functional Codes (special case for FeXY) Usage: call as `DoLSegreXY(name, prefwave, prefwave2, thresh, mode)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `mean()`.
 - Parameters:
   - `name`: 2D wave to be segregated
-  - `prefwave`: Igor wave reference used as input or output.
-  - `prefwave2`: Igor wave reference used as input or output.
+  - `prefwave`: String argument.
+  - `prefwave2`: String argument.
   - `thresh`: threshold for defining a lattice position (max=1)
   - `mode`: (= 1 is Scatter imageinterpolate mode, more modes to be added)
 - Source: `Lattice Segregation.ipf:1567`
@@ -14687,8 +14687,8 @@ Function func_BEatheight_mat3d(mat3dname,outputname,typeofmatrix,height,smoothfa
 - Notes: Function for matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal; ARPES-style loading, plotting, or momentum conversion. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_BEatheight_EDC()`.
 - Parameters:
   - `mat3dname`: Matrix/2D wave input or matrix output name.
-  - `outputname`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `typeofmatrix`: Matrix/2D wave input or matrix output name.
+  - `outputname`: Igor wave reference.
+  - `typeofmatrix`: Numeric argument.
   - `height`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `smoothfactor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Pierre's Template.ipf:37659`
@@ -14819,8 +14819,8 @@ function func_smoothmat_k(OldM,NewM,num,box,choice)
 - Usage: call as `func_smoothmat_k(OldM, NewM, num, box, choice)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; smooths wave data.
 - Parameters:
-  - `OldM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `NewM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `OldM`: Igor wave reference.
+  - `NewM`: Igor wave reference.
   - `num`: Number of spectra, waves, points, bins, or iterations to process.
   - `box`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `choice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -15117,9 +15117,9 @@ Function MatrixLoadGrid([filePath, biasAscending, flipX])
 - Usage: call as `MatrixLoadGrid([filePath, biasAscending, flipX])`.
 - Notes: Main entry point. With no arguments, opens a file picker. All outputs go directly in root. The current data folder is unchanged.
 - Parameters:
-  - `[filePath`: File-system path or data-folder string used for loading or saving data.
-  - `biasAscending`: End point, index, or coordinate for the selected range.
-  - `flipX]`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `[filePath`: Path to a voltage-grid channel. Omit this argument to open the file picker.
+  - `biasAscending`: Use 1 for ascending bias (default) or 0 to preserve acquisition order.
+  - `flipX]`: Use 1 to reverse the x sample order or 0 to keep it. Default is 1.
 - Source: `OmicronMatrixLoader.ipf:31`
 
 #### `MatrixLoadSpectra`
@@ -15130,9 +15130,9 @@ Function MatrixLoadSpectra([folderPath, biasAscending, includeRetrace])
 - Usage: call as `MatrixLoadSpectra([folderPath, biasAscending, includeRetrace])`.
 - Notes: Folder loader for independent voltage spectra, directly into root:STS1 etc. File_Name and STS_SourceFiles describe the latest successful batch. Code behavior: creates output waves; duplicates or stages waves for downstream processing; loads data from files or paths. Main internal calls: `ParamIsDefault()`, `IndexedFile()`, `StringMatch()`, `SortList()`, `MX9SpectraListSlotOK()`, `MX9ReadSpectra()`.
 - Parameters:
-  - `[folderPath`: File-system path or data-folder string used for loading or saving data.
-  - `biasAscending`: End point, index, or coordinate for the selected range.
-  - `includeRetrace]`: Step size or energy/voltage increment used by the calculation.
+  - `[folderPath`: Acquisition folder. Omit this argument to open the folder picker.
+  - `biasAscending`: Use 1 for ascending bias (default) or 0 to preserve acquisition order.
+  - `includeRetrace]`: Use 1 to include acquired retraces (default) or 0 for trace only.
 - Source: `OmicronMatrixLoader.ipf:832`
 
 #### `MatrixLoadTopologyGraph`
@@ -15143,9 +15143,9 @@ Function MatrixLoadTopologyGraph([folderPath, includeRetrace, flipX])
 - Usage: call as `MatrixLoadTopologyGraph([folderPath, includeRetrace, flipX])`.
 - Notes: Folder loader for Z topographs. Each acquired direction is a separate 2D double wave in root:DataN. Missing pixels in stopped scans remain NaN. Code behavior: creates output waves; duplicates or stages waves for downstream processing; loads data from files or paths.
 - Parameters:
-  - `[folderPath`: File-system path or data-folder string used for loading or saving data.
-  - `includeRetrace`: Step size or energy/voltage increment used by the calculation.
-  - `flipX]`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `[folderPath`: Acquisition folder. Omit this argument to open the folder picker.
+  - `includeRetrace`: Use 1 to include acquired retraces (default) or 0 for trace only.
+  - `flipX]`: Use 1 to reverse the x sample order or 0 to keep it. Default is 0.
 - Source: `OmicronMatrixLoader.ipf:583`
 
 #### `Medianfinder`
@@ -15167,8 +15167,8 @@ Function/wave mpc(A,B)
 ```
 - Notes: #1. Complex Usage: call as `mpc(A, B)`. Code behavior: creates output waves.
 - Parameters:
-  - `A`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `A`: Igor wave reference.
+  - `B`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:333`
 
 #### `mpn`
@@ -15178,8 +15178,8 @@ Function/wave mpn(A,B)
 ```
 - Notes: #2. Numerical (real) Usage: call as `mpn(A, B)`. Code behavior: creates output waves.
 - Parameters:
-  - `A`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `A`: Igor wave reference.
+  - `B`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:345`
 
 #### `mpt`
@@ -15189,8 +15189,8 @@ Function/Wave mpt(A,B)
 ```
 - Notes: #3. Text Usage: call as `mpt(A, B)`. Code behavior: creates output waves. Main internal calls: `str2num()`.
 - Parameters:
-  - `A`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `A`: Igor wave reference.
+  - `B`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:357`
 
 #### `MX9CheckMagic`
@@ -15201,7 +15201,7 @@ Function MX9CheckMagic(bytes)
 - Usage: call as `MX9CheckMagic(bytes)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
 - Source: `OmicronMatrixLoader.ipf:339`
 
 #### `MX9Need`
@@ -15212,7 +15212,7 @@ Function MX9Need(bytes, pos, n)
 - Usage: call as `MX9Need(bytes, pos, n)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `pos`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `n`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `OmicronMatrixLoader.ipf:346`
@@ -15236,10 +15236,10 @@ Function MX9ParamBlock(bytes, start, limit, meta)
 - Usage: call as `MX9ParamBlock(bytes, start, limit, meta)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation. Main internal calls: `MX9Need()`, `MX9U32()`, `WhichListItem()`, `MX9String()`, `MX9Value()`, `ReplaceStringByKey()`.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `start`: Start point, index, or coordinate for the selected range.
   - `limit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `meta`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `meta`: Igor structure.
 - Source: `OmicronMatrixLoader.ipf:419`
 
 #### `MX9ReadFile`
@@ -15264,7 +15264,7 @@ Function/WAVE MX9ReadGrid(folder, filename, biasAscending, flipX)
 - Usage: call as `MX9ReadGrid(folder, filename, biasAscending, flipX)`.
 - Notes: Wave-returning helper for Nanonis/OMICRON STM data loading or map conversion; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: creates output waves; reshapes existing waves; assigns Igor axis scaling/units to the output. Main internal calls: `MX9ReadFile()`, `MX9CheckMagic()`, `MX9ParamBlock()`, `MX9Required()`, `ceil()`, `MX9DataBlocks()`.
 - Parameters:
-  - `folder`: File-system path or data-folder string used for loading or saving data.
+  - `folder`: String argument.
   - `filename`: File name or file-derived label used by the loader/export routine.
   - `biasAscending`: End point, index, or coordinate for the selected range.
   - `flipX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -15279,13 +15279,13 @@ Function/WAVE MX9ReadSpectra(folder,filename,biasAscending,includeRetrace,direct
 - Usage: call as `MX9ReadSpectra(folder, filename, biasAscending, includeRetrace, directions, isPartial, errorText)`.
 - Notes: One file contains one stored trace/retrace pair. Unknown multi-curve layouts are rejected instead of being silently resized or combined. Code behavior: creates output waves; reshapes existing waves; assigns Igor axis scaling/units to the output. Main internal calls: `StringMatch()`, `MX9ReadFile()`, `MX9CheckMagic()`, `MX9ParamBlock()`, `MX9Required()`, `elseif()`.
 - Parameters:
-  - `folder`: File-system path or data-folder string used for loading or saving data.
+  - `folder`: String argument.
   - `filename`: File name or file-derived label used by the loader/export routine.
   - `biasAscending`: End point, index, or coordinate for the selected range.
-  - `includeRetrace`: Step size or energy/voltage increment used by the calculation.
-  - `directions`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `includeRetrace`: Numeric argument.
+  - `directions`: Igor wave reference.
   - `isPartial`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `errorText`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `errorText`: String argument.
 - Source: `OmicronMatrixLoader.ipf:977`
 
 #### `MX9ReadTopographs`
@@ -15297,13 +15297,13 @@ Function/WAVE MX9ReadTopographs(folder, filename, includeRetrace, flipX, directi
 - Usage: call as `MX9ReadTopographs(folder, filename, includeRetrace, flipX, directions, isPartial, errorText)`.
 - Notes: Returns a free wave-reference wave. Expected input problems are returned in errorText so a bad file does not interrupt the remaining folder batch. Code behavior: creates output waves; reshapes existing waves; assigns Igor axis scaling/units to the output. Main internal calls: `MX9ReadFile()`, `MX9CheckMagic()`, `MX9ParamBlock()`, `MX9Required()`, `MX9DataBlocksFull()`, `StringToUnsignedByteWave()`.
 - Parameters:
-  - `folder`: File-system path or data-folder string used for loading or saving data.
+  - `folder`: String argument.
   - `filename`: File name or file-derived label used by the loader/export routine.
-  - `includeRetrace`: Step size or energy/voltage increment used by the calculation.
+  - `includeRetrace`: Numeric argument.
   - `flipX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `directions`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `directions`: Igor wave reference.
   - `isPartial`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `errorText`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `errorText`: String argument.
 - Source: `OmicronMatrixLoader.ipf:712`
 
 #### `MX9Required`
@@ -15314,8 +15314,8 @@ Function MX9Required(map, key)
 - Usage: call as `MX9Required(map, key)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation. Main internal calls: `str2num()`, `numtype()`.
 - Parameters:
-  - `map`: Igor wave or matrix input consumed by the calculation.
-  - `key`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `map`: String argument.
+  - `key`: String argument.
 - Source: `OmicronMatrixLoader.ipf:409`
 
 #### `MX9RootPrefix`
@@ -15326,8 +15326,8 @@ Function/S MX9RootPrefix(runID, channelNames)
 - Usage: call as `MX9RootPrefix(runID, channelNames)`.
 - Notes: Reserve a common suffix for the entire output set. Check root explicitly, even if the command is run while another data folder is current. Main internal calls: `CleanupName()`, `numpnts()`, `num2istr()`.
 - Parameters:
-  - `runID`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `channelNames`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `runID`: String argument.
+  - `channelNames`: Igor wave reference.
 - Source: `OmicronMatrixLoader.ipf:175`
 
 #### `MX9SpectraArchiveList`
@@ -15350,7 +15350,7 @@ Function/S MX9String(bytes, pos)
 - Usage: call as `MX9String(bytes, pos)`.
 - Notes: String-returning helper for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation. Main internal calls: `MX9U32()`, `MX9Need()`, `ConvertTextEncoding()`.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `pos`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `OmicronMatrixLoader.ipf:363`
 
@@ -15362,7 +15362,7 @@ Function MX9U32(bytes, pos)
 - Usage: call as `MX9U32(bytes, pos)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; Igor wave/matrix/cube data operation. Main internal calls: `MX9Need()`, `char2num()`.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `pos`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `OmicronMatrixLoader.ipf:354`
 
@@ -15374,7 +15374,7 @@ Function/S MX9Value(bytes, pos, skip)
 - Usage: call as `MX9Value(bytes, pos, skip)`.
 - Notes: String-returning helper for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: reshapes existing waves. Main internal calls: `MX9Need()`, `MX9U32()`, `StringToUnsignedByteWave()`, `MX9String()`.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `pos`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `skip`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `OmicronMatrixLoader.ipf:376`
@@ -15404,7 +15404,7 @@ Function Norma3dmatrix(name,Zn)
 - Usage: call as `Norma3dmatrix(name, Zn)`.
 - Notes: Function for smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack. In this context it usually refers to STM/STS or Nanonis-derived data.
 - Source: `Smart_3D_Viewer_New.ipf:803`
 
@@ -15471,7 +15471,7 @@ Function padm(namew,factor)
 - Usage: call as `padm(namew, factor)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output. Main internal calls: `di()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output.
+  - `namew`: Igor wave reference.
   - `factor`: how many time to enlarge the matrix
 - Source: `Miscellaneous_Codes.ipf:3393`
 
@@ -15495,8 +15495,8 @@ Function/Wave plust(A,B)
 ```
 - Notes: Text matrix Tensor Add Usage: call as `plust(A, B)`. Code behavior: creates output waves. Main internal calls: `str2num()`.
 - Parameters:
-  - `A`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `A`: Igor wave reference.
+  - `B`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:401`
 
 #### `PrintMarqueeCoords`
@@ -15582,7 +15582,7 @@ Function rescalemapasa1dcurveF(namemap,namecurve,factor)
 - Usage: call as `rescalemapasa1dcurveF(namemap, namecurve, factor)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion. Code behavior: creates output waves.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
   - `namecurve`: String name used to locate an Igor wave, graph, folder, or output object.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Miscellaneous_Codes.ipf:10539`
@@ -15596,7 +15596,7 @@ Function rescalemapasa1dcurveFf(namemap,namecurve,factor)
 - Usage: call as `rescalemapasa1dcurveFf(namemap, namecurve, factor)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion. Code behavior: creates output waves.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
   - `namecurve`: String name used to locate an Igor wave, graph, folder, or output object.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Smart_3D_Viewer_New.ipf:8447`
@@ -15681,7 +15681,7 @@ Function scalewave(name,s)
 - Usage: call as `scalewave(name, s)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `s`: 你可以自行更改
 - Source: `Miscellaneous_Codes.ipf:13386`
 
@@ -15704,8 +15704,8 @@ Function/S SetWaveNameinProcText(wList,procText)
 - Usage: call as `SetWaveNameinProcText(wList, procText)`.
 - Notes: String-returning helper for graph display, formatting, or window management; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `wList`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `procText`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `wList`: Igor wave reference.
+  - `procText`: String argument.
 - Source: `transfergraph.ipf:32`
 
 #### `shrinkmatrixbysteps`
@@ -15738,7 +15738,7 @@ Function smoothjumphalfvortex_V(name,judge,smoothnp)
 - Usage: call as `smoothjumphalfvortex_V(name, judge, smoothnp)`.
 - Notes: Failed to organize: smooth the phase jump Not implement in the current version Purpose: smooths, normalizes, or removes background/trend components. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `di()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `judge`: (=2.9)
   - `smoothnp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Models.ipf:11327`
@@ -15751,7 +15751,7 @@ Function smoothtimes(name)
 - Usage: call as `smoothtimes(name)`.
 - Notes: INTERACTING FUNCTIONAL: Smooth times update Purpose: smooths, normalizes, or removes background/trend components. Code behavior: creates output waves; duplicates or stages waves for downstream processing; smooths wave data; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:1822`
 
 #### `st0`
@@ -15994,7 +15994,7 @@ Function unevenlinep(batchname,templatewave,num)
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Main internal calls: `madewavebytemplate()`, `linkstsmap()`.
 - Parameters:
   - `batchname`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `templatewave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `templatewave`: String argument.
   - `num`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
 - Source: `Miscellaneous_Codes.ipf:13567`
 
@@ -16006,7 +16006,7 @@ Function/Wave wC(name,ww)
 - Notes: #3. Complex wave (real) try wT("name",{cmplx(,)}), {cmplx(1,1)} for 1D, &#123;&#123;cmplx(1,1)}} for 2D, &#123;&#123;{cmplx(1,1)}}} for 3D Usage: call as `wC(name, ww)`. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed.
-  - `ww`: Igor wave reference used as input or output.
+  - `ww`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:461`
 
 #### `WFofmatrix`
@@ -16028,7 +16028,7 @@ Function/Wave wN(name,ww)
 - Notes: #1. Numerical wave (real) try wN("name",{}), {1} for 1D, &#123;&#123;1}} for 2D, &#123;&#123;{1}}} for 3D Usage: call as `wN(name, ww)`. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed.
-  - `ww`: Igor wave reference used as input or output.
+  - `ww`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:443`
 
 #### `wT`
@@ -16039,7 +16039,7 @@ Function/Wave wT(name,ww)
 - Notes: #2. Text wave (real) try wT("name",{""}), {"t"} for 1D, &#123;&#123;"t"}} for 2D, &#123;&#123;{"t"}}} for 3D Usage: call as `wT(name, ww)`. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed.
-  - `ww`: Igor wave reference used as input or output.
+  - `ww`: Igor wave reference.
 - Source: `MatrixCalculation.ipf:452`
 
 #### `xreflectmatrix`
@@ -16156,7 +16156,7 @@ Function ButtonProc_choiceparameterc(ctrlName) : ButtonControl
 ```igor
 Function ButtonProc_Cons3dplotgapmap(ctrlName) : ButtonControl
 ```
-- Notes: Opens GapMap in the 3D viewer. Run it on the displayed cube with the correct energy dimension.
+- Notes: Opens Gap map in the 3D viewer. Run it on the displayed cube with the correct energy dimension.
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Gap map`
@@ -16955,7 +16955,7 @@ proc gapdiis(mat,num)
 - Usage: run from Igor with parameters `mat`, `num`.
 - Notes: Interactive Igor procedure for linecut, slice, or region extraction; spectroscopy, superconducting-gap, or vortex-model analysis; graph display, formatting, or window management. Code behavior: creates output waves; extracts image/wave statistics.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `mat`: String argument.
   - `num`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
 - Source: `Miscellaneous_Codes.ipf:9123`
 
@@ -17087,8 +17087,8 @@ Proc manualvalue_1Dextracp(Note1, Note2, leftvalue, rightvalue)
 - Usage: run from Igor with parameters `Note1`, `Note2`, `leftvalue`, `rightvalue`.
 - Notes: Interactive Igor procedure for linecut, slice, or region extraction; Igor wave/matrix/cube data operation. Dialog prompts: leftvalue = Left peaks; rightvalue = Right peaks. Code behavior: asks the user for parameters through Igor prompts. Main internal calls: `manualvalue_1Dextrac()`.
 - Parameters:
-  - `Note1`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `Note2`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Note1`: String argument.
+  - `Note2`: String argument.
   - `leftvalue`: Left peaks
   - `rightvalue`: Right peaks
 - Source: `MultipeakforLinecut.ipf:1826`
@@ -17181,7 +17181,7 @@ Proc sEDC(mat)
 - Usage: run from Igor with parameters `mat`.
 - Notes: Interactive Igor procedure for linecut, slice, or region extraction; ARPES-style loading, plotting, or momentum conversion; graph display, formatting, or window management. Main internal calls: `tpw()`, `slicesEDC()`, `color_edc()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
 - Source: `Miscellaneous_Codes.ipf:3476`
 
 #### `set_gauss_F`
@@ -17286,7 +17286,7 @@ Proc sMDC(mat)
 - Usage: run from Igor with parameters `mat`.
 - Notes: Interactive Igor procedure for linecut, slice, or region extraction; ARPES-style loading, plotting, or momentum conversion; graph display, formatting, or window management. Main internal calls: `tpw()`, `slicesMDC()`, `color_edc()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
 - Source: `Miscellaneous_Codes.ipf:3441`
 
 #### `STSFiTDyne`
@@ -17379,8 +17379,8 @@ Function appendattractedmin_max(MDC,namew) //plot the extracted positions.
 - Usage: call as `appendattractedmin_max(MDC, namew)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: creates output waves; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `mode()`, `marker()`, `msize()`, `rgb()`, `ckfig()`.
 - Parameters:
-  - `MDC`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `namew`: Igor wave reference used as input or output.
+  - `MDC`: String argument.
+  - `namew`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:11752`
 
 #### `AutoFindPeaksWorker2`
@@ -17506,7 +17506,7 @@ Function DOSvor(grid,K,b1,delta,xrange,Erange)
 - Usage: call as `DOSvor(grid, K, b1, delta, xrange, Erange)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; matrix resampling, scaling, or reshaping; spectroscopy, superconducting-gap, or vortex-model analysis. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `tanh()`.
 - Parameters:
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
   - `K`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `b1`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `delta`: Step size or energy/voltage increment used by the calculation.
@@ -17741,7 +17741,7 @@ Function killEDCs(namemap)
 - Usage: call as `killEDCs(namemap)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
 - Source: `Miscellaneous_Codes.ipf:10604`
 
 #### `killEDCsf`
@@ -17752,7 +17752,7 @@ Function killEDCsf(namemap)
 - Usage: call as `killEDCsf(namemap)`.
 - Notes: #3_05_02 GO Function Called Interpolation fucntions Purpose: removes waves/windows/data points or cleans intermediate state. Code behavior: cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
 - Source: `Smart_3D_Viewer_New.ipf:8428`
 
 #### `LHGap`
@@ -17775,7 +17775,7 @@ Function linkEDCs(namemap,namecurve,factor)
 - Usage: call as `linkEDCs(namemap, namecurve, factor)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion; graph display, formatting, or window management. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; extracts image/wave statistics.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
   - `namecurve`: String name used to locate an Igor wave, graph, folder, or output object.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Miscellaneous_Codes.ipf:10569`
@@ -17788,7 +17788,7 @@ Function linkEDCs_nodis(namemap,namecurve,factor)
 - Usage: call as `linkEDCs_nodis(namemap, namecurve, factor)`.
 - Notes: #3_05_02 GO Function Called Interpolation fucntion Purpose: displays waves, images, contours, or graph overlays. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; extracts image/wave statistics.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
   - `namecurve`: String name used to locate an Igor wave, graph, folder, or output object.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Smart_3D_Viewer_New.ipf:3354`
@@ -17802,7 +17802,7 @@ Function linkEDCs_nodisf(namemap,namecurve,factor)
 - Usage: call as `linkEDCs_nodisf(namemap, namecurve, factor)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion; graph display, formatting, or window management. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; extracts image/wave statistics.
 - Parameters:
-  - `namemap`: Igor wave or matrix input consumed by the calculation.
+  - `namemap`: String argument.
   - `namecurve`: String name used to locate an Igor wave, graph, folder, or output object.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Smart_3D_Viewer_New.ipf:8476`
@@ -17816,7 +17816,7 @@ Function lorgauss(m,x)
 - Usage: call as `lorgauss(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:19525`
 
@@ -17829,7 +17829,7 @@ Function lorgauss_bl_fixed(m,x)
 - Usage: call as `lorgauss_bl_fixed(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:19582`
 
@@ -17842,7 +17842,7 @@ Function lorgauss_strait(m,x)
 - Usage: call as `lorgauss_strait(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:19554`
 
@@ -17884,8 +17884,8 @@ Function manualvalue_1Dextrac(leftvalue, rightvalue)
 - Usage: call as `manualvalue_1Dextrac(leftvalue, rightvalue)`.
 - Notes: Function for linecut, slice, or region extraction; Igor wave/matrix/cube data operation. Main internal calls: `str2num()`.
 - Parameters:
-  - `leftvalue`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `rightvalue`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `leftvalue`: String argument.
+  - `rightvalue`: String argument.
 - Source: `MultipeakforLinecut.ipf:1838`
 
 #### `p2dtopeak`
@@ -17931,8 +17931,8 @@ Function reorganizedata(MDC,namew,initialnum,sel,killim)
 ```
 - Notes: From multiple horizental waves to construct the slanted wave Usage: call as `reorganizedata(MDC, namew, initialnum, sel, killim)`. Code behavior: creates output waves; reshapes existing waves; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `checkfirstNonnan()`, `rgb()`, `ckfig()`.
 - Parameters:
-  - `MDC`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `namew`: Igor wave reference used as input or output.
+  - `MDC`: String argument.
+  - `namew`: Igor wave reference.
   - `initialnum`: how many lines you want to initialy create
   - `sel`: select mode, 0 is 2/4 quadrant, 1 is first 1/3 quadrant.
   - `killim`: kill (1) or not kill (0) intermedia waves, that is the horizental waves from fit
@@ -17947,7 +17947,7 @@ Function rq4PeakText(src4)
 - Usage: call as `rq4PeakText(src4)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; Igor wave/matrix/cube data operation. Main internal calls: `WinType()`, `GetUserData()`, `GetWavesDataFolder()`.
 - Parameters:
-  - `src4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src4`: String argument.
 - Source: `FFT.ipf:3118`
 
 #### `RQS_GapCheckNames`
@@ -18050,8 +18050,8 @@ Function sftvfollowjump(MDC,namew,sel,increase) //Jumpping value remover
 - Usage: call as `sftvfollowjump(MDC, namew, sel, increase)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `di()`.
 - Parameters:
-  - `MDC`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `MDC`: String argument.
+  - `namew`: Igor wave reference.
   - `sel`: select mode, 0 is 2/4 quadrant, 1 is first 1/3 quadrant.
   - `increase`: the value to add sequencely to each domain
 - Source: `Miscellaneous_Codes.ipf:12185`
@@ -18064,7 +18064,7 @@ Function slicemdc(name)
 - Usage: call as `slicemdc(name)`.
 - Notes: Function for linecut, slice, or region extraction; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:11004`
 
 #### `slicesEDC`
@@ -21425,7 +21425,7 @@ Function ListBoxProc(lba) : ListBoxControl
 - Usage: call as `ListBoxProc(lba)`.
 - Notes: Panel callback/helper for graph display, formatting, or window management. Panel control(s): `list0`.
 - Parameters:
-  - `lba`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `lba`: Igor structure.
 - Panel controls: `list0`
 - Source: `Pierre's Template.ipf:26628`
 
@@ -23619,8 +23619,8 @@ proc AppendtoCutFromMat(oldmat,newmat,startp,endp)
 - Usage: run from Igor with parameters `oldmat`, `newmat`, `startp`, `endp`.
 - Notes: Interactive Igor procedure for linecut, slice, or region extraction.
 - Parameters:
-  - `oldmat`: Matrix/2D wave input or matrix output name.
-  - `newmat`: Matrix/2D wave input or matrix output name.
+  - `oldmat`: String argument.
+  - `newmat`: String argument.
   - `startp`: Start point, index, or coordinate for the selected range.
   - `endp`: End point, index, or coordinate for the selected range.
 - Source: `Pierre's Template.ipf:30062`
@@ -24124,7 +24124,7 @@ Proc combineH_all(matname)
 - Usage: run from Igor with parameters `matname`.
 - Notes: Interactive Igor procedure for matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `matname`: Name or reference of the source wave/matrix being processed.
+  - `matname`: String argument.
 - Source: `Pierre's Template.ipf:3897`
 
 #### `combMDCsallcuts`
@@ -25219,7 +25219,7 @@ Proc FFTTwistanglemap(name,Notes)
 - Notes: Pre-FFT Purpose: performs Fourier, filtering, phase, or lock-in processing. Dialog prompts: name = Name of wave to extract twist angle map; notes = Note. Code behavior: asks the user for parameters through Igor prompts. Main internal calls: `tpw()`, `FFTranglemap()`.
 - Parameters:
   - `name`: Name of wave to extract twist angle map
-  - `Notes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Notes`: String argument.
 - Source: `Triangle Lattice_Graphene_like.ipf:29`
 
 #### `find_kf_pi`
@@ -25959,7 +25959,7 @@ Proc highlight1(matname)
 - Usage: run from Igor with parameters `matname`.
 - Notes: Interactive Igor procedure for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays. Main internal calls: `interp2D()`.
 - Parameters:
-  - `matname`: Name or reference of the source wave/matrix being processed.
+  - `matname`: String argument.
 - Source: `Pierre's Template.ipf:17767`
 
 #### `homework2b`
@@ -26036,7 +26036,7 @@ Proc HWL_makemat(forx,fory,forz,matxyzraw)
   - `forx`: Enter the wave in x
   - `fory`: Enter the wave in x
   - `forz`: Enter the wave in x
-  - `matxyzraw`: Matrix/2D wave input or matrix output name.
+  - `matxyzraw`: String argument.
 - Source: `Pierre's Template.ipf:25303`
 
 #### `HWL_xyz`
@@ -26333,7 +26333,7 @@ Proc Lift(WaveName)
 - Usage: run from Igor with parameters `WaveName`.
 - Notes: Interactive Igor procedure for Igor wave/matrix/cube data operation. Code behavior: extracts image/wave statistics.
 - Parameters:
-  - `WaveName`: Igor wave reference used as input or output.
+  - `WaveName`: String argument.
 - Source: `Pierre's Template.ipf:1905`
 
 #### `LiftMdcAtEf`
@@ -28422,7 +28422,7 @@ Proc ReturnFermiEandRes(FTemp,thiswavename)
 - Usage: run from Igor with parameters `FTemp`, `thiswavename`.
 - Notes: Interactive Igor procedure for smoothing, normalization, or background removal; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Dialog prompts: FTemp1 = Enter the temperature (in Kelvin); thiswavename = Enter the name of the wave. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; creates output waves; duplicates or stages waves for downstream processing; extracts image/wave statistics; smooths wave data. Main internal calls: `xcsr()`, `x2pnt()`, `thiswavename()`.
 - Parameters:
-  - `FTemp`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `FTemp`: The signature lists FTemp, but the declaration and temperature prompt use FTemp1. Check the prompted value in kelvin before reusing a result.
   - `thiswavename`: Enter the name of the wave
 - Source: `Pierre's Template.ipf:23724`
 
@@ -28791,7 +28791,7 @@ Proc Show2DImage(matName)
 - Usage: run from Igor with parameters `matName`.
 - Notes: Interactive Igor procedure for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `matName`: Name or reference of the source wave/matrix being processed.
+  - `matName`: String argument.
 - Source: `Pierre's Template.ipf:1435`
 
 #### `showpointreader`
@@ -28849,7 +28849,7 @@ Proc simulBugolioubovplusmode(curvex,curvey,Gap,mode,lambda,gamma0,alpha,Eresolu
   - `curvex`: Enter the name of the x wave:
   - `curvey`: Enter the name of the y wave:
   - `Gap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
-  - `mode`: Step size or energy/voltage increment used by the calculation.
+  - `mode`: Numeric argument.
   - `lambda`: Coupling constant lambda:
   - `gamma0`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `alpha`: alpha in: Im sigma 0+alpha|omega|:
@@ -29294,7 +29294,7 @@ Proc temp9macro(matname)
 - Usage: run from Igor with parameters `matname`.
 - Notes: Interactive Igor procedure for symmetry or reflection processing; matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion. Dialog prompts: Matname = Matrix name. Code behavior: duplicates or stages waves for downstream processing; opens or updates graph/image displays; cleans up waves/windows or brings an existing window forward; asks the user for parameters through Igor prompts. Main internal calls: `rescale_pi()`, `sym_edc_matrix_far()`, `EDC_pi()`, `derivmat()`.
 - Parameters:
-  - `matname`: Name or reference of the source wave/matrix being processed.
+  - `matname`: String argument.
 - Source: `Pierre's Template.ipf:23117`
 
 #### `temphv`
@@ -30183,7 +30183,7 @@ Function anglelinecutH(mat,angle,Zn,addY,normornot,smornot)
 ```
 - Notes: ## 01 Main Function Usage: call as `anglelinecutH(mat, angle, Zn, addY, normornot, smornot)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `findstartpp()`, `findendpp()`, `Normalinecut()`, `smoothtimes()`, `RQV3CutCaption()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30199,7 +30199,7 @@ Function anglelinecutH_absamp(mat,angle,Zn,addY)
 - Usage: call as `anglelinecutH_absamp(mat, angle, Zn, addY)`.
 - Notes: Function for linecut, slice, or region extraction; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `findstartpp()`, `findendpp()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30212,7 +30212,7 @@ Function anglelinecutHf(mat,angle,Zn,addY,normornot,smornot)
 ```
 - Notes: ## 01 Main Function Usage: call as `anglelinecutHf(mat, angle, Zn, addY, normornot, smornot)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `findstartppf()`, `findendppf()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30227,7 +30227,7 @@ Function anglelinecutV(mat,angle,Zn,addX,normornot,smornot)
 ```
 - Notes: ## 01 Main Function Usage: call as `anglelinecutV(mat, angle, Zn, addX, normornot, smornot)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `findstartqq()`, `findendqq()`, `Normalinecut()`, `smoothtimes()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30243,7 +30243,7 @@ Function anglelinecutV_absamp(mat,angle,Zn,addX)
 - Usage: call as `anglelinecutV_absamp(mat, angle, Zn, addX)`.
 - Notes: Function for linecut, slice, or region extraction; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `findstartqq()`, `findendqq()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30256,7 +30256,7 @@ Function anglelinecutVf(mat,angle,Zn,addX,normornot,smornot)
 ```
 - Notes: ## 01 Main Function Usage: call as `anglelinecutVf(mat, angle, Zn, addX, normornot, smornot)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `findstartqqf()`, `findendqqf()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30303,7 +30303,7 @@ Function boxfunc(m,x)
 - Usage: call as `boxfunc(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:22964`
 
@@ -30352,9 +30352,9 @@ Function calcangle2kVcut(matname,newname,paraVy,W_root,phiangle,thetaangle)
 - Notes: Utility function for symmetry or reflection processing; linecut, slice, or region extraction; matrix resampling, scaling, or reshaping. Main internal calls: `Interp2D()`.
 - Parameters:
   - `matname`: Name or reference of the source wave/matrix being processed.
-  - `newname`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `paraVy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `W_root`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `newname`: Igor wave reference.
+  - `paraVy`: Igor wave reference.
+  - `W_root`: Igor wave reference.
   - `phiangle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `thetaangle`: Angle parameter used for ARPES momentum conversion or rotation.
 - Source: `Pierre's Template.ipf:23582`
@@ -30379,9 +30379,9 @@ Function calcrealself_i(realself,energy,cmode,cgap,lambda)
 - Usage: call as `calcrealself_i(realself, energy, cmode, cgap, lambda)`.
 - Notes: Utility function for spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `realself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `realself`: Igor wave reference.
   - `energy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `cmode`: Step size or energy/voltage increment used by the calculation.
+  - `cmode`: Numeric argument.
   - `cgap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
   - `lambda`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:16136`
@@ -30394,13 +30394,13 @@ Function Calcselfmode(realself,imself,longimself,deltaself,offself,mode,cmode,cG
 - Usage: call as `Calcselfmode(realself, imself, longimself, deltaself, offself, mode, cmode, cGap)`.
 - Notes: Utility function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; smooths wave data; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `realself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `realself`: Igor wave reference.
   - `imself`: Used in: Duplicate/O longimself imself
   - `longimself`: Used in: Duplicate/O longimself thiswave / Duplicate/O longimself imself
   - `deltaself`: Step size or energy/voltage increment used by the calculation.
   - `offself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `mode`: Step size or energy/voltage increment used by the calculation.
-  - `cmode`: Step size or energy/voltage increment used by the calculation.
+  - `mode`: Numeric argument.
+  - `cmode`: Numeric argument.
   - `cGap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
   - `lambda`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `Gamma0`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30498,7 +30498,7 @@ Function checkNTP(NTPname,thisnumber)
 - Usage: call as `checkNTP(NTPname, thisnumber)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `NTPname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `NTPname`: Igor wave reference.
   - `thisnumber`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Pierre's Template.ipf:4373`
 
@@ -30567,7 +30567,7 @@ Function convert1chunkcut(achunk,kchunk,angle,addphi,addtheta,slit)   //Findroot
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `Interp2d()`, `Interp3d()`.
 - Parameters:
   - `achunk`: Used in: Make/O/N=(dimsize(achunk,0),dimsize(achunk,1)) thismat / Make/O/N=(dimsize(achunk,0),dimsize(achunk,1)) thismat
-  - `kchunk`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `kchunk`: Igor wave reference.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `addphi`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `addtheta`: Angle parameter used for ARPES momentum conversion or rotation.
@@ -30583,7 +30583,7 @@ Function convert1chunkcut2d(achunk,kchunk,angle,addphi,addtheta,slit,Fermilevel,
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; ARPES-style loading, plotting, or momentum conversion. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `Interp2d()`.
 - Parameters:
   - `achunk`: Used in: Make/O/N=(dimsize(achunk,0),dimsize(achunk,1)) achunk2d
-  - `kchunk`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `kchunk`: Igor wave reference.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `addphi`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `addtheta`: Angle parameter used for ARPES momentum conversion or rotation.
@@ -30684,7 +30684,7 @@ function Deriv(OldM,num,box,choice) //command line of 2nd derivative, the same a
 ```
 - Notes: Peng Zhang curvature Usage: call as `Deriv(OldM, num, box, choice)`. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `DM()`.
 - Parameters:
-  - `OldM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `OldM`: Igor wave reference.
   - `num`: Number of spectra, waves, points, bins, or iterations to process.
   - `box`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `choice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30699,7 +30699,7 @@ Function derivthischunkcut(oldname,newname,pass,boxwidth,factor, choice)
 - Notes: Function for linecut, slice, or region extraction; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; smooths wave data; differentiates wave data. Main internal calls: `curvature4mat3d()`.
 - Parameters:
   - `oldname`: Used in: Make/O/N=(dimsize(oldname,2)) thiswave / Make/O/N=(dimsize(oldname,1)) thiswave
-  - `newname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `newname`: Igor wave reference.
   - `pass`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `boxwidth`: Igor wave reference used as input or output.
   - `factor`: for curvature only
@@ -30727,7 +30727,7 @@ function DM(OldM,NewM,num,box,choice)
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; smooths wave data; differentiates wave data.
 - Parameters:
   - `OldM`: Used in: Duplicate/O OldM intermediatemat / Duplicate/O OldM intermediatemat
-  - `NewM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `NewM`: Igor wave reference.
   - `num`: Number of spectra, waves, points, bins, or iterations to process.
   - `box`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `choice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30742,7 +30742,7 @@ function DM1(OldM,NewM,num,box,choice)
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; smooths wave data; differentiates wave data.
 - Parameters:
   - `OldM`: Used in: Duplicate/O OldM intermediatemat / Duplicate/O OldM intermediatemat
-  - `NewM`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `NewM`: Igor wave reference.
   - `num`: Number of spectra, waves, points, bins, or iterations to process.
   - `box`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `choice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -30784,7 +30784,7 @@ Function EdcHWHM(para,x)
 - Usage: call as `EdcHWHM(para, x)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `para`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `para`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:1980`
 
@@ -30849,7 +30849,7 @@ Function fermigap(m,x)
 - Usage: call as `fermigap(m, x)`.
 - Notes: Function for spectroscopy, superconducting-gap, or vortex-model analysis; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:23005`
 
@@ -30862,7 +30862,7 @@ Function FFTranglemap(name)
 - Usage: call as `FFTranglemap(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; lattice, moire, or twist-angle simulation/analysis; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; formats graph axes, labels, colors, or annotations; reads or updates panel controls; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `di()`, `color3sfft()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Triangle Lattice_Graphene_like.ipf:39`
 
 #### `FFTranglemap2`
@@ -30874,7 +30874,7 @@ Function FFTranglemap2(name)
 - Usage: call as `FFTranglemap2(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; lattice, moire, or twist-angle simulation/analysis; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Triangle Lattice_Graphene_like.ipf:61`
 
 #### `FillAkw`
@@ -30885,11 +30885,11 @@ Function FillAkw(Akw,curvex,curvey,realself,imself,cGap)
 - Usage: call as `FillAkw(Akw, curvex, curvey, realself, imself, cGap)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation. Main internal calls: `interp()`.
 - Parameters:
-  - `Akw`: Igor wave reference used as input or output.
-  - `curvex`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `curvey`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `realself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `imself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Akw`: Igor wave reference.
+  - `curvex`: Igor wave reference.
+  - `curvey`: Igor wave reference.
+  - `realself`: Igor wave reference.
+  - `imself`: Igor wave reference.
   - `cGap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
 - Source: `Pierre's Template.ipf:15947`
 
@@ -30901,10 +30901,10 @@ Function FillAkwinSCstate(Akw,curvex,curvey,realself,imself,cGap)
 - Usage: call as `FillAkwinSCstate(Akw, curvex, curvey, realself, imself, cGap)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `interp()`.
 - Parameters:
-  - `Akw`: Igor wave reference used as input or output.
-  - `curvex`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `curvey`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `realself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Akw`: Igor wave reference.
+  - `curvex`: Igor wave reference.
+  - `curvey`: Igor wave reference.
+  - `realself`: Igor wave reference.
   - `imself`: Used in: Make/O/C/N=(dimsize(imself,0)) cself
   - `cGap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
 - Source: `Pierre's Template.ipf:15981`
@@ -30917,11 +30917,11 @@ Function FillAkwinSCstate2(Akw,curvex,curvey,realself,imself,Gap)
 - Usage: call as `FillAkwinSCstate2(Akw, curvex, curvey, realself, imself, Gap)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `interp()`.
 - Parameters:
-  - `Akw`: Igor wave reference used as input or output.
-  - `curvex`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `curvey`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Akw`: Igor wave reference.
+  - `curvex`: Igor wave reference.
+  - `curvey`: Igor wave reference.
   - `realself`: Used in: Duplicate/O realself Ek / Duplicate/O realself uk
-  - `imself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `imself`: Igor wave reference.
   - `Gap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
 - Source: `Pierre's Template.ipf:16010`
 
@@ -30933,11 +30933,11 @@ Function FillAkwinSCstate3(Akw,curvex,curvey,realself,imself,Gap)
 - Usage: call as `FillAkwinSCstate3(Akw, curvex, curvey, realself, imself, Gap)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `interp()`.
 - Parameters:
-  - `Akw`: Igor wave reference used as input or output.
-  - `curvex`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `curvey`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Akw`: Igor wave reference.
+  - `curvex`: Igor wave reference.
+  - `curvey`: Igor wave reference.
   - `realself`: Used in: Make/O/C/N=(dimsize(realself,0)) Zofw / Make/O/N=(dimsize(realself,0)) omegawave
-  - `imself`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `imself`: Igor wave reference.
   - `Gap`: Gap/amplitude parameter used by superconducting or spectral fitting routines.
 - Source: `Pierre's Template.ipf:16041`
 
@@ -30949,9 +30949,9 @@ Function fillCsrslicerimage(thisma3d,thisimageforslicer,thisCsrslicerinter,thisl
 - Usage: call as `fillCsrslicerimage(thisma3d, thisimageforslicer, thisCsrslicerinter, thislattice, thisrot)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Main internal calls: `Interp3d()`.
 - Parameters:
-  - `thisma3d`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `thisma3d`: Igor wave reference.
   - `thisimageforslicer`: Igor wave or matrix input consumed by the calculation.
-  - `thisCsrslicerinter`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `thisCsrslicerinter`: Igor wave reference.
   - `thislattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `thisrot`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:26710`
@@ -30965,7 +30965,7 @@ Function findinglengthforCsrslicer(interpntsforCsrslicer)
 - Usage: call as `findinglengthforCsrslicer(interpntsforCsrslicer)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `interpntsforCsrslicer`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `interpntsforCsrslicer`: Igor wave reference.
 - Source: `Pierre's Template.ipf:26286`
 
 #### `findrangeforangle_LH`
@@ -30975,7 +30975,7 @@ Function/Wave findrangeforangle_LH(mat,angle,Zn)
 ```
 - Notes: ## 04 Find the addY Range for rotated H-Linecut Usage: call as `findrangeforangle_LH(mat, angle, Zn)`. Code behavior: creates output waves. Main internal calls: `findendpp()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
 - Source: `Smart_3D_Viewer_New.ipf:2053`
@@ -30987,7 +30987,7 @@ Function/Wave findrangeforangle_LHf(mat,angle,Zn)
 ```
 - Notes: ## 04 Find the addY Range for rotated H-Linecut Usage: call as `findrangeforangle_LHf(mat, angle, Zn)`. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `findendppf()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
 - Source: `Smart_3D_Viewer_New.ipf:7305`
@@ -30999,7 +30999,7 @@ Function/Wave findrangeforangle_LV(mat,angle,Zn)
 ```
 - Notes: ## 04 Find the addX Range for rotated V-Linecut Usage: call as `findrangeforangle_LV(mat, angle, Zn)`. Code behavior: creates output waves. Main internal calls: `findendqq()`, `findendpp()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Smart_3D_Viewer_New.ipf:2309`
@@ -31011,7 +31011,7 @@ Function/Wave findrangeforangle_LVf(mat,angle,Zn)
 ```
 - Notes: ## 04 Find the addX Range for rotated V-Linecut Usage: call as `findrangeforangle_LVf(mat, angle, Zn)`. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `findendqqf()`, `findendppf()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
 - Source: `Smart_3D_Viewer_New.ipf:7573`
@@ -31068,7 +31068,7 @@ Function fit_slope(slope,x)
 - Usage: call as `fit_slope(slope, x)`.
 - Notes: Utility function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `slope`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `slope`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:20017`
 
@@ -31081,7 +31081,7 @@ Function fitvk(m,x,y) : fitfunc
 - Usage: call as `fitvk(m, x, y)`.
 - Notes: Utility function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:21077`
@@ -31094,7 +31094,7 @@ Function func4angle2kVcut(paraVy,yy)
 - Usage: call as `func4angle2kVcut(paraVy, yy)`.
 - Notes: Function for symmetry or reflection processing; linecut, slice, or region extraction; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `paraVy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `paraVy`: Igor wave reference.
   - `yy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:23575`
 
@@ -31108,7 +31108,7 @@ Function Func_adjust_to_fp(matname,thenewmat,ferminame,Fermilevel)
 - Parameters:
   - `matname`: Name or reference of the source wave/matrix being processed.
   - `thenewmat`: Matrix/2D wave input or matrix output name.
-  - `ferminame`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `ferminame`: Igor wave reference.
   - `Fermilevel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:6941`
 
@@ -31120,8 +31120,8 @@ Function func_associate_kz(oldname,newname,fe,V0value)
 - Usage: call as `func_associate_kz(oldname, newname, fe, V0value)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `oldname`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `newname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `oldname`: Igor wave reference.
+  - `newname`: Igor wave reference.
   - `fe`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `V0value`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:31673`
@@ -31147,9 +31147,9 @@ Function func_calc4circles(parameters,quadrant1_x,quadrant1_y)
 - Usage: call as `func_calc4circles(parameters, quadrant1_x, quadrant1_y)`.
 - Notes: Function for symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `tbfunc()`.
 - Parameters:
-  - `parameters`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `quadrant1_x`: Momentum or Q-vector coordinate/index.
-  - `quadrant1_y`: Momentum or Q-vector coordinate/index.
+  - `parameters`: Igor wave reference.
+  - `quadrant1_x`: Igor wave reference.
+  - `quadrant1_y`: Igor wave reference.
 - Source: `Pierre's Template.ipf:33925`
 
 #### `func_comb_krange`
@@ -31243,7 +31243,7 @@ Function func_CVT2K_vs_kz_boundaries_2D(matkhv,matkkz1,EFwave,lowestwave,highest
   - `lowestwave`: Igor wave reference used as input or output.
   - `highestwave`: Igor wave reference used as input or output.
   - `Vzero`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `BEmat`: Matrix/2D wave input or matrix output name.
+  - `BEmat`: Numeric argument.
 - Source: `Miscellaneous_Codes.ipf:1532`
 
 #### `func_CVT2K_vs_kz_interp`
@@ -31282,7 +31282,7 @@ Function func_double_elipse(para,x) : fitfunc
 - Usage: call as `func_double_elipse(para, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `para`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `para`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:16982`
 
@@ -31322,8 +31322,8 @@ Function/S Func_Generate_chunklist(imageindex,imagetheta,imagephi,imtheta,imphi1
 - Usage: call as `Func_Generate_chunklist(imageindex, imagetheta, imagephi, imtheta, imphi1, imphi2)`.
 - Notes: String-returning helper for Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `imageindex`: Step size or energy/voltage increment used by the calculation.
-  - `imagetheta`: Angle parameter used for ARPES momentum conversion or rotation.
+  - `imageindex`: Igor wave reference.
+  - `imagetheta`: Igor wave reference.
   - `imagephi`: Igor wave or matrix input consumed by the calculation.
   - `imtheta`: Angle parameter used for ARPES momentum conversion or rotation.
   - `imphi1`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -31353,13 +31353,13 @@ Function func_give_area1_old(namex,namey,surfx_x,surfx_y,surfy_x,surfy_y,griddel
 - Usage: call as `func_give_area1_old(namex, namey, surfx_x, surfx_y, surfy_x, surfy_y, griddelta, lattice)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves.
 - Parameters:
-  - `namex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `namey`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `surfx_x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `surfx_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `namex`: Igor wave reference.
+  - `namey`: Igor wave reference.
+  - `surfx_x`: Igor wave reference.
+  - `surfx_y`: Igor wave reference.
   - `surfy_x`: Used in: Make/O/N=1 surfy_x
   - `surfy_y`: Used in: Make/O/N=1 surfy_y
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `firstx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `firsty`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -31413,11 +31413,11 @@ Function Func_makebold(matname,curvenamex,curvenamey,profilecurve,xwaveprofile,d
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; extracts image/wave statistics. Main internal calls: `interp()`.
 - Parameters:
   - `matname`: Name or reference of the source wave/matrix being processed.
-  - `curvenamex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `curvenamey`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `profilecurve`: File name or file-derived label used by the loader/export routine.
-  - `xwaveprofile`: File name or file-derived label used by the loader/export routine.
-  - `distance`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `curvenamex`: Igor wave reference.
+  - `curvenamey`: Igor wave reference.
+  - `profilecurve`: Igor wave reference.
+  - `xwaveprofile`: Igor wave reference.
+  - `distance`: Igor wave reference.
 - Source: `Pierre's Template.ipf:18031`
 
 #### `func_mat2d_1orNaN`
@@ -31514,7 +31514,7 @@ Function func_normcut(name,x_from,x_to)
 - Usage: call as `func_normcut(name, x_from, x_to)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `mean()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `x_from`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `x_to`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:7437`
@@ -31528,9 +31528,9 @@ Function func_predictcalc4circles(parameters,quadrant1_x,quadrant1_y)
 - Usage: call as `func_predictcalc4circles(parameters, quadrant1_x, quadrant1_y)`.
 - Notes: Function for symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `tbfunc()`.
 - Parameters:
-  - `parameters`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `quadrant1_x`: Momentum or Q-vector coordinate/index.
-  - `quadrant1_y`: Momentum or Q-vector coordinate/index.
+  - `parameters`: Igor wave reference.
+  - `quadrant1_x`: Igor wave reference.
+  - `quadrant1_y`: Igor wave reference.
 - Source: `Pierre's Template.ipf:34126`
 
 #### `func_rm_one_AVG_linear_backgnd`
@@ -31622,9 +31622,9 @@ Function func_STM_shift(matfixed,matmoved,Corr_STMshift)
 - Usage: call as `func_STM_shift(matfixed, matmoved, Corr_STMshift)`.
 - Notes: Function for linecut, slice, or region extraction; geometric correction, rotation, shear, drift, or strain analysis; lattice, moire, or twist-angle simulation/analysis. Code behavior: uses Igor matrix operations for vectorized calculation. Main internal calls: `Correlate()`.
 - Parameters:
-  - `matfixed`: Matrix/2D wave input or matrix output name.
-  - `matmoved`: Matrix/2D wave input or matrix output name.
-  - `Corr_STMshift`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `matfixed`: String argument.
+  - `matmoved`: String argument.
+  - `Corr_STMshift`: String argument.
 - Source: `Pierre's Template.ipf:25500`
 
 #### `func_sym_edc_far`
@@ -31636,9 +31636,9 @@ Function func_sym_edc_far(edcname,new1,new2)
 - Usage: call as `func_sym_edc_far(edcname, new1, new2)`.
 - Notes: Function for symmetry or reflection processing; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
-  - `edcname`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `new1`: Igor wave reference used as input or output.
-  - `new2`: Igor wave reference used as input or output.
+  - `edcname`: Igor wave reference.
+  - `new1`: Igor wave reference.
+  - `new2`: Igor wave reference.
 - Source: `Pierre's Template.ipf:8762`
 
 #### `func_sym_edc_matrix_far`
@@ -31651,7 +31651,7 @@ Function func_sym_edc_matrix_far(matname,newname)
 - Notes: Function for symmetry or reflection processing; linecut, slice, or region extraction; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
   - `matname`: Name or reference of the source wave/matrix being processed.
-  - `newname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `newname`: Igor wave reference.
 - Source: `Pierre's Template.ipf:8830`
 
 #### `func_symmat3dhv`
@@ -31732,7 +31732,7 @@ Function funcCVT2EK_exact1cutH(oldname,newname,theta,phi)
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; extracts image/wave statistics. Main internal calls: `interp()`.
 - Parameters:
   - `oldname`: Used in: Make/O/N=(dimsize(oldname,0)) wavek / Make/O/N=(dimsize(oldname,0)) waveI
-  - `newname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `newname`: Igor wave reference.
   - `theta`: Angle parameter used for ARPES momentum conversion or rotation.
   - `phi`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:31709`
@@ -31746,7 +31746,7 @@ Function funcCVT2EK_exact1cutV(oldname,newname,theta,phi)
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; extracts image/wave statistics. Main internal calls: `interp()`.
 - Parameters:
   - `oldname`: Used in: Make/O/N=(dimsize(oldname,0)) wavek / Make/O/N=(dimsize(oldname,0)) waveI
-  - `newname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `newname`: Igor wave reference.
   - `theta`: Angle parameter used for ARPES momentum conversion or rotation.
   - `phi`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:31685`
@@ -31771,7 +31771,7 @@ Function funclorentz3(m,x) : fitfunc
 - Usage: call as `funclorentz3(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:19627`
 
@@ -31785,8 +31785,8 @@ Function funcMakeHexagon(size_a,angle,namex,namey)
 - Parameters:
   - `size_a`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
-  - `namex`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `namey`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `namex`: Igor wave reference.
+  - `namey`: Igor wave reference.
 - Source: `Pierre's Template.ipf:34722`
 
 #### `GetWaveOffset`
@@ -31869,7 +31869,7 @@ Function kxtransH(paraHx,xx,yy)
 - Usage: call as `kxtransH(paraHx, xx, yy)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `paraHx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `paraHx`: Igor wave reference.
   - `xx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:36509`
@@ -31882,7 +31882,7 @@ Function kxtransV(paraVx,xx,yy)
 - Usage: call as `kxtransV(paraVx, xx, yy)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `paraVx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `paraVx`: Igor wave reference.
   - `xx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:36493`
@@ -31895,7 +31895,7 @@ Function kytransH(paraHy,xx,yy)
 - Usage: call as `kytransH(paraHy, xx, yy)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `paraHy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `paraHy`: Igor wave reference.
   - `xx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:36517`
@@ -31908,7 +31908,7 @@ Function kytransV(paraVy,xx,yy)
 - Usage: call as `kytransV(paraVy, xx, yy)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `paraVy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `paraVy`: Igor wave reference.
   - `xx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `yy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:36501`
@@ -31921,7 +31921,7 @@ function line_fermi(Wfit,x)//function used to fit. Both below and above Ef are u
 - Usage: call as `line_fermi(Wfit, x)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `Wfit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Wfit`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Miscellaneous_Codes.ipf:2491`
 
@@ -31959,7 +31959,7 @@ Function Lorentz(m,x)
 - Usage: call as `Lorentz(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:1777`
 
@@ -31971,7 +31971,7 @@ Function Lorentz2(m,x) : fitfunc
 - Usage: call as `Lorentz2(m, x)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:1772`
 
@@ -31983,7 +31983,7 @@ Function Lorentzfermi(m,x) : fitfunc
 - Usage: call as `Lorentzfermi(m, x)`.
 - Notes: Function for ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `m`: Igor wave reference.
   - `x`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:21072`
 
@@ -32035,7 +32035,7 @@ Function merged1kchunk(kchunk,merged,number)
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `interp2D()`.
 - Parameters:
   - `kchunk`: Used in: Make/O/N=(dimsize(kchunk,0),dimsize(kchunk,1)) thismat
-  - `merged`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `merged`: Igor wave reference.
   - `number`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Pierre's Template.ipf:36360`
 
@@ -32047,8 +32047,8 @@ Function merged1kchunk2d(kchunk,merged,number)
 - Usage: call as `merged1kchunk2d(kchunk, merged, number)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Main internal calls: `interp2D()`.
 - Parameters:
-  - `kchunk`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `merged`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `kchunk`: Igor wave reference.
+  - `merged`: Igor wave reference.
   - `number`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Pierre's Template.ipf:37043`
 
@@ -32084,7 +32084,7 @@ Function MX9DataBlocks(bytes, start, limit, dataOffset, dataCount, declaredCount
 - Usage: call as `MX9DataBlocks(bytes, start, limit, dataOffset, dataCount, declaredCount)`.
 - Notes: Compatibility wrapper used by the unchanged grid loader. Main internal calls: `MX9DataBlocksFull()`.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `start`: Start point, index, or coordinate for the selected range.
   - `limit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `dataOffset`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -32100,7 +32100,7 @@ Function MX9DataBlocksFull(bytes, start, limit, dataOffset, dataCount, declaredC
 - Usage: call as `MX9DataBlocksFull(bytes, start, limit, dataOffset, dataCount, declaredCount, fullCount)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Main internal calls: `MX9Need()`, `MX9U32()`, `MX9String()`.
 - Parameters:
-  - `bytes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `bytes`: String argument.
   - `start`: Start point, index, or coordinate for the selected range.
   - `limit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `dataOffset`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -32176,7 +32176,7 @@ Function rot2d_pimf(mats,angle,px,py,qualityfactor)
 - Usage: call as `rot2d_pimf(mats, angle, px, py, qualityfactor)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_rot2d_pi()`.
 - Parameters:
-  - `mats`: Matrix/2D wave input or matrix output name.
+  - `mats`: String argument.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `px`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `py`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -32191,8 +32191,8 @@ Function RQS_PiCropRows(mat,firstRow,lastRow)
 - Purpose: replaces the matrix with an inclusive row range copied through a temporary wave.
 - Parameters:
   - `mat`: Name or reference of the source wave/matrix being processed.
-  - `firstRow`: Igor wave reference used as input or output.
-  - `lastRow`: Igor wave reference used as input or output.
+  - `firstRow`: Numeric argument.
+  - `lastRow`: Numeric argument.
 - Source: `Pierre's Template.ipf:6669`
 
 #### `RQS_PiDataOK`
@@ -32237,7 +32237,7 @@ Function RQS_PiOpenOK(idx,normway,eFrom,eTo,background,curveName,backpnts,fftono
   - `background`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `curveName`: String name used to locate an Igor wave, graph, folder, or output object.
   - `backpnts`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `fftonoff`: Igor wave or matrix input consumed by the calculation.
+  - `fftonoff`: Numeric argument.
 - Source: `Pierre's Template.ipf:4594`
 
 #### `RQS_PiSourceEnd`
@@ -32366,12 +32366,12 @@ Function size4cvtchunkcut(thischunk,angle,addphi,addtheta,slit,kproperties)
 - Usage: call as `size4cvtchunkcut(thischunk, angle, addphi, addtheta, slit, kproperties)`.
 - Notes: Function for linecut, slice, or region extraction; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `Ceil()`.
 - Parameters:
-  - `thischunk`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `thischunk`: Igor wave reference.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `addphi`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `addtheta`: Angle parameter used for ARPES momentum conversion or rotation.
   - `slit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `kproperties`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `kproperties`: Igor wave reference.
 - Source: `Pierre's Template.ipf:36525`
 
 #### `size4cvtchunkcut2d`
@@ -32382,12 +32382,12 @@ Function size4cvtchunkcut2d(thischunk,angle,addphi,addtheta,slit,kproperties,Fer
 - Usage: call as `size4cvtchunkcut2d(thischunk, angle, addphi, addtheta, slit, kproperties, Fermilevel)`.
 - Notes: Function for linecut, slice, or region extraction; ARPES-style loading, plotting, or momentum conversion; Igor wave/matrix/cube data operation. Code behavior: creates output waves; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `Ceil()`.
 - Parameters:
-  - `thischunk`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `thischunk`: Igor wave reference.
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `addphi`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `addtheta`: Angle parameter used for ARPES momentum conversion or rotation.
   - `slit`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `kproperties`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `kproperties`: Igor wave reference.
   - `Fermilevel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Pierre's Template.ipf:36883`
 
@@ -34538,7 +34538,7 @@ Function C4_sym(name)
 - Usage: call as `C4_sym(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing. Main internal calls: `calculateRC()`, `di()`, `color3s_for3dFFT()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:139`
 
 #### `C4_sym_3dplot`
@@ -34550,7 +34550,7 @@ Function C4_sym_3dplot(name)
 - Usage: call as `C4_sym_3dplot(name)`.
 - Notes: Function for symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `calculateRC()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:11144`
 
 #### `C4shearcorrect`
@@ -34620,7 +34620,7 @@ Function C4sym_PRQPI(name)
 - Usage: call as `C4sym_PRQPI(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `RQS_PRFourfoldGrid()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `PR_QPI.ipf:325`
 
 #### `caclcshearx`
@@ -34671,7 +34671,7 @@ Function cnfyj(namew,cond,add)
 - Usage: call as `cnfyj(namew, cond, add)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `findysjump()`, `linkstsmapjr()`, `findxsjump()`, `minorbugremove()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `namew`: Igor wave reference.
   - `cond`: pi, the jump height threshold to define a jump, usually it can be set as add/2
   - `add`: 2pi, the theoretical phase difference at the jump
 - Source: `Lawler-Fujita Drift Correction.ipf:494`
@@ -34684,7 +34684,7 @@ Function color3slf(name)
 - Usage: call as `color3slf(name)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; smoothing, normalization, or background removal; graph display, formatting, or window management. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; creates output waves; formats graph axes, labels, colors, or annotations; extracts image/wave statistics.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:1186`
 
 #### `Complextorealfls`
@@ -34694,7 +34694,7 @@ Function Complextorealfls(name1w,select)
 ```
 - Notes: #IV.3_2 Special FFT Function (called) Usage: call as `Complextorealfls(name1w, select)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `Lattice Segregation.ipf:1439`
 
@@ -34782,7 +34782,7 @@ Function D4_sym(name)
 - Usage: call as `D4_sym(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `di()`, `color3s_for3dFFT()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:539`
 
 #### `D4_sym_3dplot`
@@ -34794,7 +34794,7 @@ Function D4_sym_3dplot(name)
 - Usage: call as `D4_sym_3dplot(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:11229`
 
 #### `differentiatealonga`
@@ -34805,7 +34805,7 @@ Function differentiatealonga(name)
 - Usage: call as `differentiatealonga(name)`.
 - Notes: Kernel#07 ** Function for ua derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:5261`
 
 #### `differentiatealongb`
@@ -34816,7 +34816,7 @@ Function differentiatealongb(name)
 - Usage: call as `differentiatealongb(name)`.
 - Notes: Kernel#08 ** Function for ub derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:5270`
 
 #### `differentiatealongx`
@@ -34827,7 +34827,7 @@ Function differentiatealongx(name)
 - Usage: call as `differentiatealongx(name)`.
 - Notes: Kernel#05 ** Function for ux derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:5243`
 
 #### `differentiatealongy`
@@ -34838,7 +34838,7 @@ Function differentiatealongy(name)
 - Usage: call as `differentiatealongy(name)`.
 - Notes: Kernel#06 ** Function for uy derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:5252`
 
 #### `DoLSegre`
@@ -34849,7 +34849,7 @@ Function DoLSegre(name,prefwave,thresh,mode)
 - Notes: #IV.4 Main Functional Codes Usage: call as `DoLSegre(name, prefwave, thresh, mode)`. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward. Main internal calls: `mean()`.
 - Parameters:
   - `name`: 2D wave to be segregated
-  - `prefwave`: Igor wave reference used as input or output.
+  - `prefwave`: String argument.
   - `thresh`: threshold for defining a lattice position (max=1)
   - `mode`: (= 1 is Scatter imageinterpolate mode, more modes to be added)
 - Source: `Lattice Segregation.ipf:1469`
@@ -34902,7 +34902,7 @@ Function fflf(name)
 ```
 - Notes: ############################################################################# End Jump Remover Version 1 ############################################################################# Usage: call as `fflf(name)`. Code behavior: performs Fourier-transform or inverse-transform operations. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf1()`, `twoDinterpolatexyflf()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:1115`
 
 #### `FFTrmoire`
@@ -34913,7 +34913,7 @@ Function FFTrmoire(name,sel)
 - Usage: call as `FFTrmoire(name, sel)`.
 - Notes: sel = 2: Apply a two-dimensional Hanning window before FFT. Output wave: input wave name + "_FFT" Purpose: performs Fourier, filtering, phase, or lock-in processing. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `func_NaN0()`, `cvtcmplx()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `sel`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Moire_STM_Topography_Simulator.ipf:1833`
 
@@ -34924,7 +34924,7 @@ Function findxsjump (namew,cond,add)
 ```
 - Notes: First EDC check the phase of the first coloum, they are the start phase of each row Usage: call as `findxsjump(namew, cond, add)`. Code behavior: creates output waves; reshapes existing waves. Main internal calls: `checkfirstNonnan()`, `sign()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `namew`: Igor wave reference.
   - `cond`: pi, the jump height threshold to define a jump
   - `add`: 2pi, the theoretical phase difference at the jump
 - Source: `Lawler-Fujita Drift Correction.ipf:695`
@@ -34936,7 +34936,7 @@ Function findysjump(namew,cond,add,i)
 ```
 - Notes: Records signed phase jumps along one row using a counter for the next free position.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `namew`: Igor wave reference.
   - `cond`: pi, the jump height threshold to define a jump, usually it can be set as add/2
   - `add`: 2pi, the theoretical phase difference at the jump
   - `i`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -34951,7 +34951,7 @@ Function Fitimagehoneycomb(namew, a, theta, dx, dy)
 - Usage: call as `Fitimagehoneycomb(namew, a, theta, dx, dy)`.
 - Notes: Utility function for FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis; lattice, moire, or twist-angle simulation/analysis. Main internal calls: `Appendhoneycomb00()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `namew`: Igor wave reference.
   - `a`: = 10 // Lattice constant
   - `theta`: = 0.1 // Rotation angle in radians
   - `dx`: = 2 // Phase shift in x-direction
@@ -34967,7 +34967,7 @@ Function Fitimagesquare(namew, a, theta, dx, dy)
 - Usage: call as `Fitimagesquare(namew, a, theta, dx, dy)`.
 - Notes: Utility function for FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis; lattice, moire, or twist-angle simulation/analysis. Main internal calls: `Appendsquare00()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `namew`: Igor wave reference.
   - `a`: = 10 // Lattice constant
   - `theta`: = 0.1 // Rotation angle in radians
   - `dx`: = 2 // Phase shift in x-direction
@@ -34983,7 +34983,7 @@ Function Fitimagetriangular(namew, a, theta, dx, dy)
 - Usage: call as `Fitimagetriangular(namew, a, theta, dx, dy)`.
 - Notes: Utility function for FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis; lattice, moire, or twist-angle simulation/analysis. Main internal calls: `Appendtriangular00()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `namew`: Igor wave reference.
   - `a`: = 10 // Lattice constant
   - `theta`: = 0.1 // Rotation angle in radians
   - `dx`: = 2 // Phase shift in x-direction
@@ -34997,7 +34997,7 @@ Function FTconsls(name,avedia)
 ```
 - Notes: #II.1 Special FT Filter for LS package Usage: call as `FTconsls(name, avedia)`. Code behavior: performs Fourier-transform or inverse-transform operations; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `unpadding()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `avedia`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lattice Segregation.ipf:97`
 
@@ -35010,7 +35010,7 @@ Function FTguassianremover(name,sigma)
 - Usage: call as `FTguassianremover(name, sigma)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `Gauss2D()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `sigma`: Width or sigma parameter for smoothing, fitting, or Fourier filtering.
 - Source: `Symmetrization.ipf:4`
 
@@ -35022,7 +35022,7 @@ Function FTnew(name,avedia,qax,qay,qbx,qby)
 - Purpose: Filters the Fourier image at the selected peaks.
 - Notes: The real-space Gaussian envelope of each component has FWHM = W/pi.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
   - `qax`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qay`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
@@ -35051,14 +35051,14 @@ Function func_vol_lac4(surfx_x,surfx_y,sizegrid,griddelta,lattice,deepness_matri
 - Parameters:
   - `surfx_x`: Used in: Duplicate/O surfx_x xsurfx_x
   - `surfx_y`: Used in: Duplicate/O surfx_y xsurfx_y
-  - `sizegrid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `griddelta`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `sizegrid`: Numeric argument.
+  - `griddelta`: Numeric argument.
   - `lattice`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `deepness_matrix`: Matrix/2D wave input or matrix output name. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `position_x`: Used in: Duplicate/O position_x sq_distance1
-  - `position_y`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `position_deepness`: Step size or energy/voltage increment used by the calculation.
-  - `inside_out`: Step size or energy/voltage increment used by the calculation.
+  - `position_y`: Igor wave reference.
+  - `position_deepness`: Igor wave reference.
+  - `inside_out`: Igor wave reference.
 - Source: `Pierre's Template.ipf:22894`
 
 #### `GenerateMoireSquareFast`
@@ -35149,7 +35149,7 @@ Function jprm(namew,cond,jump)
 ```
 - Notes: Main Function Usage: call as `jprm(namew, cond, jump)`. Code behavior: creates output waves; reshapes existing waves. Main internal calls: `checkfirstNonnan()`, `reorgjump()`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output.
+  - `namew`: Igor wave reference.
   - `cond`: =pi
   - `jump`: =2*pi
 - Source: `Lawler-Fujita Drift Correction.ipf:800`
@@ -35161,7 +35161,7 @@ Function jump2pi(namew)
 ```
 - Notes: Main Function Usage: call as `jump2pi(namew)`.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output.
+  - `namew`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:990`
 
 #### `jump2piX`
@@ -35172,7 +35172,7 @@ Function jump2piX(namew)
 - Usage: call as `jump2piX(namew)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output.
+  - `namew`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:1063`
 
 #### `jump2piY`
@@ -35183,7 +35183,7 @@ Function jump2piY(namew)
 - Usage: call as `jump2piY(namew)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output.
+  - `namew`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:1014`
 
 #### `latticefit`
@@ -35229,8 +35229,8 @@ Function LFt(scrwave,XX,YY)
 - Notes: The coordinate waves contain `x − ux` and `y − uy` for each spatial pixel. The routine checks dimensions and applies the same four-update inverse and bicubic interpolation to every layer.
 - Parameters:
   - `scrwave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `XX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `YY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `XX`: Igor wave reference.
+  - `YY`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:2362`
 
 #### `linkstsmapjr`
@@ -35242,7 +35242,7 @@ Function linkstsmapjr(name,wn)
 - Notes: link 2D Map Purpose: combines many waves/slices into a map, linecut, or averaged output. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; cleans up waves/windows or brings an existing window forward.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `wn`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `wn`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:648`
 
 #### `lockinp`
@@ -35339,7 +35339,7 @@ Function makeshearXimage(pp,name,factor)
 - Notes: Utility function for symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; reshapes existing waves; uses Igor matrix operations for vectorized calculation. Main internal calls: `rqResample()`, `func_NaN0()`.
 - Parameters:
   - `pp`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Shear Correction for C4.ipf:634`
 
@@ -35378,7 +35378,7 @@ Function Mdiag_sym(name)
 - Usage: call as `Mdiag_sym(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `di()`, `color3s_for3dFFT()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:318`
 
 #### `Mdiag_sym_3dplot`
@@ -35390,7 +35390,7 @@ Function Mdiag_sym_3dplot(name)
 - Usage: call as `Mdiag_sym_3dplot(name)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:11183`
 
 #### `MDoLSegre`
@@ -35400,7 +35400,7 @@ Function MDoLSegre(Src,Topo)
 ```
 - Notes: #IV.1 Body Function Usage: call as `MDoLSegre(Src, Topo)`. Code behavior: performs Fourier-transform or inverse-transform operations; creates output waves; duplicates or stages waves for downstream processing; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `DoLSegre()`, `DoLSegreXY()`, `FFTrls()`, `margin()`, `userdata()`, `RQMapTile()`.
 - Parameters:
-  - `Src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `Src`: String argument.
   - `Topo`: Topography wave or topography-derived reference data. In this context it is used for Fourier/QPI or phase-map processing.
 - Source: `Lattice Segregation.ipf:530`
 
@@ -35421,7 +35421,7 @@ Function meanexceptzero(name)
 - Usage: call as `meanexceptzero(name)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:3803`
 
 #### `minorbugremove`
@@ -35431,7 +35431,7 @@ Function minorbugremove(namew)
 ```
 - Notes: Sets phase corrections with magnitude below 1e-5 to zero in parallel.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `namew`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:674`
 
 #### `modifyphase`
@@ -35503,7 +35503,7 @@ Function Moffdiag_sym(name)
 - Usage: call as `Moffdiag_sym(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; graph display, formatting, or window management. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `di()`, `color3s_for3dFFT()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:402`
 
 #### `MoireNearestBottomD2`
@@ -35529,7 +35529,7 @@ Function Mx_sym(name)
 - Usage: call as `Mx_sym(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; graph display, formatting, or window management. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `di()`, `color3s_for3dFFT()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:349`
 
 #### `Mx_sym_3dplot`
@@ -35541,7 +35541,7 @@ Function Mx_sym_3dplot(name)
 - Usage: call as `Mx_sym_3dplot(name)`.
 - Notes: Function for symmetry or reflection processing; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Smart_3D_Viewer_New.ipf:11196`
 
 #### `My_sym`
@@ -35553,7 +35553,7 @@ Function My_sym(name)
 - Usage: call as `My_sym(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; graph display, formatting, or window management. Code behavior: duplicates or stages waves for downstream processing. Main internal calls: `di()`, `color3s_for3dFFT()`, `tpw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:485`
 
 #### `Newrotate_forstrain`
@@ -35601,8 +35601,8 @@ Function projectstrainmatrix(ux,uy,theta)
 - Usage: call as `projectstrainmatrix(ux, uy, theta)`.
 - Notes: Kernel#02 ** Function for Project matrix to arbitary axis Purpose: applies geometric correction or extracts deformation/strain information. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
-  - `ux`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `uy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ux`: Igor wave reference.
+  - `uy`: Igor wave reference.
   - `theta`: degree
 - Source: `Lawler-Fujita Drift Correction.ipf:5125`
 
@@ -35614,8 +35614,8 @@ Function projectstrainmatrix45(ux,uy,theta)
 - Usage: call as `projectstrainmatrix45(ux, uy, theta)`.
 - Notes: Kernel#03 ** Function for Project matrix to arbitary axis +45 Purpose: applies geometric correction or extracts deformation/strain information. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
-  - `ux`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `uy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ux`: Igor wave reference.
+  - `uy`: Igor wave reference.
   - `theta`: degree
 - Source: `Lawler-Fujita Drift Correction.ipf:5156`
 
@@ -35628,8 +35628,8 @@ Function projectstrainmatrix_c(ux,uy,theta)
 - Usage: call as `projectstrainmatrix_c(ux, uy, theta)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing.
 - Parameters:
-  - `ux`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `uy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ux`: Igor wave reference.
+  - `uy`: Igor wave reference.
   - `theta`: degree
 - Source: `Lawler-Fujita Drift Correction.ipf:5697`
 
@@ -35642,7 +35642,7 @@ Function removezerop(name)
 - Usage: call as `removezerop(name)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:3821`
 
 #### `reorgjump`
@@ -35653,11 +35653,11 @@ Function reorgjump(namew,cond,jump,jumppoin,addvalu)
 - Usage: call as `reorgjump(namew, cond, jump, jumppoin, addvalu)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `namew`: Igor wave reference used as input or output.
+  - `namew`: Igor wave reference.
   - `cond`: =pi
   - `jump`: =2*pi
-  - `jumppoin`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `addvalu`: Step size or energy/voltage increment used by the calculation.
+  - `jumppoin`: String argument.
+  - `addvalu`: String argument.
 - Source: `Lawler-Fujita Drift Correction.ipf:889`
 
 #### `rotatedshear`
@@ -35696,7 +35696,7 @@ Function rq4Aspect(im4)
 - Usage: call as `rq4Aspect(im4)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing.
 - Parameters:
-  - `im4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `im4`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:6044`
 
 #### `rq4CalibratePair`
@@ -35737,7 +35737,7 @@ Function rq4ContrastStyle(im,child)
 - Notes: Use ±1 if M is zero or no pixel is finite. Use dvg_seismic when loaded and dvg_LKong3 otherwise.
 - Parameters:
   - `im`: Used in: WaveStats/Q/M=1 im
-  - `child`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `child`: String argument.
 - Source: `Lawler-Fujita Drift Correction.ipf:6390`
 
 #### `rq4EdgeY`
@@ -35748,7 +35748,7 @@ Function rq4EdgeY(im4,side4)
 - Usage: call as `rq4EdgeY(im4, side4)`.
 - Notes: Keep identical points per reciprocal unit without mirroring or resampling any data.
 - Parameters:
-  - `im4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `im4`: Igor wave reference.
   - `side4`: Step size or energy/voltage increment used by the calculation.
 - Source: `Lawler-Fujita Drift Correction.ipf:6370`
 
@@ -35773,7 +35773,7 @@ Function rq4JumpRange(n4,sample4)
 - Notes: A constant zero jump is a valid result. Keep it visible at the centre of a symmetric scale. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `num2istr()`, `max()`.
 - Parameters:
   - `n4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `sample4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `sample4`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:6214`
 
 #### `rq4Layout`
@@ -35800,7 +35800,7 @@ Function/S rq4Length(raw4,d4)
 - Usage: call as `rq4Length(raw4, d4)`.
 - Notes: String-returning helper for symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Main internal calls: `WaveUnits()`.
 - Parameters:
-  - `raw4`: Igor wave reference used as input or output.
+  - `raw4`: Igor wave reference.
   - `d4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lawler-Fujita Drift Correction.ipf:6011`
 
@@ -35826,7 +35826,7 @@ Function rq4Scale(raw4,ink)
 - Usage: call as `rq4Scale(raw4, ink)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Main internal calls: `min()`, `log()`, `rq4Length()`.
 - Parameters:
-  - `raw4`: Igor wave reference used as input or output.
+  - `raw4`: Igor wave reference.
   - `ink`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lawler-Fujita Drift Correction.ipf:6025`
 
@@ -35838,7 +35838,7 @@ Function rq4SharedRanges(src4)
 - Usage: call as `rq4SharedRanges(src4)`.
 - Notes: Two linked pairs. Colour scale changes never write to the source or displacement data. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `min()`, `max()`, `numtype()`, `WaveUnits()`.
 - Parameters:
-  - `src4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src4`: String argument.
 - Source: `Lawler-Fujita Drift Correction.ipf:6233`
 
 #### `rq4Solo`
@@ -35850,7 +35850,7 @@ Function rq4Solo(src4,ff4,width4,isFT4)
 - Notes: Use Lckin/Ftd to edit the peak coordinates.
 - Parameters:
   - `src4`: Used in: SetScale d,0,0,WaveUnits(src4,-1),out4
-  - `ff4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ff4`: String argument.
   - `width4`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `isFT4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lawler-Fujita Drift Correction.ipf:6283`
@@ -35863,8 +35863,8 @@ Function rq4SoloAxis(wn4,im4,h4,lo4,hi4)
 - Usage: call as `rq4SoloAxis(wn4, im4, h4, lo4, hi4)`.
 - Notes: Function for symmetry or reflection processing; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `ceil()`.
 - Parameters:
-  - `wn4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `im4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `wn4`: String argument.
+  - `im4`: Igor wave reference.
   - `h4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `lo4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `hi4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -35879,7 +35879,7 @@ Function rq4SoloUpdate(raw4,w4,isFT4,fresh4)
 - Usage: call as `rq4SoloUpdate(raw4, w4, isFT4, fresh4)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: assigns Igor axis scaling/units to the output. Main internal calls: `WinType()`, `min()`, `rq4Length()`, `WaveUnits()`.
 - Parameters:
-  - `raw4`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
+  - `raw4`: Igor wave reference.
   - `w4`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
   - `isFT4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `fresh4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -35893,7 +35893,7 @@ Function rq4Step(raw4)
 - Usage: call as `rq4Step(raw4)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Main internal calls: `min()`, `log()`, `max()`.
 - Parameters:
-  - `raw4`: Igor wave reference used as input or output.
+  - `raw4`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:6172`
 
 #### `rq4Tile`
@@ -35924,8 +35924,8 @@ Function rq4Width(host4,raw4,w4)
 - Usage: call as `rq4Width(host4, raw4, w4)`.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Main internal calls: `rq4Length()`.
 - Parameters:
-  - `host4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `raw4`: Igor wave reference used as input or output.
+  - `host4`: String argument.
+  - `raw4`: Igor wave reference.
   - `w4`: Igor wave reference used as input or output.
 - Source: `Lawler-Fujita Drift Correction.ipf:6179`
 
@@ -35937,8 +35937,8 @@ Function/S rqC4PanelName(host,enterFolder)
 - Usage: call as `rqC4PanelName(host, enterFolder)`.
 - Notes: Each C4 result window owns the source it was opened on. Code behavior: creates, switches, or removes Igor data folders. Main internal calls: `GetUserData()`, `GetWavesDataFolder()`, `elseif()`.
 - Parameters:
-  - `host`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `enterFolder`: File-system path or data-folder string used for loading or saving data.
+  - `host`: String argument.
+  - `enterFolder`: Numeric argument.
 - Source: `Lawler-Fujita Drift Correction.ipf:1233`
 
 #### `rqResample`
@@ -35948,12 +35948,12 @@ Function rqResample(src,xyz,dest,nx,ny,geometry)
 ```
 - Notes: Builds a regular image from a complete source grid. Pass LF for corrected sample coordinates, affine or affineYX for rotated or sheared grids, or bias for voltage shifts within each gate row.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `xyz`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `dest`: Step size or energy/voltage increment used by the calculation.
+  - `src`: Igor wave reference.
+  - `xyz`: Igor wave reference.
+  - `dest`: String argument.
   - `nx`: Used in: Make/O/D/N=(nx,ny) $dest / Make/O/N=(nx,ny) $dest
   - `ny`: Used in: Make/O/D/N=(nx,ny) $dest / Make/O/N=(nx,ny) $dest
-  - `geometry`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `geometry`: String argument.
 - Source: `Lawler-Fujita Drift Correction.ipf:5811`
 
 #### `rqResampleBias`
@@ -35963,8 +35963,8 @@ ThreadSafe Function rqResampleBias(z,xyz,v,row)
 ```
 - Notes: Uses the voltage endpoints of the selected gate row to locate the source column. Applies one-dimensional Keys cubic interpolation along bias. A zero voltage range or an out-of-range bias returns NaN.
 - Parameters:
-  - `z`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `xyz`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `z`: Igor wave reference.
+  - `xyz`: Igor wave reference.
   - `v`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row`: Igor wave reference used as input or output.
 - Source: `Lawler-Fujita Drift Correction.ipf:5908`
@@ -35976,7 +35976,7 @@ ThreadSafe Function rqResampleCubic(z,sx,sy)
 ```
 - Notes: Samples an image at fractional pixel coordinates by separable cubic convolution. A sample center outside the source image returns NaN.
 - Parameters:
-  - `z`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `z`: Igor wave reference.
   - `sx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `sy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Lawler-Fujita Drift Correction.ipf:5947`
@@ -36002,9 +36002,9 @@ ThreadSafe Function rqResampleLF(z,ux,uy,col,row,bx,by)
 ```
 - Notes: Starts from the rounded mean displacement, updates both source coordinates four times by bilinear interpolation of the field, then samples the height once.
 - Parameters:
-  - `z`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `ux`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `uy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `z`: Igor wave reference.
+  - `ux`: Igor wave reference.
+  - `uy`: Igor wave reference.
   - `col`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row`: Igor wave reference used as input or output.
   - `bx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -36184,8 +36184,8 @@ function symkrtl(n,temp)
 - Usage: call as `symkrtl(n, temp)`.
 - Notes: Function for symmetry or reflection processing; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `n`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `temp`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `n`: Igor wave reference.
+  - `temp`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:3090`
 
 #### `symkrtl_cmplx`
@@ -36197,8 +36197,8 @@ function symkrtl_cmplx(n,temp)
 - Usage: call as `symkrtl_cmplx(n, temp)`.
 - Notes: Function for symmetry or reflection processing; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `n`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `temp`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `n`: Igor wave reference.
+  - `temp`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:3173`
 
 #### `symkrtr`
@@ -36210,8 +36210,8 @@ function symkrtr(n,temp)
 - Usage: call as `symkrtr(n, temp)`.
 - Notes: Function for symmetry or reflection processing; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `n`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `temp`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `n`: Igor wave reference.
+  - `temp`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:3066`
 
 #### `symkrtr_cmplx`
@@ -36223,8 +36223,8 @@ function symkrtr_cmplx(n,temp)
 - Usage: call as `symkrtr_cmplx(n, temp)`.
 - Notes: Function for symmetry or reflection processing; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `n`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `temp`: Temperature parameter, usually in kelvin when used in spectral modeling.
+  - `n`: Igor wave reference.
+  - `temp`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:3148`
 
 #### `symmetrizeQPIdall`
@@ -36236,7 +36236,7 @@ Function symmetrizeQPIdall(name)
 - Usage: call as `symmetrizeQPIdall(name)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; graph display, formatting, or window management. Code behavior: duplicates or stages waves for downstream processing; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations; reads or updates panel controls. Main internal calls: `D4_sym_3dplot()`, `Mdiag_sym_3dplot()`, `Mx_sym_3dplot()`, `C4_sym_3dplot()`, `margin()`, `color3s_subfor3dFFT()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
+  - `name`: Igor wave reference.
 - Source: `Symmetrization.ipf:603`
 
 #### `twoDinterpolatexyflf`
@@ -36322,7 +36322,7 @@ Static Function/S LFGridID(src)
 - Usage: call as `LFGridID(src)`.
 - Notes: New maps carry the calibration. Older hand-made vectors are still accepted. Main internal calls: `WaveUnits()`.
 - Parameters:
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `src`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:2398`
 
 #### `LFGridPlane`
@@ -36440,7 +36440,7 @@ Static Function rq4RefreshContrast(im)
 - Purpose: Update color limits in every open C4 lock-in view displaying the same contrast wave.
 - Notes: Ignore waves of the same name in other folders.
 - Parameters:
-  - `im`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `im`: Igor wave reference.
 - Source: `Lawler-Fujita Drift Correction.ipf:6414`
 
 #### `RQPE_Bare`
@@ -38564,7 +38564,7 @@ proc DyneModbyvortex(grid,K,b1,delta,xrange,Erange)
 - Usage: run from Igor with parameters `grid`, `K`, `b1`, `delta`, `xrange`, `Erange`.
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; spectroscopy, superconducting-gap, or vortex-model analysis. Dialog prompts: Grid = Number of data point; K = Coherent length (nm); b1 = Dyne broadenig (meV); delta = Gap Amplitude (meV); xrange = Distance from Core center (nm); Erange = Energy Range (meV). Code behavior: asks the user for parameters through Igor prompts. Main internal calls: `DOSvor()`.
 - Parameters:
-  - `grid`: Grid/map size, grid wave, or grid-data selector used by STM/STS workflows. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `grid`: Numeric argument.
   - `K`: Coherent length (nm)
   - `b1`: Dyne broadenig (meV)
   - `delta`: Gap Amplitude (meV)
@@ -38647,7 +38647,7 @@ proc gapdisGua2_forPDMsimuc(tip,namemat3d,froml,tol,fromr,tor)
 - Usage: run from Igor with parameters `tip`, `namemat3d`, `froml`, `tol`, `fromr`, `tor`.
 - Notes: Interactive Igor procedure for spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation. Dialog prompts: namemat3d = Name of convoluted 3D data. Code behavior: creates output waves; asks the user for parameters through Igor prompts. Main internal calls: `gapdisGua2_forPDMsimu()`.
 - Parameters:
-  - `tip`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `tip`: String argument.
   - `namemat3d`: Name of convoluted 3D data
   - `froml`: -(ampgini2_simuSISTM+2*ampg2_simuSISTM)
   - `tol`: -(ampgini1_simuSISTM-2*ampg1_simuSISTM)
@@ -39104,7 +39104,7 @@ Function ChernN_haldane(BCname)
 - Usage: call as `ChernN_haldane(BCname)`.
 - Notes: #07 Calculate Chern number Purpose: runs a model/simulation workflow and produces calculated spectra, bands, or maps.
 - Parameters:
-  - `BCname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `BCname`: Igor wave reference.
 - Source: `Models.ipf:3987`
 
 #### `ChernN_qhz`
@@ -39116,7 +39116,7 @@ Function ChernN_qhz(BCname)
 - Usage: call as `ChernN_qhz(BCname)`.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; topological-model simulation; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `BCname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `BCname`: Igor wave reference.
 - Source: `Models.ipf:7926`
 
 #### `ChernN_qwz`
@@ -39128,7 +39128,7 @@ Function ChernN_qwz(BCname)
 - Usage: call as `ChernN_qwz(BCname)`.
 - Notes: Function for topological-model simulation; Igor wave/matrix/cube data operation.
 - Parameters:
-  - `BCname`: String name used to locate an Igor wave, graph, folder, or output object.
+  - `BCname`: Igor wave reference.
 - Source: `Models.ipf:4995`
 
 #### `choiceparameter`
@@ -39198,7 +39198,7 @@ Function Complextorealfpdw(name1w,select)
 - Usage: call as `Complextorealfpdw(name1w, select)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name1w`: Igor wave reference used as input or output.
+  - `name1w`: Igor wave reference.
   - `select`: Mode flag controlling which branch of the workflow is used.
 - Source: `Models.ipf:12376`
 
@@ -39239,7 +39239,7 @@ Function Cons_Haldanecut(t1,t2,M,phi,selfimg,numxy)
   - `t2`: = 0
   - `M`: = 0.2
   - `phi`: = 0.2*pi
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:3740`
 
@@ -39255,7 +39255,7 @@ Function Cons_HaldaneFS(t1,t2,M,phi,selfimg,numxy)
   - `t2`: = 0
   - `M`: = 0.2
   - `phi`: = 0.2*pi
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:3665`
 
@@ -39272,7 +39272,7 @@ Function Cons_QHZcut(A,B,m,mu,ReD,ImD,selfimg,numxy)
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ReD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ImD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Models.ipf:5911`
 
@@ -39289,7 +39289,7 @@ Function Cons_QHZcut2(A,B,m,mu,ReD,ImD,selfimg,numxy)
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ReD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ImD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Models.ipf:5971`
 
@@ -39320,7 +39320,7 @@ Function Cons_QWZcut(A,B,M,mu,selfimg,numxy)
   - `B`: = 0
   - `M`: = 0.2
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:5230`
 
@@ -39336,7 +39336,7 @@ Function Cons_QWZFS(A,B,M,mu,selfimg,numxy)
   - `B`: = 0
   - `M`: = 0.2
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:5155`
 
@@ -39360,7 +39360,7 @@ Function convall(bathname,num,mode,temp)
 - Parameters:
   - `bathname`: String name used to locate an Igor wave, graph, folder, or output object.
   - `num`: Number of spectra, waves, points, bins, or iterations to process.
-  - `mode`: Step size or energy/voltage increment used by the calculation.
+  - `mode`: Numeric argument.
   - `temp`: Temperature parameter, usually in kelvin when used in spectral modeling.
 - Source: `General_Simu.ipf:1790`
 
@@ -39372,7 +39372,7 @@ Function convolvetemp(name,tt2)
 - Usage: call as `convolvetemp(name, tt2)`.
 - Notes: Function for smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; extracts image/wave statistics; differentiates wave data; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt2`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `General_Simu.ipf:1738`
 
@@ -39384,7 +39384,7 @@ Function convolvetempall(name,tt2)
 - Usage: call as `convolvetempall(name, tt2)`.
 - Notes: Function for smoothing, normalization, or background removal; lattice, moire, or twist-angle simulation/analysis; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; extracts image/wave statistics; differentiates wave data; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `tt2`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `General_Simu.ipf:1814`
 
@@ -39439,7 +39439,7 @@ Function FFTLpdw(name,sel)
 - Usage: call as `FFTLpdw(name, sel)`.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; graph display, formatting, or window management. Code behavior: performs Fourier-transform or inverse-transform operations; formats graph axes, labels, colors, or annotations. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealfpdw()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `sel`: 1 for x, 2 for y
 - Source: `Models.ipf:12354`
 
@@ -39615,7 +39615,7 @@ Function HaldaneSpectralFunction(t1,t2,M,phi,selfimg,numxy)
   - `t2`: = 0
   - `M`: = 0.2
   - `phi`: = 0.2*pi
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:3277`
 
@@ -39751,7 +39751,7 @@ Function MergeColumneach(name,each)
 ```
 - Notes: Merge every several columns for a matrix Usage: call as `MergeColumneach(name, each)`. Code behavior: creates output waves.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `each`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Models.ipf:9405`
 
@@ -39762,7 +39762,7 @@ Function MergeRoweach(name,each)
 ```
 - Notes: Sums successive groups of columns into a new wave with the suffix _m and preserves the spacing and origin of the first axis.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `each`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Models.ipf:9642`
 
@@ -39773,7 +39773,7 @@ Function myCursorMovedHookQHZ(s)
 ```
 - Notes: Reads m and Re(Δ) from cursor A in the reference view and updates the cuts and the open interactive Slab spectrum.
 - Parameters:
-  - `s`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `s`: Igor structure.
 - Source: `Models.ipf:9014`
 
 #### `pdmsimu_example`
@@ -39865,9 +39865,9 @@ Function QHZ_bandtune(A,B,m,mu,ReD,ImD,selfimg,numxy,mode)
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ReD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ImD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: Number of spectra, waves, points, bins, or iterations to process.
-  - `mode`: Step size or energy/voltage increment used by the calculation.
+  - `mode`: Numeric argument.
 - Source: `Models.ipf:5759`
 
 #### `QHZ_d0mBerryCurvature`
@@ -40288,7 +40288,7 @@ Function QHZslabcut(A,B,m,mu,ReD,ImD,selfimg,nslab,numxy,ratio,xi,v1,v2)
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ReD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ImD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `nslab`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `numxy`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `ratio`: Scaling, normalization, interpolation, or correction factor.
@@ -40308,7 +40308,7 @@ Function QHZslabcut_cmplx(A,B,m,mu,ReD,ImD,selfimg,nslab,numxy,ratio,xi,v1,v2)
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ReD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ImD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `nslab`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `numxy`: Number of spectra, waves, points, bins, or iterations to process. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `ratio`: Scaling, normalization, interpolation, or correction factor.
@@ -40328,7 +40328,7 @@ Function QHZSpectralFunction(A,B,m,mu,ReD,ImD,selfimg,numxy)
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ReD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ImD`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:5639`
 
@@ -40472,7 +40472,7 @@ Function QWZSpectralFunction(A,B,m,mu,selfimg,numxy)
   - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:4730`
 
@@ -40487,7 +40487,7 @@ Function QWZSpectralFunction2(A,B,m,mu,selfimg,numxy)
   - `B`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `m`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `mu`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `selfimg`: Igor wave or matrix input consumed by the calculation.
+  - `selfimg`: Numeric argument.
   - `numxy`: = 100
 - Source: `Models.ipf:10034`
 
@@ -40499,7 +40499,7 @@ Function RefY(name)
 - Usage: call as `RefY(name)`.
 - Notes: Function for spectroscopy, superconducting-gap, or vortex-model analysis; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Models.ipf:9500`
 
 #### `shift2pi`
@@ -40510,7 +40510,7 @@ Function shift2pi(name)
 - Usage: call as `shift2pi(name)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Models.ipf:10951`
 
 #### `ShrinkDigit`
@@ -40809,8 +40809,8 @@ Function sortColumnindex(ref,src)
 ```
 - Notes: Sort Column index of a matrix by ref wave Usage: call as `sortColumnindex(ref, src)`. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
-  - `ref`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `src`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ref`: Igor wave reference.
+  - `src`: Igor wave reference.
 - Source: `Models.ipf:9432`
 
 #### `sum2dlinecut`
@@ -40822,9 +40822,9 @@ Function sum2dlinecut(name,zn,sufout,show)
 - Usage: call as `sum2dlinecut(name, zn, sufout, show)`.
 - Notes: Function for linecut, slice, or region extraction; matrix resampling, scaling, or reshaping; graph display, formatting, or window management. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `name`: Igor wave reference.
   - `zn`: Layer/index value selecting a slice of a 3D wave or energy stack. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `sufout`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `sufout`: String argument.
   - `show`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
 - Source: `Models.ipf:12315`
 
@@ -42236,7 +42236,7 @@ Proc diffeall(mat,totalnum,notes)
 - Parameters:
   - `mat`: Name of the Batch waves
   - `totalnum`: Numbers of the Batch
-  - `notes`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `notes`: String argument.
 - Source: `Miscellaneous_Codes.ipf:13333`
 
 #### `dsd`
@@ -42248,7 +42248,7 @@ proc dsd(name,n2)
 - Notes: Interactive Igor procedure for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `linkstsmap_Pev()`, `displaymulti()`, `di()`.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `n2`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `n2`: String argument.
 - Source: `Miscellaneous_Codes.ipf:11017`
 
 #### `duplicatpart`
@@ -42497,7 +42497,7 @@ proc linenorm2p(mat)
 - Usage: run from Igor with parameters `mat`.
 - Notes: Interactive Igor procedure for matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal. Code behavior: creates output waves; assigns Igor axis scaling/units to the output. Main internal calls: `vcsr()`, `hcsr()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
 - Source: `Miscellaneous_Codes.ipf:5973`
 
 #### `LoadDataalltypes2`
@@ -42856,7 +42856,7 @@ Proc slopeall(mat,number)
 - Usage: run from Igor with parameters `mat`, `number`.
 - Notes: Interactive Igor procedure in `Miscellaneous_Codes.ipf`. Main internal calls: `RQS_AutoCount()`, `RQS_RangeOK()`, `slopedata()`.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
+  - `mat`: String argument.
   - `number`: Number of spectra, waves, points, bins, or iterations to process.
 - Source: `Miscellaneous_Codes.ipf:9971`
 
@@ -42984,8 +42984,8 @@ function Areaselect_d(upcurve,downcurve)
 - Usage: call as `Areaselect_d(upcurve, downcurve)`.
 - Notes: .. Code behavior: creates output waves; duplicates or stages waves for downstream processing; opens or updates graph/image displays.
 - Parameters:
-  - `upcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `downcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `upcurve`: String argument.
+  - `downcurve`: String argument.
 - Source: `Miscellaneous_Codes.ipf:2942`
 
 #### `Areaselect_p`
@@ -42996,8 +42996,8 @@ function Areaselect_p(upcurve,downcurve)
 - Usage: call as `Areaselect_p(upcurve, downcurve)`.
 - Notes: .. Code behavior: creates output waves; duplicates or stages waves for downstream processing; opens or updates graph/image displays.
 - Parameters:
-  - `upcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `downcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `upcurve`: String argument.
+  - `downcurve`: String argument.
 - Source: `Miscellaneous_Codes.ipf:2829`
 
 #### `autoromvejump2D`
@@ -43024,7 +43024,7 @@ Function calculates(Pvalue,xshouldbe,name)
 - Parameters:
   - `Pvalue`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `xshouldbe`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:13405`
 
 #### `checkfirstNonnan`
@@ -43035,7 +43035,7 @@ Function checkfirstNonnan(name)
 - Usage: call as `checkfirstNonnan(name)`.
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:11796`
 
 #### `checkupdown`
@@ -43046,8 +43046,8 @@ Function checkupdown(N,large)
 - Usage: call as `checkupdown(N, large)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; formats graph axes, labels, colors, or annotations. Main internal calls: `Medianfinder()`.
 - Parameters:
-  - `N`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `large`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `N`: Igor wave reference.
+  - `large`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:6178`
 
 #### `checkupdown2`
@@ -43058,8 +43058,8 @@ function checkupdown2(N,large)
 - Usage: call as `checkupdown2(N, large)`.
 - Notes: Function for Igor wave/matrix/cube data operation. Code behavior: creates output waves. Main internal calls: `Medianfinder()`.
 - Parameters:
-  - `N`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `large`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `N`: Igor wave reference.
+  - `large`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:6107`
 
 #### `cuthalfall`
@@ -43134,7 +43134,7 @@ Function getpolaraveRcurve(name,OP,OQ)
 - Usage: call as `getpolaraveRcurve(name, OP, OQ)`.
 - Notes: Utility function for matrix resampling, scaling, or reshaping; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output; opens or updates graph/image displays; extracts image/wave statistics; cleans up waves/windows or brings an existing window forward. Main internal calls: `Lineprofilefromcircle2()`, `mean()`, `ckfig()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `OP`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `OQ`: Momentum or Q-vector coordinate/index.
 - Source: `Miscellaneous_Codes.ipf:3536`
@@ -43147,9 +43147,9 @@ function ID_d(mat,upcurve,downcurve)
 - Usage: call as `ID_d(mat, upcurve, downcurve)`.
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: duplicates or stages waves for downstream processing; opens or updates graph/image displays.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
-  - `upcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `downcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `mat`: String argument.
+  - `upcurve`: String argument.
+  - `downcurve`: String argument.
 - Source: `Miscellaneous_Codes.ipf:2903`
 
 #### `ID_p`
@@ -43159,9 +43159,9 @@ Function ID_p(mat,upcurve,downcurve)
 ```
 - Notes: Selective area sum Usage: call as `ID_p(mat, upcurve, downcurve)`. Code behavior: duplicates or stages waves for downstream processing; opens or updates graph/image displays.
 - Parameters:
-  - `mat`: Name or reference of the source wave/matrix being processed.
-  - `upcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-  - `downcurve`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `mat`: String argument.
+  - `upcurve`: String argument.
+  - `downcurve`: String argument.
 - Source: `Miscellaneous_Codes.ipf:2790`
 
 #### `KP_EnsurePhysicalConstants`
@@ -43181,8 +43181,8 @@ Function KP_EnsureRootGlobalString(name, defaultValue)
 - Usage: call as `KP_EnsureRootGlobalString(name, defaultValue)`.
 - Notes: Function in `KP_GlobalState.ipf`. Main internal calls: `SVAR_Exists()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `defaultValue`: Step size or energy/voltage increment used by the calculation.
+  - `name`: Name of the string in root.
+  - `defaultValue`: Initial text used only when the string is missing.
 - Source: `KP_GlobalState.ipf:16`
 
 #### `KP_EnsureRootGlobalVariable`
@@ -43193,8 +43193,8 @@ Function KP_EnsureRootGlobalVariable(name, defaultValue)
 - Usage: call as `KP_EnsureRootGlobalVariable(name, defaultValue)`.
 - Notes: Function in `KP_GlobalState.ipf`. Main internal calls: `NVAR_Exists()`.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
-  - `defaultValue`: Step size or energy/voltage increment used by the calculation.
+  - `name`: Name of the variable in root.
+  - `defaultValue`: Initial value used only when the variable is missing.
 - Source: `KP_GlobalState.ipf:5`
 
 #### `KP_EnsureStartupGlobals`
@@ -43240,7 +43240,7 @@ Function Lineprofilefromcircle2(name,OP,OQ,RP)
 - Usage: call as `Lineprofilefromcircle2(name, OP, OQ, RP)`.
 - Notes: Function for matrix resampling, scaling, or reshaping; smoothing, normalization, or background removal; Igor wave/matrix/cube data operation. Code behavior: creates output waves; assigns Igor axis scaling/units to the output.
 - Parameters:
-  - `name`: Name or reference of the source wave/matrix being processed.
+  - `name`: Igor wave reference.
   - `OP`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `OQ`: Momentum or Q-vector coordinate/index.
   - `RP`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
@@ -43266,7 +43266,7 @@ Function mapforSTMff(num,name,suff,start,delta)
 - Parameters:
   - `num`: number of cuts.
   - `name`: Name or reference of the source wave/matrix being processed.
-  - `suff`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `suff`: String argument.
   - `start`: Start point, index, or coordinate for the selected range.
   - `delta`: Step size or energy/voltage increment used by the calculation.
 - Source: `Miscellaneous_Codes.ipf:10310`
@@ -43461,7 +43461,7 @@ Function scsc(pw,inx):FitFunc
 ```
 - Purpose: Evaluates the normal-tip empirical fit with a real numerator, distinct from DyneS.
 - Parameters:
-  - `pw`: Igor wave reference used as input or output.
+  - `pw`: Igor wave reference.
   - `inx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Miscellaneous_Codes.ipf:12804`
 
@@ -43472,9 +43472,9 @@ Function scsc2(pw,yw,xw):FitFunc
 ```
 - Purpose: Evaluates the normal-tip empirical fit with a real numerator, distinct from DyneS.
 - Parameters:
-  - `pw`: Igor wave reference used as input or output.
-  - `yw`: Igor wave reference used as input or output.
-  - `xw`: Igor wave reference used as input or output.
+  - `pw`: Igor wave reference.
+  - `yw`: Igor wave reference.
+  - `xw`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:12727`
 
 #### `scsc2S`
@@ -43484,9 +43484,9 @@ Function scsc2S(pw,yw,xw):FitFunc
 ```
 - Purpose: Evaluates the empirical SC-SC fit with a real numerator for each electrode, distinct from DyneS.
 - Parameters:
-  - `pw`: Igor wave reference used as input or output.
-  - `yw`: Igor wave reference used as input or output.
-  - `xw`: Igor wave reference used as input or output.
+  - `pw`: Igor wave reference.
+  - `yw`: Igor wave reference.
+  - `xw`: Igor wave reference.
 - Source: `Miscellaneous_Codes.ipf:12919`
 
 #### `scscS`
@@ -43496,7 +43496,7 @@ Function scscS(pw,inx):FitFunc
 ```
 - Purpose: Evaluates the empirical SC-SC fit with a real numerator for each electrode, distinct from DyneS.
 - Parameters:
-  - `pw`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
+  - `pw`: Igor wave reference.
   - `inx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Miscellaneous_Codes.ipf:13003`
 
@@ -43509,7 +43509,7 @@ Function ssx(namedata,ref,ypoint)
 - Notes: Function for Igor wave/matrix/cube data operation.
 - Parameters:
   - `namedata`: Name or reference of the source wave/matrix being processed.
-  - `ref`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ref`: Igor wave reference.
   - `ypoint`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Miscellaneous_Codes.ipf:10026`
 
@@ -43522,7 +43522,7 @@ Function ssy(namedata,ref,xpoint)
 - Notes: Function for graph display, formatting, or window management; Igor wave/matrix/cube data operation.
 - Parameters:
   - `namedata`: Name or reference of the source wave/matrix being processed.
-  - `ref`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
+  - `ref`: Igor wave reference.
   - `xpoint`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
 - Source: `Miscellaneous_Codes.ipf:10041`
 

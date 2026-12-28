@@ -1,12 +1,12 @@
 # rqScope 9.04.42 validation
 
-Run [test_color_limits.itx](../scripts/test_color_limits.itx) and [test_junction.itx](../scripts/test_junction.itx) as Igor Text in separate disposable copies of the template. Each prints a failure count. Expect zero.
+For a quick check, load [test_color_limits.itx](../scripts/test_color_limits.itx) as Igor Text with the main panel open. In a separate disposable copy of the template, load [test_junction.itx](../scripts/test_junction.itx) with the **P(E)** window closed. Each script should report zero failures in History.
 
 ## Panel and viewers
 
 Open a fresh copy of the [template](../templates/rqScope_Template_20261227_v90442.pxp) in Igor Pro 9.04. See the [workflow guide](WORKFLOWS.md) for the controls and their conventions.
 
-1. Open the main panel and check its position, dimensions, version, separator and “Developed by Lingyuan Kong” footer. Inspect all five tabs and the single-line **3D to 2Ds (Grid Map)** button. The panel contains 431 controls and 420 callback bindings.
+1. Open the main panel and check its position, dimensions, version, separator and “Developed by Lingyuan Kong” footer. Inspect all five tabs and the single-line **3D to 2Ds (Grid Map)** button. The panel contains 431 controls and 420 callback bindings. With an internet connection, choose **rqScope → About rqScope... → Documentation** and check that the [web manual](https://lkong92.github.io/rqScope/) opens in the browser.
 2. Run **C4 Lckin/Ftd → Correct Amp** on a periodic test image with fixed W and Q vectors. Start at zero offset. Check the two factors and their mean, then confirm that the gain is applied once to each amplitude map. Check that all four displayed distributions use the same 80 bins, sum to 100% individually and share axis ranges.
 3. Change **Map min** and **Map max**. Verify equal limits on the amplitude maps and unchanged data and gain. Adjust **Offset (°)** and compare against sampling with that angle added to both original directions. Check Q and the raw lock-in amplitudes. Use **Reset** and confirm recovery of the original factors. Test **Auto range**, then change W and QB independently and compare the live result with a new calibration. Check **Cr** separately with an absolute QA angle.
 4. Open a calibrated cube and **Launch Linecut**. Verify that the map and cut fit on the same screen without overlap. Exercise **2Point**, **FreeHand → Go** and **Circular**. Compare each extracted spectrum with the corresponding source pixels.
@@ -17,7 +17,7 @@ Run `python3 -B scripts/check_conventions.py` for a separate check of the gain f
 
 ### Recorded checks for 9.04.42 in Igor Pro 9.04
 
-Opening the [9.04.42 template](../templates/rqScope_Template_20261227_v90442.pxp) directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. The [template checksum](../templates/SHA256SUMS.txt) identifies this build.
+The following measurements come from the original 9.04.42 validation run, before the Documentation link was updated. Opening the template directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. Use the [template checksum](../templates/SHA256SUMS.txt) to verify the file distributed with this manual.
 
 **C4 Correct Amp.** Twelve comparisons against 9.04.41 used the same synthetic image and matched sampling angles, periods and lock-in settings in each pair. Cases included changes to W, QA and QB, a shared offset, manual angles and live refreshes. Both plots used the same 80 bins and identical horizontal and vertical limits. The linked calibration also refreshed with Lawler–Fujita correction enabled.
 
@@ -41,8 +41,10 @@ Use a separate, disposable experiment for each Igor test. Some tests create wave
 | Test | How to run it |
 |---|---|
 | Color limits, junctions, GapMap, layer means, PR-QPI, line scans, numbered waves, summul2 and the analysis log | Load the corresponding `test_*.itx` in [scripts](../scripts/) as Igor Text. Read its first lines for setup and check the failure count in History. |
-| Bias matching | Load [test_grid_maps.ipf](../scripts/test_grid_maps.ipf) alongside rqScope and run `rqScopeTestGridMaps()`. |
+| Bias matching | Load [test_grid_maps.ipf](../scripts/test_grid_maps.ipf) alongside rqScope and run `rqScopeTestGridMaps()`. Expect `25/25 cases passed`. |
 | Lattice drift | Load [test_lf.ipf](../scripts/test_lf.ipf) and run `rqScopeTestLF()`. Inspect the output in `root:rqScopeLFTest`. |
-| Grid reader | From the extracted package root, run `python3 -B scripts/make_test_grids.py scratch` to create a new directory of synthetic grids. Load [test_grid.ipf](../scripts/test_grid.ipf) in Igor and call `Print RqGridReadTest(inputPath)` with the path to one of the files. |
+| Grid reader | From the extracted package root, run `python3 -B scripts/make_test_grids.py scratch` to create a new directory of synthetic grids. Load [test_grid.ipf](../scripts/test_grid.ipf) alongside rqScope in Igor, run `Print RqGridReadTest("")` and select `uPair.3ds` without holding modifier keys. Check for `rte=0` and three wave references (height, current and LIX). |
+
+The synthetic grids test the direct Nanonis reader. They contain no lock-in Y channel, so use the reader test above to inspect them.
 
 The optional Python checks use the standard library. They check mathematical conventions and generate synthetic inputs independently of Igor. Opening the template and running the analysis tools require only Igor Pro.

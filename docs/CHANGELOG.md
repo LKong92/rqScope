@@ -1,5 +1,11 @@
 # rqScope update log
 
+## 9.04.42 · Web manual build
+
+- **rqScope → About rqScope… → Documentation** opens the [online manual](https://lkong92.github.io/rqScope/) from the source installation and the packaged experiment.
+- The [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) links visible controls to their procedures. Search includes workflows, instrument guides, the panel guide and the function book.
+- The [web manual package](https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web) also includes the offline site. The analysis code is unchanged. The original 9.04.42 release remains available for reproducibility.
+
 ## 9.04.42 · 27 December 2026
 
 ### Main panel and viewers

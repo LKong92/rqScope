@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update log · rqScope</title>
+<meta name="description" content="Update log for rqScope 9.04.42 in Igor Pro.">
+<link rel="canonical" href="https://lkong92.github.io/rqScope/CHANGELOG.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/manual.js"></script>
+</head>
+<body class="guide">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="bar span">
+<a class="brand" href="index.html" aria-label="rqScope manual home"><img src="assets/brand.svg" width="113" height="32" alt="rqScope"><span>Manual</span></a>
+<button id="nav-open" aria-label="Toggle navigation" type="button" aria-controls="global" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="global" aria-label="Main"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Workflows</a><a href="FUNCTION_BOOK.html">Function book</a>
+<details id="more"><summary>Reference <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="PANEL_GUIDE.html">Panel guide</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX</a><a href="STARTUP_STATE.html">Startup settings</a><a href="VALIDATION.html">Validation</a><a href="SUMMARY.html">Package summary</a><a href="CHANGELOG.html" aria-current="page">Update log</a><a href="start.html#citing-rqscope">Citation</a></div></details>
+<a href="https://github.com/LKong92/rqScope" class="remote">GitHub <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+</div></header>
+<main id="main" class="span layout">
+<aside class="side"><div class="sidebox"><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div><button id="jump" type="button" aria-expanded="false" aria-controls="chapters">On this page <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="chapters"><div class="side-title">On this page</div><nav aria-label="Contents"><a href="#90442--web-manual-build" class="major">9.04.42 · Web manual build</a><a href="#90442--27-december-2026" class="major">9.04.42 · 27 December 2026</a><a href="#main-panel-and-viewers" class="sub">Main panel and viewers</a><a href="#c4-amplitude-calibration" class="sub">C4 amplitude calibration</a></nav>
+<div class="side-title">Browse the manual</div><nav aria-label="Related"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Analysis workflows</a><a href="PANEL_GUIDE.html">Panel guide</a><a href="FUNCTION_BOOK.html">Function book</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="VALIDATION.html">Validation</a></nav></div></div></aside>
+<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.42 </div><h1>Update log</h1>
+<h2 id="90442--web-manual-build">9.04.42 · Web manual build</h2>
+<ul>
+<li><strong>rqScope → About rqScope… → Documentation</strong> opens the <a href="https://lkong92.github.io/rqScope/">online manual</a> from the source installation and the packaged experiment.</li>
+<li>The <a href="https://lkong92.github.io/rqScope/explorer.html">interactive panel map</a> links visible controls to their procedures. Search includes workflows, instrument guides, the panel guide and the function book.</li>
+<li>The <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web">web manual package</a> also includes the offline site. The analysis code is unchanged. The original 9.04.42 release remains available for reproducibility.</li>
+</ul>
+<h2 id="90442--27-december-2026">9.04.42 · 27 December 2026</h2>
+<h3 id="main-panel-and-viewers">Main panel and viewers</h3>
+<ul>
+<li>The six-column panel opens on the right and measures 1,104 × 830 logical points. The five tabs, 431 control IDs and 420 callback bindings are preserved.</li>
+<li><strong>Launch Linecut</strong> places the cut beside the 3D viewer on the same screen. Move the cursors on the original map to adjust <strong>2Point</strong> and <strong>Circular</strong> paths. For <strong>FreeHand</strong>, draw the path and click <strong>Go</strong>.</li>
+</ul>
+<h3 id="c4-amplitude-calibration">C4 amplitude calibration</h3>
+<ul>
+<li><strong>Correct Amp</strong> overlays the moving-window and calibrated lock-in distributions for each direction. Both plots use common axes and 80 shared bins. The two amplitude maps share adjustable color limits.</li>
+<li>Each plot reports its effective angle and scale factor. <strong>Gain</strong> reports the mean of the two factors, applied once to each amplitude map.</li>
+<li>Editing W or either Q vector in <strong>C4 Lckin/Ftd</strong> refreshes the linked calibration. <strong>Offset (°)</strong> rotates the two sampling directions together while preserving the selected vectors and periods. The standalone <strong>Cr</strong> window accepts a QA angle.</li>
+</ul>
+<p><a href="WORKFLOWS.html">Workflow guide</a> · <a href="VALIDATION.html">Validation</a> · <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42">Release files</a></p>
+
+<div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
+<footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>

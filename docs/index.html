@@ -1,184 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rqScope Documentation</title>
-<style>
-:root {
-  color-scheme: light;
-  --ink: #172033;
-  --muted: #5b667a;
-  --line: #d8e0ec;
-  --panel: #ffffff;
-  --accent: #06574f;
-  --accent-2: #185565;
-  --bg: #f4f7fb;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-}
-main {
-  width: min(1100px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 42px 0 56px;
-}
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 30px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 32px;
-}
-h1 {
-  margin: 5px 0 12px;
-  font-size: clamp(44px, 7vw, 74px);
-  line-height: 1.05;
-  letter-spacing: 0;
-}
-p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.6;
-}
-.hero a { color: var(--accent); text-underline-offset: 3px; }
-.hero .meta { font-weight: 650; font-size: 14px; color: var(--accent); }
-.hero .summary { font-size: clamp(20px, 2.7vw, 29px); line-height: 1.3; max-width: 35ch; margin-bottom: 14px; color: var(--ink); }
-.hero .button { display:inline-block; background:var(--accent); padding:12px 16px; border-radius:6px; font-weight:640; color:white; text-decoration:none; }
-.button:hover { text-decoration:underline; }
-.hero p + p { margin-top:16px; }
-.hero .panel { text-align:center; font-size: 14px; }
-.hero img {
-  display:block;
-  width: 100%;
-  margin:0 auto 6px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: white;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 26px;
-}
-a.card {
-  display: block;
-  min-height: 160px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  color: inherit;
-  text-decoration: none;
-}
-a.card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 10px 28px rgba(20, 87, 217, 0.10);
-}
-.card b {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--accent);
-  font-size: 19px;
-}
-.card span {
-  color: var(--muted);
-  line-height: 1.55;
-}
-.secondary {
-  margin-top: 28px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.secondary a {
-  color: var(--accent-2);
-  text-decoration: none;
-  font-weight: 650;
-}
-.secondary a:hover { text-decoration: underline; }
-@media (max-width: 760px) {
-  main { width: min(100% - 28px, 1100px); padding-top: 28px; }
-  .hero { grid-template-columns: 1fr; }
-  h1 { font-size: 48px; }
-  .hero .panel { width:100%; justify-self:center; }
-  .grid { grid-template-columns: 1fr; }
-}
-@media (min-width: 761px) and (max-width: 980px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STM/STS analysis in Igor Pro · rqScope</title>
+<meta name="description" content="Search the rqScope manual for STM and STS data import, spectroscopy, Fourier analysis, quasiparticle interference, drift correction and model simulations in Igor Pro.">
+<link rel="canonical" href="https://lkong92.github.io/rqScope/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/manual.js"></script><script defer src="assets/lattice.js"></script>
 </head>
-<body>
-<main>
-  <section class="hero">
-    <div>
-      <p class="meta">Igor Pro 9 · Version 9.04.42 · 27 December 2026</p>
-      <h1>rqScope</h1>
-      <p class="summary">Real- and reciprocal-space analysis of STM/STS data in Igor Pro</p>
-      <p>Import maps and spectra, fit linecuts, analyze quasiparticle interference in Fourier space, correct lattice drift, and compare measurements with model simulations.</p>
-      <p>Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a> · Formerly Kong Panel</p>
-      <p><a class="button" href="../templates/rqScope_Template_20261227_v90442.pxp" download>Open the PXP template</a></p>
-      <p><a href="PANEL_GUIDE.html#six-column-layout">Explore the six columns</a> to find Jump Cal, the two pairs of FFT controls and the model groups.</p>
-      <p><strong>rqScope → Analysis Log…</strong> opens a separate window for reviewing parameters and comparing runs. Standard mode records quietly. Save the experiment to keep the log. <a href="PANEL_GUIDE.html#analysis-log">Explore Analysis Log</a>.</p>
-      <p><a href="../README.md#install-the-source-package">Install the source package</a> · <a href="ANALYSIS_LOG.md">Read the log guide</a> · <a href="PANEL_GUIDE.html#gapmap">GapMap status codes</a></p>
-    </div>
-    <a class="panel" href="assets/rqscope_main.png"><img src="assets/rqscope_main.png" alt="The six columns of the rqScope main panel in Igor Pro">View the main panel at full size</a>
-  </section>
+<body class="home">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="bar span">
+<a class="brand" href="index.html" aria-label="rqScope manual home"><img src="assets/brand.svg" width="113" height="32" alt="rqScope"><span>Manual</span></a>
+<button id="nav-open" aria-label="Toggle navigation" type="button" aria-controls="global" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="global" aria-label="Main"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Workflows</a><a href="FUNCTION_BOOK.html">Function book</a>
+<details id="more"><summary>Reference <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="PANEL_GUIDE.html">Panel guide</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX</a><a href="STARTUP_STATE.html">Startup settings</a><a href="VALIDATION.html">Validation</a><a href="SUMMARY.html">Package summary</a><a href="CHANGELOG.html">Update log</a><a href="start.html#citing-rqscope">Citation</a></div></details>
+<a href="https://github.com/LKong92/rqScope" class="remote">GitHub <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+</div></header>
 
-  <section class="grid" aria-label="Documentation links">
-    <a class="card" href="PANEL_GUIDE.html">
-      <b>Panel guide</b>
-      <span>Locate a control, follow its callback, and explore related panels.</span>
-    </a>
-    <a class="card" href="FUNCTION_BOOK.html">
-      <b>Function book</b>
-      <span>Search Igor routines by task or name and inspect their signatures and source locations.</span>
-    </a>
-    <a class="card" href="OMICRON_MATRIX_LOADER.html">
-      <b>OMICRON MATRIX</b>
-      <span>Import voltage grids, Z topographs, and independent spectra. Check supported scan modes.</span>
-    </a>
-    <a class="card" href="STARTUP_STATE.html">
-      <b>Startup state</b>
-      <span>Check the color tables, constants, and graph settings initialized when the panel opens.</span>
-    </a>
-    <a class="card" href="SUMMARY.html">
-      <b>Package summary</b>
-      <span>Inspect the package structure and counts of source files, routines, and controls.</span>
-    </a>
-    <a class="card" href="WORKFLOWS.md">
-      <b>Analysis workflows</b>
-      <span>Check channel units, bias pairs, peak fits, Fourier conventions and lattice corrections.</span>
-    </a>
-    <a class="card" href="CHANGELOG.md">
-      <b>Update log</b>
-      <span>Read the release notes for rqScope 9.04.42.</span>
-    </a>
-    <a class="card" href="../README.md#citing-rqscope">
-      <b>How to cite</b>
-      <span>Identify the software version and obtain its citation and source reference.</span>
-    </a>
-  </section>
-
-  <nav class="secondary" aria-label="Repository links">
-    <a href="https://github.com/LKong92/rqScope">GitHub repository</a>
-    <a href="PANEL_GUIDE.md">Panel guide Markdown</a>
-    <a href="FUNCTION_INDEX.md">Function index Markdown</a>
-    <a href="../templates/SHA256SUMS.txt">Template checksum</a>
-    <a href="VALIDATION.md">Validation checks and results</a>
-    <a href="../README.md#credits">Credits</a>
-    <a href="../LICENSE">MIT License</a>
-  </nav>
-</main>
-</body>
-</html>
+<main id="main">
+<div class="intro"><div class="span intro-grid">
+<section class="lead"><div class="eyebrow">rqScope &nbsp; / &nbsp; User manual &nbsp; / &nbsp; 9.04.42</div>
+<h1>STM/STS analysis<br>in Igor Pro</h1>
+<p>Explore real-space images, spectra and Fourier maps. Find a panel control or look up the Igor procedure behind it.</p>
+<div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div>
+<div class="try">Try <button data-q="Auto GridMp">Auto GridMp</button><button data-q="Gap map">Gap map</button><button data-q="C6">C6</button></div></section>
+<figure class="demo" aria-label="Interactive Fourier example">
+<div class="plots">
+<div><canvas width="512" height="512" id="real" role="img" aria-label="Synthetic real-space square lattice"></canvas><span>Real space <i>r</i></span></div>
+<div><canvas width="512" height="512" id="fourier" role="img" aria-label="Centered two-dimensional Fourier magnitude of the lattice"></canvas><span>Fourier magnitude <i>|F(q)|</i></span></div>
+</div>
+<div class="demo-control"><label for="spacing">Lattice spacing</label><input type="range" min="6" max="16" step="0.5" value="10" id="spacing"><output for="spacing" id="period">10 px</output></div>
+<figcaption>Synthetic lattice · <span id="freq">First-order radius 0.100 cycles/px</span></figcaption></figure>
+</div></div>
+<div class="span">
+<nav class="ways" aria-label="Browse the manual"><a class="way" href="start.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4ZM8 9l3 3-3 3m5 0h3"/></svg><h2>Get started <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2><p>Open the template or install the Igor procedures.</p></a><a class="way" href="explorer.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3ZM3 9h18M9 9v11m4-7h4m-4 3h2"/></svg><h2>Panel map <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2><p>Select a button on the actual panel to see how it works.</p></a><a class="way" href="WORKFLOWS.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v6H4ZM14 15h6v6h-6ZM7 9v9h7M10 6h7v5m-3-3 3 3 3-3"/></svg><h2>Workflows <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2><p>Follow an analysis from raw channels to a map.</p></a><a class="way" href="FUNCTION_BOOK.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C8 4 5 4 2 5v14q5-2 10 0 5-2 10 0V5q-5-1-10 1Zm0 0v13"/></svg><h2>Function book <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></h2><p>Find a signature, parameter or source line.</p></a></nav>
+<section class="route-section"><h2>Browse by task</h2><div class="routes"><section><h3>Load a measurement</h3><a href="WORKFLOWS.html#nanonis-channel-calibration">Nanonis grids<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="WORKFLOWS.html#batch-spectra">Combine spectra<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></section><section><h3>Explore spectra</h3><a href="WORKFLOWS.html#viewer-and-linecuts">3D viewer and linecuts<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="WORKFLOWS.html#layer-means">Average bias layers<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="WORKFLOWS.html#gapmap">Gap map and fit quality<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></section><section><h3>Work in Fourier space</h3><a href="WORKFLOWS.html#pr-qpi">Phase-referenced QPI<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="WORKFLOWS.html#c4-and-c6">C4 and C6 lock-in<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="WORKFLOWS.html#drift-and-strain">Drift and strain<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></section><section><h3>Review results</h3><a href="WORKFLOWS.html#models">Model calculations<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="ANALYSIS_LOG.html">Inspect the Analysis Log<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="VALIDATION.html">Check against examples<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></section></div></section>
+<section class="download"><div><h2>rqScope for Igor Pro 9.04</h2><p>Open a copy of the packed experiment, or download the source, template and offline manual together.</p></div><div class="actions"><a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp" class="solid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> PXP template</a><a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip" class="ghost">Complete ZIP</a></div></section>
+</div></main>
+<footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>
