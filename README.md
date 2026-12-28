@@ -10,6 +10,8 @@ Developed by [Lingyuan Kong](https://www.westlake.edu.cn/faculty/lingyuan-kong.h
 
 [![rqScope main panel in Igor Pro, with six columns for Workspace, Spectroscopy, Matrices, Fourier analysis, Imaging and plots, and Models](docs/assets/rqscope_main.png)](https://lkong92.github.io/rqScope/explorer.html)
 
+**9.04.43 update**  C4 Lawler–Fujita correction now unwraps phase in two dimensions and marks singularities separately for QA and QB. [Read the Phase panel guide](docs/WORKFLOWS.md#inspect-the-c4-phase-maps).
+
 ## What you can do with rqScope
 
 The six columns of the [main panel](docs/PANEL_GUIDE.md) organize the tools by task. Open a viewer to work interactively, or call the same procedures from an Igor script.
@@ -68,6 +70,8 @@ Read the [update log](docs/CHANGELOG.html) or its [RTF copy](docs/rqScope-update
 ## Citing rqScope
 
 > Kong, Lingyuan (2026). *rqScope* (version 9.04.43) [Computer software]. [GitHub](https://github.com/LKong92/rqScope/releases/tag/v9.04.43).
+
+This update keeps the 9.04.43 version number. If you downloaded an earlier copy, open a fresh template or update your installed procedures. Saved packed experiments retain their embedded code. Record the download checksum or commit with your analysis. The [earlier 9.04.43 build](https://github.com/LKong92/rqScope/tree/9947e2685c7f34f1aa33c9c444487e36db0ecbbb) is available for reproducibility.
 
 Cite the version you used for the analysis. [CITATION.cff](CITATION.cff) provides the metadata for this release. To reproduce work citing **9.04.42**, download [the archived 9.04.42 release](https://github.com/LKong92/rqScope/releases/tag/v9.04.42).
 

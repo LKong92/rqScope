@@ -6,7 +6,7 @@ Browse the procedure library by workflow or search by command name. [Upgrading f
 
 For the color-coded manual with search, cross-links, and collapsible control callbacks, open `docs/FUNCTION_BOOK.html` locally.
 
-Total entries: 3481
+Total entries: 3486
 
 ## Featured Utilities
 
@@ -8407,7 +8407,7 @@ Function ButtonProc_Const2dlockin(ctrlName) : ButtonControl
 - Notes: continuely tuning 2D-lock-in avedia Purpose: performs Fourier, filtering, phase, or lock-in processing.
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
-- Source: `Lawler-Fujita Drift Correction.ipf:2030`
+- Source: `Lawler-Fujita Drift Correction.ipf:2032`
 
 #### `ButtonProc_Constofftheset`
 
@@ -8431,7 +8431,7 @@ Function ButtonProc_Correct2Dlockinampcoutc(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Correct Amp`
-- Source: `Lawler-Fujita Drift Correction.ipf:3339`
+- Source: `Lawler-Fujita Drift Correction.ipf:3341`
 
 #### `ButtonProc_Correct2DlockinampcoutInd`
 
@@ -8443,7 +8443,7 @@ Function ButtonProc_Correct2DlockinampcoutInd(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Cr`
-- Source: `Lawler-Fujita Drift Correction.ipf:3394`
+- Source: `Lawler-Fujita Drift Correction.ipf:3396`
 
 #### `ButtonProc_DBD_PRQPI`
 
@@ -8918,7 +8918,7 @@ Function ButtonProc_t2dlockin(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Old`
-- Source: `Lawler-Fujita Drift Correction.ipf:1592`
+- Source: `Lawler-Fujita Drift Correction.ipf:1594`
 
 #### `ButtonProc_t2dlockinandFilter`
 
@@ -8930,7 +8930,7 @@ Function ButtonProc_t2dlockinandFilter(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Lckin/Ftd`, `C4 Lckin/Ftd`
-- Source: `Lawler-Fujita Drift Correction.ipf:2488`
+- Source: `Lawler-Fujita Drift Correction.ipf:2490`
 
 #### `PopMenuProc_FFTmarquearea_3dplot`
 
@@ -9101,7 +9101,7 @@ Function rq4LFPage(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Results`, `Phase`, `Jumps`, `FFT`, `Padded IFFT`
-- Source: `Lawler-Fujita Drift Correction.ipf:6253`
+- Source: `Lawler-Fujita Drift Correction.ipf:6257`
 
 #### `SetVarProc_Cons3dplotPRQPI`
 
@@ -9844,7 +9844,7 @@ Proc t2dlockinandFilter(name,avedia,sel)
   - `name`: Input image selected by Launch.
   - `avedia`: Circle diameter W in spatial units. Gaussian FWHM = W/pi.
   - `sel`: Use 1 for Global or 2 for Just Fitted.
-- Source: `Lawler-Fujita Drift Correction.ipf:2493`
+- Source: `Lawler-Fujita Drift Correction.ipf:2495`
 
 #### `t2dlockinmultic`
 
@@ -10029,7 +10029,7 @@ Function Dowindow2dlockinandfilter(name,avedia,qax,qay,qbx,qby)
   - `qay`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qbx`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qby`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
-- Source: `Lawler-Fujita Drift Correction.ipf:2806`
+- Source: `Lawler-Fujita Drift Correction.ipf:2808`
 
 #### `extendffterealimage`
 
@@ -21822,7 +21822,7 @@ Function rq4AmpSetAngle(ctrlName,varNum,varStr,varName) : SetVariableControl
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `Offset (°) / QA (°)`
-- Source: `Lawler-Fujita Drift Correction.ipf:6674`
+- Source: `Lawler-Fujita Drift Correction.ipf:6678`
 
 #### `setKEatEF`
 
@@ -30203,7 +30203,7 @@ Function anglelinecutH_absamp(mat,angle,Zn,addY)
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addY`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:3841`
+- Source: `Lawler-Fujita Drift Correction.ipf:3843`
 
 #### `anglelinecutHf`
 
@@ -30247,7 +30247,7 @@ Function anglelinecutV_absamp(mat,angle,Zn,addX)
   - `angle`: Angle parameter used for ARPES momentum conversion or rotation.
   - `Zn`: Layer/index value selecting a slice of a 3D wave or energy stack.
   - `addX`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:3915`
+- Source: `Lawler-Fujita Drift Correction.ipf:3917`
 
 #### `anglelinecutVf`
 
@@ -32525,7 +32525,7 @@ Function ButtonProc__SQConst2dlockinftd(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Save Q`
-- Source: `Lawler-Fujita Drift Correction.ipf:2608`
+- Source: `Lawler-Fujita Drift Correction.ipf:2610`
 
 #### `ButtonProc_C4_symc`
 
@@ -32631,7 +32631,7 @@ Function ButtonProc_cnfyjc(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Jump 2D`
-- Source: `Lawler-Fujita Drift Correction.ipf:477`
+- Source: `Lawler-Fujita Drift Correction.ipf:479`
 
 #### `ButtonProc_Cons3dplotgetshear`
 
@@ -32653,7 +32653,7 @@ Function ButtonProc_ConstLF(ctrlName) : ButtonControl
 - Notes: An interactive GUI to tune the Avedia for LF correction you need to run LF normally before use this part Usage: triggered as a wrapper that opens/runs `ConstLF()`.
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
-- Source: `Lawler-Fujita Drift Correction.ipf:1227`
+- Source: `Lawler-Fujita Drift Correction.ipf:1229`
 
 #### `ButtonProc_ContinitialShearFit`
 
@@ -32832,7 +32832,7 @@ Function ButtonProc_LFtc(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `3D`
-- Source: `Lawler-Fujita Drift Correction.ipf:2340`
+- Source: `Lawler-Fujita Drift Correction.ipf:2342`
 
 #### `ButtonProc_LS`
 
@@ -33135,7 +33135,7 @@ Function ButtonProc_Strain_anglec(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Caculate ε(θ)`
-- Source: `Lawler-Fujita Drift Correction.ipf:5452`
+- Source: `Lawler-Fujita Drift Correction.ipf:5454`
 
 #### `ButtonProc_Strainanalysisc`
 
@@ -33147,7 +33147,7 @@ Function ButtonProc_Strainanalysisc(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Tensor 4`, `Strain Analysis`
-- Source: `Lawler-Fujita Drift Correction.ipf:4071`
+- Source: `Lawler-Fujita Drift Correction.ipf:4073`
 
 #### `ButtonProc_StrainFTtheta`
 
@@ -33160,7 +33160,7 @@ Function ButtonProc_StrainFTtheta(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `θ = θ(Se-Se)`
-- Source: `Lawler-Fujita Drift Correction.ipf:4511`
+- Source: `Lawler-Fujita Drift Correction.ipf:4513`
 
 #### `ButtonProc_symbands`
 
@@ -33226,7 +33226,7 @@ Function PopMenuProc_Constsrain(ctrlName,popNum,popStr) : PopupMenuControl
   - `ctrlName`: Igor control name passed automatically by the panel callback.
   - `popNum`: Selected popup-menu item index. In this context it is used for Fourier/QPI or phase-map processing.
   - `popStr`: Selected popup-menu item text.
-- Source: `Lawler-Fujita Drift Correction.ipf:4618`
+- Source: `Lawler-Fujita Drift Correction.ipf:4620`
 
 #### `PopMenuProc_mirroronoff`
 
@@ -33282,7 +33282,7 @@ Function rq4AmpButton(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `Auto range`, `Refresh`, `BACK`, `Reset`
-- Source: `Lawler-Fujita Drift Correction.ipf:6641`
+- Source: `Lawler-Fujita Drift Correction.ipf:6645`
 
 #### `rq4Back`
 
@@ -33294,7 +33294,7 @@ Function rq4Back(ctrlName) : ButtonControl
 - Parameters:
   - `ctrlName`: Igor control name passed automatically by the panel callback.
 - Panel controls: `BACK`, `BACK`, `BACK`
-- Source: `Lawler-Fujita Drift Correction.ipf:6222`
+- Source: `Lawler-Fujita Drift Correction.ipf:6226`
 
 #### `setvarincrement_lattice1_0`
 
@@ -33501,7 +33501,7 @@ Function SetVarProc_Const2dlockin(ctrlName,varNum,varStr,varName) : SetVariableC
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `W`
-- Source: `Lawler-Fujita Drift Correction.ipf:2058`
+- Source: `Lawler-Fujita Drift Correction.ipf:2060`
 
 #### `SetVarProc_Const2dlockinftd`
 
@@ -33517,7 +33517,7 @@ Function SetVarProc_Const2dlockinftd(ctrlName,varNum,varStr,varName) : SetVariab
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `W`, `QAX`, `QAY`, `QBX`, `QBY`
-- Source: `Lawler-Fujita Drift Correction.ipf:2634`
+- Source: `Lawler-Fujita Drift Correction.ipf:2636`
 
 #### `SetVarProc_Const2dlockinftd2`
 
@@ -33533,7 +33533,7 @@ Function SetVarProc_Const2dlockinftd2(ctrlName,varNum,varStr,varName) : SetVaria
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `Do LF?`
-- Source: `Lawler-Fujita Drift Correction.ipf:3998`
+- Source: `Lawler-Fujita Drift Correction.ipf:4000`
 
 #### `SetVarProc_Const2dlockininampabs`
 
@@ -33547,7 +33547,7 @@ Function SetVarProc_Const2dlockininampabs(ctrlName,varNum,varStr,varName) : SetV
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `Map min`, `Map max`
-- Source: `Lawler-Fujita Drift Correction.ipf:3530`
+- Source: `Lawler-Fujita Drift Correction.ipf:3532`
 
 #### `SetVarProc_ConstLF`
 
@@ -33562,7 +33562,7 @@ Function SetVarProc_ConstLF(ctrlName,varNum,varStr,varName) : SetVariableControl
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `W`, `Cond A`, `Cond B`, `2D factor`
-- Source: `Lawler-Fujita Drift Correction.ipf:1297`
+- Source: `Lawler-Fujita Drift Correction.ipf:1299`
 
 #### `SetVarProc_ConstLFstrain`
 
@@ -33578,7 +33578,7 @@ Function SetVarProc_ConstLFstrain(ctrlName,varNum,varStr,varName) : SetVariableC
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `W`
-- Source: `Lawler-Fujita Drift Correction.ipf:4405`
+- Source: `Lawler-Fujita Drift Correction.ipf:4407`
 
 #### `SetVarProc_Constsrain`
 
@@ -33593,7 +33593,7 @@ Function SetVarProc_Constsrain(ctrlName,varNum,varStr,varName) : SetVariableCont
   - `varStr`: String form of the SetVariable control value.
   - `varName`: Name of the Igor variable edited by the SetVariable control.
 - Panel controls: `Order of Polynomial`, `Fe-Fe Frame?`, `θ(˚)`
-- Source: `Lawler-Fujita Drift Correction.ipf:4724`
+- Source: `Lawler-Fujita Drift Correction.ipf:4726`
 
 #### `SetVarProc_lsend`
 
@@ -33921,7 +33921,7 @@ Proc cnfyjc(namew,add,cond)
   - `namew`: Name of the wave to be manipulated
   - `add`: the theoretical phase difference at the jump
   - `cond`: Threshold for dinstinguish a jump
-- Source: `Lawler-Fujita Drift Correction.ipf:483`
+- Source: `Lawler-Fujita Drift Correction.ipf:485`
 
 #### `Const2dlockin`
 
@@ -33931,7 +33931,7 @@ Proc Const2dlockin()
 - Purpose: performs Fourier, filtering, phase, or lock-in processing.
 - Usage: run interactively from Igor or from a panel callback.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: reads or updates panel controls. Main internal calls: `rq4Step()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:2035`
+- Source: `Lawler-Fujita Drift Correction.ipf:2037`
 
 #### `Const2dlockinc`
 
@@ -33941,7 +33941,7 @@ Proc Const2dlockinc()
 - Purpose: performs Fourier, filtering, phase, or lock-in processing.
 - Usage: run interactively from Igor or from a panel callback.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis. Main internal calls: `rqC4PanelName()`, `lockinp2()`, `rq4SoloUpdate()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:2066`
+- Source: `Lawler-Fujita Drift Correction.ipf:2068`
 
 #### `Const2dlockincftd`
 
@@ -33951,7 +33951,7 @@ Proc Const2dlockincftd()
 - Purpose: performs Fourier, filtering, phase, or lock-in processing.
 - Usage: run interactively from Igor or from a panel callback.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis. Main internal calls: `rqC4PanelName()`, `lockinpnew()`, `FTnew()`, `str2num()`, `GetUserData()`, `rq4PeakText()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:2689`
+- Source: `Lawler-Fujita Drift Correction.ipf:2691`
 
 #### `ConstLF`
 
@@ -33960,7 +33960,7 @@ Proc ConstLF()
 ```
 - Usage: run interactively from Igor or from a panel callback.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: reads or updates panel controls. Main internal calls: `numpnts()`, `str2num()`, `GetUserData()`, `rq4Step()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:1249`
+- Source: `Lawler-Fujita Drift Correction.ipf:1251`
 
 #### `ContinitialShearFit`
 
@@ -33985,7 +33985,7 @@ Proc Correct2Dlockinampc(ind,ind2,scr,angle,windowsize)
   - `scr`: Name of the source image for the two lock-in amplitude waves.
   - `angle`: Sampling direction in degrees from the positive x axis.
   - `windowsize`: Window length in physical units along the sampling direction.
-- Source: `Lawler-Fujita Drift Correction.ipf:3399`
+- Source: `Lawler-Fujita Drift Correction.ipf:3401`
 
 #### `Correct2Dlockinampcout`
 
@@ -33994,7 +33994,7 @@ Proc Correct2Dlockinampcout()
 ```
 - Purpose: Read the active C4 lock-in source and current QA components.
 - Notes: Pass the QA angle and period to Correct2Dlockinampc, which reads the current QB components.
-- Source: `Lawler-Fujita Drift Correction.ipf:3355`
+- Source: `Lawler-Fujita Drift Correction.ipf:3357`
 
 #### `D2symetric`
 
@@ -34180,7 +34180,7 @@ Proc LawlerFujita2()
 ```
 - Usage: run interactively from Igor or from a panel callback.
 - Notes: Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Code behavior: reshapes existing waves. Main internal calls: `rqC4PanelName()`, `numpnts()`, `LF()`, `rq4LFOverlay()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:1315`
+- Source: `Lawler-Fujita Drift Correction.ipf:1317`
 
 #### `LFtc`
 
@@ -34196,7 +34196,7 @@ Proc LFtc(ind1,ind2,ind3,scrwave,XX,YY)
   - `scrwave`: 3D wave (X,Y,layer)
   - `XX`: LF XX wave
   - `YY`: LF YY wave
-- Source: `Lawler-Fujita Drift Correction.ipf:2345`
+- Source: `Lawler-Fujita Drift Correction.ipf:2347`
 
 #### `LSc2`
 
@@ -34378,7 +34378,7 @@ Proc Strainanalysisc(uxt,uyt,order,mothername,selqmode)
   - `order`: Polynimal order for BKremove
   - `mothername`: name of the topography
   - `selqmode`: Which Q?
-- Source: `Lawler-Fujita Drift Correction.ipf:4076`
+- Source: `Lawler-Fujita Drift Correction.ipf:4078`
 
 #### `symbands`
 
@@ -34445,7 +34445,7 @@ Proc t2dlockin(avedia)
 - Notes: Interactive Igor procedure for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis. Dialog prompts: avedia = Gaussian W (real-space FWHM = W/pi). Code behavior: creates output waves; asks the user for parameters through Igor prompts. Main internal calls: `lockinp()`, `rq4Solo()`, `Const2dlockin()`.
 - Parameters:
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-- Source: `Lawler-Fujita Drift Correction.ipf:1598`
+- Source: `Lawler-Fujita Drift Correction.ipf:1600`
 
 #### `testlattice`
 
@@ -34669,12 +34669,28 @@ Function calculateMoireL(asample,asub,angle)
 Function cnfyj(namew,cond,add)
 ```
 - Usage: call as `cnfyj(namew, cond, add)`.
-- Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward. Main internal calls: `findysjump()`, `linkstsmapjr()`, `findxsjump()`, `minorbugremove()`.
+- Notes: The standalone Jump 2D control uses this row-by-row method via `cnfyjc()`. C4 drift correction uses `cnfyj2D()`. The original steps are `findysjump()`, `linkstsmapjr()`, `findxsjump()` and `minorbugremove()`.
 - Parameters:
   - `namew`: Igor wave reference.
   - `cond`: pi, the jump height threshold to define a jump, usually it can be set as add/2
   - `add`: 2pi, the theoretical phase difference at the jump
-- Source: `Lawler-Fujita Drift Correction.ipf:494`
+- Source: `Lawler-Fujita Drift Correction.ipf:496`
+
+#### `cnfyj2D`
+
+```igor
+Function cnfyj2D(ph2,threshold,period,c2,s2,norm2)
+```
+- Purpose: Unwrap one C4 Lawler–Fujita phase map in two dimensions by adding integer multiples of the period.
+- Notes: The wrapped wave is unchanged. `jc_` stores the phase offsets and `_Corrected` identifies the unwrapped output. When residues occur, `JTRoute2D()` favors paths through low local amplitude. With no residues, `JTCache2D()` clears the marker coordinates.
+- Parameters:
+  - `ph2`: Wrapped phase in radians.
+  - `threshold`: Jump threshold in radians. LF uses π times Cond A or Cond B.
+  - `period`: Phase period, 2π for LF.
+  - `c2`: Filtered cosine component.
+  - `s2`: Filtered sine component.
+  - `norm2`: Local Gaussian normalization shared by both components.
+- Source: `Lawler-Fujita Drift Correction.ipf:6844`
 
 #### `color3slf`
 
@@ -34685,7 +34701,7 @@ Function color3slf(name)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; smoothing, normalization, or background removal; graph display, formatting, or window management. Code behavior: runs fitting routines on spectra, curves, or map-derived traces; creates output waves; formats graph axes, labels, colors, or annotations; extracts image/wave statistics.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:1186`
+- Source: `Lawler-Fujita Drift Correction.ipf:1188`
 
 #### `Complextorealfls`
 
@@ -34720,7 +34736,7 @@ Function Const2dlockinftd()
 - Purpose: performs Fourier, filtering, phase, or lock-in processing.
 - Usage: call `Const2dlockinftd()` from Igor procedure code or the command line.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: writes or exports data; reads or updates panel controls. Main internal calls: `rqC4PanelName()`, `rq4Step()`, `str2num()`, `GetUserData()`, `rq4Inset()`, `min()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:2553`
+- Source: `Lawler-Fujita Drift Correction.ipf:2555`
 
 #### `Correct2Dlockinamp`
 
@@ -34733,7 +34749,7 @@ Function Correct2Dlockinamp(scr,angle,windowsize)
   - `scr`: Calibrated source image.
   - `angle`: Sampling direction in degrees from the positive x axis.
   - `windowsize`: Window length in physical units along the sampling direction.
-- Source: `Lawler-Fujita Drift Correction.ipf:3555`
+- Source: `Lawler-Fujita Drift Correction.ipf:3557`
 
 #### `countaverage`
 
@@ -34745,7 +34761,7 @@ Function countaverage(mat)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
   - `mat`: Name or reference of the source wave/matrix being processed.
-- Source: `Lawler-Fujita Drift Correction.ipf:5761`
+- Source: `Lawler-Fujita Drift Correction.ipf:5763`
 
 #### `countaveragetop10`
 
@@ -34757,7 +34773,7 @@ function countaveragetop10(mat)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: extracts image/wave statistics.
 - Parameters:
   - `mat`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
-- Source: `Lawler-Fujita Drift Correction.ipf:5784`
+- Source: `Lawler-Fujita Drift Correction.ipf:5786`
 
 #### `CreateTriangularLatticeCoordinates`
 
@@ -34806,7 +34822,7 @@ Function differentiatealonga(name)
 - Notes: Kernel#07 ** Function for ua derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:5261`
+- Source: `Lawler-Fujita Drift Correction.ipf:5263`
 
 #### `differentiatealongb`
 
@@ -34817,7 +34833,7 @@ Function differentiatealongb(name)
 - Notes: Kernel#08 ** Function for ub derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:5270`
+- Source: `Lawler-Fujita Drift Correction.ipf:5272`
 
 #### `differentiatealongx`
 
@@ -34828,7 +34844,7 @@ Function differentiatealongx(name)
 - Notes: Kernel#05 ** Function for ux derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:5243`
+- Source: `Lawler-Fujita Drift Correction.ipf:5245`
 
 #### `differentiatealongy`
 
@@ -34839,7 +34855,7 @@ Function differentiatealongy(name)
 - Notes: Kernel#06 ** Function for uy derivative Purpose: displays waves, images, contours, or graph overlays. Main internal calls: `LFStrainDerivative()`.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:5252`
+- Source: `Lawler-Fujita Drift Correction.ipf:5254`
 
 #### `DoLSegre`
 
@@ -34865,7 +34881,7 @@ Function Dosubwindisplay(name,avedia)
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it is used for Fourier/QPI or phase-map processing.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-- Source: `Lawler-Fujita Drift Correction.ipf:1403`
+- Source: `Lawler-Fujita Drift Correction.ipf:1405`
 
 #### `DPdata2`
 
@@ -34903,7 +34919,7 @@ Function fflf(name)
 - Notes: ############################################################################# End Jump Remover Version 1 ############################################################################# Usage: call as `fflf(name)`. Code behavior: performs Fourier-transform or inverse-transform operations. Main internal calls: `func_NaN0()`, `cvtcmplx()`, `Complextorealf1()`, `twoDinterpolatexyflf()`.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:1115`
+- Source: `Lawler-Fujita Drift Correction.ipf:1117`
 
 #### `FFTrmoire`
 
@@ -34927,7 +34943,7 @@ Function findxsjump (namew,cond,add)
   - `namew`: Igor wave reference.
   - `cond`: pi, the jump height threshold to define a jump
   - `add`: 2pi, the theoretical phase difference at the jump
-- Source: `Lawler-Fujita Drift Correction.ipf:695`
+- Source: `Lawler-Fujita Drift Correction.ipf:697`
 
 #### `findysjump`
 
@@ -34940,7 +34956,7 @@ Function findysjump(namew,cond,add,i)
   - `cond`: pi, the jump height threshold to define a jump, usually it can be set as add/2
   - `add`: 2pi, the theoretical phase difference at the jump
   - `i`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:553`
+- Source: `Lawler-Fujita Drift Correction.ipf:555`
 
 #### `Fitimagehoneycomb`
 
@@ -35028,7 +35044,7 @@ Function FTnew(name,avedia,qax,qay,qbx,qby)
   - `qay`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qbx`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
   - `qby`: Momentum or Q-vector coordinate/index. In this context it is used for Fourier/QPI or phase-map processing.
-- Source: `Lawler-Fujita Drift Correction.ipf:2963`
+- Source: `Lawler-Fujita Drift Correction.ipf:2965`
 
 #### `func_nantonoise`
 
@@ -35039,7 +35055,7 @@ Function func_nantonoise(matname)
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
   - `matname`: Name or reference of the source wave/matrix being processed.
-- Source: `Lawler-Fujita Drift Correction.ipf:2455`
+- Source: `Lawler-Fujita Drift Correction.ipf:2457`
 
 #### `func_vol_lac4`
 
@@ -35093,7 +35109,7 @@ Function getabsamp(scr,angle,windowsize)
   - `scr`: Calibrated source image.
   - `angle`: Sampling direction in degrees from the positive x axis.
   - `windowsize`: Window length in physical units along the sampling direction.
-- Source: `Lawler-Fujita Drift Correction.ipf:3676`
+- Source: `Lawler-Fujita Drift Correction.ipf:3678`
 
 #### `gethistgram_absamp`
 
@@ -35103,7 +35119,7 @@ Function gethistgram_absamp(name)
 - Purpose: Build a percentage histogram across the full finite range of an amplitude or peak-to-peak wave.
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed.
-- Source: `Lawler-Fujita Drift Correction.ipf:3633`
+- Source: `Lawler-Fujita Drift Correction.ipf:3635`
 
 #### `GpA_twist`
 
@@ -35140,7 +35156,7 @@ Function initialcontrolforstrainan()
 - Purpose: updates parameters, controls, scales, or display state.
 - Usage: call `initialcontrolforstrainan()` from Igor procedure code or the command line.
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; graph display, formatting, or window management; Igor wave/matrix/cube data operation. Code behavior: reads or updates panel controls.
-- Source: `Lawler-Fujita Drift Correction.ipf:4380`
+- Source: `Lawler-Fujita Drift Correction.ipf:4382`
 
 #### `jprm`
 
@@ -35152,7 +35168,7 @@ Function jprm(namew,cond,jump)
   - `namew`: Igor wave reference.
   - `cond`: =pi
   - `jump`: =2*pi
-- Source: `Lawler-Fujita Drift Correction.ipf:800`
+- Source: `Lawler-Fujita Drift Correction.ipf:802`
 
 #### `jump2pi`
 
@@ -35162,7 +35178,7 @@ Function jump2pi(namew)
 - Notes: Main Function Usage: call as `jump2pi(namew)`.
 - Parameters:
   - `namew`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:990`
+- Source: `Lawler-Fujita Drift Correction.ipf:992`
 
 #### `jump2piX`
 
@@ -35173,7 +35189,7 @@ Function jump2piX(namew)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
   - `namew`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:1063`
+- Source: `Lawler-Fujita Drift Correction.ipf:1065`
 
 #### `jump2piY`
 
@@ -35184,7 +35200,7 @@ Function jump2piY(namew)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
   - `namew`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:1014`
+- Source: `Lawler-Fujita Drift Correction.ipf:1016`
 
 #### `latticefit`
 
@@ -35206,7 +35222,7 @@ Function LF(name,qx1,qy1,qx2,qy2,avedia,condA,condB,factor)
 ```
 - Purpose: maps each measured point to `r − u(r)` for Lawler–Fujita correction.
 - Usage: select the two q vectors and regenerate `xx_` and `yy_` with the current template.
-- Notes: Keep the original signs of `ux` and `uy`. Each of the five Gaussian passes computes its weights in parallel without caching them. Four inverse updates and one bicubic interpolation retain the x and y endpoints on denser grids.
+- Notes: `cnfyj2D()` unwraps QA and QB separately before the displacement calculation. Keep the original signs of `ux` and `uy`. Each of the five Gaussian passes computes its weights in parallel without caching them. Four inverse updates and one bicubic interpolation retain the x and y endpoints on denser grids.
 - Parameters:
   - `name`: the data to be manipulated
   - `qx1`: The FFT value of the vector, conversion (1/a), the scaled value directly readed from igor FFT image.
@@ -35214,8 +35230,8 @@ Function LF(name,qx1,qy1,qx2,qy2,avedia,condA,condB,factor)
   - `qx2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `qy2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-  - `condA`: the threshold for determine a jump for vector A, in portion of pi
-  - `condB`: the threshold for determine a jump for vector B, in portion of pi
+  - `condA`: Jump threshold for QA in units of π. The default is 1.
+  - `condB`: Jump threshold for QB in units of π. The default is 1.
   - `factor`: Scaling, normalization, interpolation, or correction factor.
 - Source: `Lawler-Fujita Drift Correction.ipf:152`
 
@@ -35231,7 +35247,7 @@ Function LFt(scrwave,XX,YY)
   - `scrwave`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `XX`: Igor wave reference.
   - `YY`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:2362`
+- Source: `Lawler-Fujita Drift Correction.ipf:2364`
 
 #### `linkstsmapjr`
 
@@ -35243,7 +35259,7 @@ Function linkstsmapjr(name,wn)
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `wn`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:648`
+- Source: `Lawler-Fujita Drift Correction.ipf:650`
 
 #### `lockinp`
 
@@ -35259,7 +35275,7 @@ Function lockinp(name,qx1,qy1,qx2,qy2,avedia)
   - `qx2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `qy2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-- Source: `Lawler-Fujita Drift Correction.ipf:1688`
+- Source: `Lawler-Fujita Drift Correction.ipf:1690`
 
 #### `lockinp2`
 
@@ -35275,7 +35291,7 @@ Function lockinp2(name,qx1,qy1,qx2,qy2,avedia)
   - `qx2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `qy2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-- Source: `Lawler-Fujita Drift Correction.ipf:2123`
+- Source: `Lawler-Fujita Drift Correction.ipf:2125`
 
 #### `lockinpnew`
 
@@ -35290,7 +35306,7 @@ Function lockinpnew(name,qx1,qy1,qx2,qy2,avedia)
   - `qx2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `qy2`: End point, index, or coordinate for the selected range. In this context it is used for Fourier/QPI or phase-map processing.
   - `avedia`: Positive input W in spatial axis units. Gaussian envelope FWHM = W/pi.
-- Source: `Lawler-Fujita Drift Correction.ipf:3038`
+- Source: `Lawler-Fujita Drift Correction.ipf:3040`
 
 #### `LS`
 
@@ -35353,7 +35369,7 @@ Function mdg_strain1(index,divornot)
 - Parameters:
   - `index`: Step size or energy/voltage increment used by the calculation.
   - `divornot`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:5384`
+- Source: `Lawler-Fujita Drift Correction.ipf:5386`
 
 #### `mdg_strain2`
 
@@ -35367,7 +35383,7 @@ Function mdg_strain2(index,divornot,num)
   - `index`: Step size or energy/voltage increment used by the calculation.
   - `divornot`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `num`: subwindow number
-- Source: `Lawler-Fujita Drift Correction.ipf:4828`
+- Source: `Lawler-Fujita Drift Correction.ipf:4830`
 
 #### `Mdiag_sym`
 
@@ -35422,7 +35438,7 @@ Function meanexceptzero(name)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:3803`
+- Source: `Lawler-Fujita Drift Correction.ipf:3805`
 
 #### `minorbugremove`
 
@@ -35432,7 +35448,7 @@ Function minorbugremove(namew)
 - Notes: Sets phase corrections with magnitude below 1e-5 to zero in parallel.
 - Parameters:
   - `namew`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:674`
+- Source: `Lawler-Fujita Drift Correction.ipf:676`
 
 #### `modifyphase`
 
@@ -35442,7 +35458,7 @@ Function modifyphase()
 - Purpose: displays waves, images, contours, or graph overlays.
 - Usage: call `modifyphase()` from Igor procedure code or the command line.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `margin()`, `tpw()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:1904`
+- Source: `Lawler-Fujita Drift Correction.ipf:1906`
 
 #### `modifyphasefr`
 
@@ -35452,7 +35468,7 @@ Function modifyphasefr()
 - Purpose: displays waves, images, contours, or graph overlays.
 - Usage: call `modifyphasefr()` from Igor procedure code or the command line.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `margin()`, `tpw()`, `rq4ContrastStyle()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:1971`
+- Source: `Lawler-Fujita Drift Correction.ipf:1973`
 
 #### `modifyphasefrnew`
 
@@ -35462,7 +35478,7 @@ Function modifyphasefrnew()
 - Purpose: displays waves, images, contours, or graph overlays.
 - Usage: call `modifyphasefrnew()` from Igor procedure code or the command line.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `tpw()`, `rq4ContrastStyle()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:3294`
+- Source: `Lawler-Fujita Drift Correction.ipf:3296`
 
 #### `modifyphasenew`
 
@@ -35472,7 +35488,7 @@ Function modifyphasenew()
 - Purpose: displays waves, images, contours, or graph overlays.
 - Usage: call `modifyphasenew()` from Igor procedure code or the command line.
 - Notes: Function for FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping; geometric correction, rotation, shear, drift, or strain analysis. Code behavior: formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `tpw()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:3227`
+- Source: `Lawler-Fujita Drift Correction.ipf:3229`
 
 #### `modifyphasetopo`
 
@@ -35482,7 +35498,7 @@ Function modifyphasetopo()
 - Purpose: displays waves, images, contours, or graph overlays.
 - Usage: call `modifyphasetopo()` from Igor procedure code or the command line.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping. Code behavior: formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `margin()`, `tpw()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:1937`
+- Source: `Lawler-Fujita Drift Correction.ipf:1939`
 
 #### `modifyphasetoponew`
 
@@ -35492,7 +35508,7 @@ Function modifyphasetoponew()
 - Purpose: displays waves, images, contours, or graph overlays.
 - Usage: call `modifyphasetoponew()` from Igor procedure code or the command line.
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; matrix resampling, scaling, or reshaping. Code behavior: formats graph axes, labels, colors, or annotations; cleans up waves/windows or brings an existing window forward. Main internal calls: `tpw()`.
-- Source: `Lawler-Fujita Drift Correction.ipf:3260`
+- Source: `Lawler-Fujita Drift Correction.ipf:3262`
 
 #### `Moffdiag_sym`
 
@@ -35566,7 +35582,7 @@ Function Newrotate_forstrain(name,theta1)
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `theta1`: counter clock-wise degree
-- Source: `Lawler-Fujita Drift Correction.ipf:5188`
+- Source: `Lawler-Fujita Drift Correction.ipf:5190`
 
 #### `Newrotate_forstrain_c`
 
@@ -35579,7 +35595,7 @@ Function Newrotate_forstrain_c(name,theta1)
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `theta1`: counter clock-wise degree
-- Source: `Lawler-Fujita Drift Correction.ipf:5646`
+- Source: `Lawler-Fujita Drift Correction.ipf:5648`
 
 #### `Newrotate_forstrainback`
 
@@ -35591,7 +35607,7 @@ Function Newrotate_forstrainback(name,theta1)
 - Parameters:
   - `name`: Name or reference of the source wave/matrix being processed. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `theta1`: counter clock-wise degree
-- Source: `Lawler-Fujita Drift Correction.ipf:5330`
+- Source: `Lawler-Fujita Drift Correction.ipf:5332`
 
 #### `projectstrainmatrix`
 
@@ -35604,7 +35620,7 @@ Function projectstrainmatrix(ux,uy,theta)
   - `ux`: Igor wave reference.
   - `uy`: Igor wave reference.
   - `theta`: degree
-- Source: `Lawler-Fujita Drift Correction.ipf:5125`
+- Source: `Lawler-Fujita Drift Correction.ipf:5127`
 
 #### `projectstrainmatrix45`
 
@@ -35617,7 +35633,7 @@ Function projectstrainmatrix45(ux,uy,theta)
   - `ux`: Igor wave reference.
   - `uy`: Igor wave reference.
   - `theta`: degree
-- Source: `Lawler-Fujita Drift Correction.ipf:5156`
+- Source: `Lawler-Fujita Drift Correction.ipf:5158`
 
 #### `projectstrainmatrix_c`
 
@@ -35631,7 +35647,7 @@ Function projectstrainmatrix_c(ux,uy,theta)
   - `ux`: Igor wave reference.
   - `uy`: Igor wave reference.
   - `theta`: degree
-- Source: `Lawler-Fujita Drift Correction.ipf:5697`
+- Source: `Lawler-Fujita Drift Correction.ipf:5699`
 
 #### `removezerop`
 
@@ -35643,7 +35659,7 @@ Function removezerop(name)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Code behavior: creates output waves; duplicates or stages waves for downstream processing; cleans up waves/windows or brings an existing window forward.
 - Parameters:
   - `name`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:3821`
+- Source: `Lawler-Fujita Drift Correction.ipf:3823`
 
 #### `reorgjump`
 
@@ -35658,7 +35674,7 @@ Function reorgjump(namew,cond,jump,jumppoin,addvalu)
   - `jump`: =2*pi
   - `jumppoin`: String argument.
   - `addvalu`: String argument.
-- Source: `Lawler-Fujita Drift Correction.ipf:889`
+- Source: `Lawler-Fujita Drift Correction.ipf:891`
 
 #### `rotatedshear`
 
@@ -35686,7 +35702,7 @@ Function rq4AmpShow(src4,entry4,angle4,span4)
   - `entry4`: Lckin/Ftd links the calibration to W and Q edits. Other values select manual Cr.
   - `angle4`: Initial QA angle in degrees. The linked view starts at zero angular offset.
   - `span4`: Initial QA window length in spatial units. Manual Cr also uses this length for B.
-- Source: `Lawler-Fujita Drift Correction.ipf:6539`
+- Source: `Lawler-Fujita Drift Correction.ipf:6543`
 
 #### `rq4Aspect`
 
@@ -35697,7 +35713,7 @@ Function rq4Aspect(im4)
 - Notes: Function for Nanonis/OMICRON STM data loading or map conversion; FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing.
 - Parameters:
   - `im4`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:6044`
+- Source: `Lawler-Fujita Drift Correction.ipf:6046`
 
 #### `rq4CalibratePair`
 
@@ -35712,7 +35728,7 @@ Function rq4CalibratePair(scr,angle,windowsize,angleB,windowB)
   - `windowsize`: A window length in spatial units.
   - `angleB`: B sampling angle in degrees.
   - `windowB`: B window length in spatial units.
-- Source: `Lawler-Fujita Drift Correction.ipf:3564`
+- Source: `Lawler-Fujita Drift Correction.ipf:3566`
 
 #### `rq4Center`
 
@@ -35726,7 +35742,7 @@ Function rq4Center(qa4,qb4,qc4,qd4)
   - `qb4`: Momentum or Q-vector coordinate/index.
   - `qc4`: Momentum or Q-vector coordinate/index.
   - `qd4`: Momentum or Q-vector coordinate/index.
-- Source: `Lawler-Fujita Drift Correction.ipf:6157`
+- Source: `Lawler-Fujita Drift Correction.ipf:6159`
 
 #### `rq4ContrastStyle`
 
@@ -35738,7 +35754,7 @@ Function rq4ContrastStyle(im,child)
 - Parameters:
   - `im`: Used in: WaveStats/Q/M=1 im
   - `child`: String argument.
-- Source: `Lawler-Fujita Drift Correction.ipf:6390`
+- Source: `Lawler-Fujita Drift Correction.ipf:6394`
 
 #### `rq4EdgeY`
 
@@ -35750,7 +35766,7 @@ Function rq4EdgeY(im4,side4)
 - Parameters:
   - `im4`: Igor wave reference.
   - `side4`: Step size or energy/voltage increment used by the calculation.
-- Source: `Lawler-Fujita Drift Correction.ipf:6370`
+- Source: `Lawler-Fujita Drift Correction.ipf:6374`
 
 #### `rq4Inset`
 
@@ -35762,7 +35778,7 @@ Function rq4Inset(cw4,pitch4)
 - Parameters:
   - `cw4`: Igor wave reference used as input or output.
   - `pitch4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6039`
+- Source: `Lawler-Fujita Drift Correction.ipf:6041`
 
 #### `rq4JumpRange`
 
@@ -35774,7 +35790,7 @@ Function rq4JumpRange(n4,sample4)
 - Parameters:
   - `n4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `sample4`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:6214`
+- Source: `Lawler-Fujita Drift Correction.ipf:6218`
 
 #### `rq4Layout`
 
@@ -35790,7 +35806,7 @@ Function rq4Layout(cols4,rows4,cw4,pitch4,x04,y04,[ratio4])
   - `x04`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `y04`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `[ratio4]`: Scaling, normalization, interpolation, or correction factor.
-- Source: `Lawler-Fujita Drift Correction.ipf:5969`
+- Source: `Lawler-Fujita Drift Correction.ipf:5971`
 
 #### `rq4Length`
 
@@ -35802,7 +35818,7 @@ Function/S rq4Length(raw4,d4)
 - Parameters:
   - `raw4`: Igor wave reference.
   - `d4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6011`
+- Source: `Lawler-Fujita Drift Correction.ipf:6013`
 
 #### `rq4LFOverlay`
 
@@ -35810,12 +35826,12 @@ Function/S rq4Length(raw4,d4)
 Function rq4LFOverlay(rawName4,w4,fresh4)
 ```
 - Usage: call as `rq4LFOverlay(rawName4, w4, fresh4)`.
-- Notes: Function for FFT, QPI, phase, or lock-in analysis; symmetry or reflection processing; matrix resampling, scaling, or reshaping. Main internal calls: `min()`, `rq4JumpRange()`, `rq4SharedRanges()`, `rq4Width()`.
+- Notes: `rq4JumpRange()`, `rq4SharedRanges()` and `rq4Width()` update the display ranges and window labels. `JTRings2D()` reads the cached coordinates for QA and QB and displays the counts and circles on Phase.
 - Parameters:
-  - `rawName4`: String name used to locate an Igor wave, graph, folder, or output object.
-  - `w4`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
-  - `fresh4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6187`
+  - `rawName4`: Source wave name.
+  - `w4`: Gaussian window W in spatial axis units.
+  - `fresh4`: Use 1 for a new panel or 0 to replace existing overlays.
+- Source: `Lawler-Fujita Drift Correction.ipf:6189`
 
 #### `rq4Scale`
 
@@ -35828,7 +35844,7 @@ Function rq4Scale(raw4,ink)
 - Parameters:
   - `raw4`: Igor wave reference.
   - `ink`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6025`
+- Source: `Lawler-Fujita Drift Correction.ipf:6027`
 
 #### `rq4SharedRanges`
 
@@ -35839,7 +35855,7 @@ Function rq4SharedRanges(src4)
 - Notes: Two linked pairs. Colour scale changes never write to the source or displacement data. Code behavior: formats graph axes, labels, colors, or annotations. Main internal calls: `min()`, `max()`, `numtype()`, `WaveUnits()`.
 - Parameters:
   - `src4`: String argument.
-- Source: `Lawler-Fujita Drift Correction.ipf:6233`
+- Source: `Lawler-Fujita Drift Correction.ipf:6237`
 
 #### `rq4Solo`
 
@@ -35853,7 +35869,7 @@ Function rq4Solo(src4,ff4,width4,isFT4)
   - `ff4`: String argument.
   - `width4`: Igor wave reference used as input or output. In this context it usually refers to STM/STS or Nanonis-derived data.
   - `isFT4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6283`
+- Source: `Lawler-Fujita Drift Correction.ipf:6287`
 
 #### `rq4SoloAxis`
 
@@ -35868,7 +35884,7 @@ Function rq4SoloAxis(wn4,im4,h4,lo4,hi4)
   - `h4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `lo4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `hi4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6377`
+- Source: `Lawler-Fujita Drift Correction.ipf:6381`
 
 #### `rq4SoloUpdate`
 
@@ -35883,7 +35899,7 @@ Function rq4SoloUpdate(raw4,w4,isFT4,fresh4)
   - `w4`: Igor wave reference used as input or output. In this context it is used for Fourier/QPI or phase-map processing.
   - `isFT4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `fresh4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:6330`
+- Source: `Lawler-Fujita Drift Correction.ipf:6334`
 
 #### `rq4Step`
 
@@ -35894,7 +35910,7 @@ Function rq4Step(raw4)
 - Notes: Function for geometric correction, rotation, shear, drift, or strain analysis; Igor wave/matrix/cube data operation. Main internal calls: `min()`, `log()`, `max()`.
 - Parameters:
   - `raw4`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:6172`
+- Source: `Lawler-Fujita Drift Correction.ipf:6174`
 
 #### `rq4Tile`
 
@@ -35914,7 +35930,7 @@ Function rq4Tile(host4,ix4,im4,title4,col4,row4,kind4,cw4,pitch4,[pairHeight4,of
   - `pitch4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `[pairHeight4`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - ... 1 additional parameters
-- Source: `Lawler-Fujita Drift Correction.ipf:6051`
+- Source: `Lawler-Fujita Drift Correction.ipf:6053`
 
 #### `rq4Width`
 
@@ -35927,7 +35943,7 @@ Function rq4Width(host4,raw4,w4)
   - `host4`: String argument.
   - `raw4`: Igor wave reference.
   - `w4`: Igor wave reference used as input or output.
-- Source: `Lawler-Fujita Drift Correction.ipf:6179`
+- Source: `Lawler-Fujita Drift Correction.ipf:6181`
 
 #### `rqC4PanelName`
 
@@ -35939,7 +35955,7 @@ Function/S rqC4PanelName(host,enterFolder)
 - Parameters:
   - `host`: String argument.
   - `enterFolder`: Numeric argument.
-- Source: `Lawler-Fujita Drift Correction.ipf:1233`
+- Source: `Lawler-Fujita Drift Correction.ipf:1235`
 
 #### `rqResample`
 
@@ -35954,7 +35970,7 @@ Function rqResample(src,xyz,dest,nx,ny,geometry)
   - `nx`: Used in: Make/O/D/N=(nx,ny) $dest / Make/O/N=(nx,ny) $dest
   - `ny`: Used in: Make/O/D/N=(nx,ny) $dest / Make/O/N=(nx,ny) $dest
   - `geometry`: String argument.
-- Source: `Lawler-Fujita Drift Correction.ipf:5811`
+- Source: `Lawler-Fujita Drift Correction.ipf:5813`
 
 #### `rqResampleBias`
 
@@ -35967,7 +35983,7 @@ ThreadSafe Function rqResampleBias(z,xyz,v,row)
   - `xyz`: Igor wave reference.
   - `v`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `row`: Igor wave reference used as input or output.
-- Source: `Lawler-Fujita Drift Correction.ipf:5908`
+- Source: `Lawler-Fujita Drift Correction.ipf:5910`
 
 #### `rqResampleCubic`
 
@@ -35979,7 +35995,7 @@ ThreadSafe Function rqResampleCubic(z,sx,sy)
   - `z`: Igor wave reference.
   - `sx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `sy`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:5947`
+- Source: `Lawler-Fujita Drift Correction.ipf:5949`
 
 #### `rqResampleKeys`
 
@@ -35993,7 +36009,7 @@ ThreadSafe Function rqResampleKeys(va,vb,vc,vd,t)
   - `vc`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `vd`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `t`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:5930`
+- Source: `Lawler-Fujita Drift Correction.ipf:5932`
 
 #### `rqResampleLF`
 
@@ -36009,7 +36025,7 @@ ThreadSafe Function rqResampleLF(z,ux,uy,col,row,bx,by)
   - `row`: Igor wave reference used as input or output.
   - `bx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `by`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:5884`
+- Source: `Lawler-Fujita Drift Correction.ipf:5886`
 
 #### `SetMoireFFTAxis`
 
@@ -36128,7 +36144,7 @@ Function Strain_angle(ux,uy,order,mothername,selqmode)
   - `order`: polynomial order to remove background
   - `mothername`: name of the topography
   - `selqmode`: prompt sel,"Which Q?",popup,"Global;Just Fitted"
-- Source: `Lawler-Fujita Drift Correction.ipf:5494`
+- Source: `Lawler-Fujita Drift Correction.ipf:5496`
 
 #### `Strainanalysis`
 
@@ -36146,7 +36162,7 @@ Function Strainanalysis(ux,uy,order,mothername,selqmode,frame2ornot,theta)
   - `selqmode`: prompt sel,"Which Q?",popup,"Global;Just Fitted"
   - `frame2ornot`: whether or not calculate the second frame, =1 yes; =0 No
   - `theta`: angle of the lattice in topo degree
-- Source: `Lawler-Fujita Drift Correction.ipf:4870`
+- Source: `Lawler-Fujita Drift Correction.ipf:4872`
 
 #### `SumCompOrder_square`
 
@@ -36251,7 +36267,7 @@ Function twoDinterpolatexyflf(name,xpoint,ypoint)
   - `name`: Name or reference of the source wave/matrix being processed.
   - `xpoint`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ypoint`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:1126`
+- Source: `Lawler-Fujita Drift Correction.ipf:1128`
 
 #### `umatrixsubbackground`
 
@@ -36264,7 +36280,7 @@ Function umatrixsubbackground(ux,uy,order)
   - `ux`: Used in: CurveFit/Q/W=0 poly2D order, ux/D = destfitw
   - `uy`: Used in: CurveFit/Q/W=0 poly2D order, uy/D = destfitw
   - `order`: =2
-- Source: `Lawler-Fujita Drift Correction.ipf:5086`
+- Source: `Lawler-Fujita Drift Correction.ipf:5088`
 
 #### `umatrixsubbackground_c`
 
@@ -36278,7 +36294,7 @@ Function umatrixsubbackground_c(ux,uy,order)
   - `ux`: Used in: CurveFit/Q/W=0 poly2D order, ux/D = destfitw
   - `uy`: Used in: CurveFit/Q/W=0 poly2D order, uy/D = destfitw
   - `order`: =2
-- Source: `Lawler-Fujita Drift Correction.ipf:5725`
+- Source: `Lawler-Fujita Drift Correction.ipf:5727`
 
 #### `unpadding`
 
@@ -36289,7 +36305,7 @@ Function unpadding(name,winput)
 - Parameters:
   - `name`: name of the original image which contain the original dimsize before padding
   - `winput`: the padded wave
-- Source: `Lawler-Fujita Drift Correction.ipf:438`
+- Source: `Lawler-Fujita Drift Correction.ipf:440`
 
 #### `UpdateMoireInteractive`
 
@@ -36313,6 +36329,66 @@ Function UpdateMoireTheoryAnnotation()
 
 ### Internal/static helpers
 
+#### `JTCache2D`
+
+```igor
+Static Function JTCache2D(ph2,[hits2])
+```
+- Purpose: Save the centers of residue cells in the physical coordinates of the wrapped phase map.
+- Notes: The `jtx_` and `jty_` waves supply both marker traces in `JTRings2D()`.
+- Parameters:
+  - `ph2`: Wrapped phase wave with calibrated spatial axes.
+  - `hits2`: Optional linear cell indices before pairing. Omit to clear the marker lists.
+- Source: `Lawler-Fujita Drift Correction.ipf:6885`
+
+#### `JTPath2D`
+
+```igor
+Static Function JTPath2D(src2,nc,nr,charge,power,floor2,prev2,dist2,heap2,pos2)
+```
+- Purpose: Find the least costly path from one residue to an opposite charge or the image boundary.
+- Notes: The cost of crossing a pixel pair is its mean local power plus a positive floor. `JTRoute2D()` follows the saved predecessors to update the jumps.
+- Parameters:
+  - `src2`: Starting cell index.
+  - `nc`: Number of cells along x.
+  - `nr`: Number of cells along y.
+  - `charge`: Remaining signed residue in each cell.
+  - `power`: Squared local amplitude at each pixel.
+  - `floor2`: Minimum cost per step.
+  - `prev2`: Predecessor and step direction for each visited cell.
+  - `dist2`: Accumulated path costs.
+  - `heap2`: Priority queue of cell indices.
+  - `pos2`: Queue position of each cell.
+- Source: `Lawler-Fujita Drift Correction.ipf:6691`
+
+#### `JTRings2D`
+
+```igor
+Static Function JTRings2D(raw2,tag2,slot2)
+```
+- Purpose: Display the cached count and outlined markers on the QA or QB phase map.
+- Notes: The label reads Singularities at the default π threshold and Residues at other thresholds. Older experiments without marker waves need one LF recalculation.
+- Parameters:
+  - `raw2`: Source wave name.
+  - `tag2`: A or B for the selected Bragg vector.
+  - `slot2`: Phase subwindow index, 5 for QA or 9 for QB.
+- Source: `Lawler-Fujita Drift Correction.ipf:6902`
+
+#### `JTRoute2D`
+
+```igor
+Static Function JTRoute2D(charge,ex,ey,power,wrapped2)
+```
+- Purpose: Adjust phase jumps along low-cost paths until every cell has zero net jump.
+- Notes: `JTCache2D()` saves residue positions before routing. `JTPath2D()` connects each remaining charge in scan order. The routine stops if more than 4096 cells carry residues.
+- Parameters:
+  - `charge`: Signed residues on the cell grid.
+  - `ex`: Integer jumps between adjacent pixels along x.
+  - `ey`: Integer jumps between adjacent pixels along y.
+  - `power`: Squared local amplitude at each pixel.
+  - `wrapped2`: Wrapped phase wave used to locate the marker coordinates.
+- Source: `Lawler-Fujita Drift Correction.ipf:6784`
+
 #### `LFGridID`
 
 ```igor
@@ -36323,7 +36399,7 @@ Static Function/S LFGridID(src)
 - Notes: New maps carry the calibration. Older hand-made vectors are still accepted. Main internal calls: `WaveUnits()`.
 - Parameters:
   - `src`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:2398`
+- Source: `Lawler-Fujita Drift Correction.ipf:2400`
 
 #### `LFGridPlane`
 
@@ -36336,7 +36412,7 @@ Static Function/WAVE LFGridPlane(src,xyz,nx,ny)
   - `xyz`: Used in: Duplicate/FREE xyz pts
   - `nx`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
   - `ny`: Numeric parameter controlling the calculation branch, index, range, scale, or model value.
-- Source: `Lawler-Fujita Drift Correction.ipf:2407`
+- Source: `Lawler-Fujita Drift Correction.ipf:2409`
 
 #### `LFStrainDerivative`
 
@@ -36350,7 +36426,7 @@ Static Function LFStrainDerivative(src, epSuffix, axisIndex)
   - `src`: Used in: Duplicate/O src $outName
   - `epSuffix`: String name used to locate an Igor wave, graph, folder, or output object.
   - `axisIndex`: Step size or energy/voltage increment used by the calculation.
-- Source: `Lawler-Fujita Drift Correction.ipf:5277`
+- Source: `Lawler-Fujita Drift Correction.ipf:5279`
 
 #### `rq4AmpBins`
 
@@ -36363,7 +36439,7 @@ Static Function rq4AmpBins(data4,bin4,target4)
   - `data4`: Half ranges or calibrated lock-in amplitudes.
   - `bin4`: Common amplitude bin width.
   - `target4`: Name of the display histogram to create or replace.
-- Source: `Lawler-Fujita Drift Correction.ipf:6436`
+- Source: `Lawler-Fujita Drift Correction.ipf:6440`
 
 #### `rq4AmpColor`
 
@@ -36374,7 +36450,7 @@ Static Function rq4AmpColor(src4)
 - Notes: Leave the contrast scales and calibrated values unchanged.
 - Parameters:
   - `src4`: Source image for this C4 calibration.
-- Source: `Lawler-Fujita Drift Correction.ipf:6505`
+- Source: `Lawler-Fujita Drift Correction.ipf:6509`
 
 #### `rq4AmpFrame`
 
@@ -36387,7 +36463,7 @@ Static Function rq4AmpFrame(src4,x4,y4)
   - `src4`: Source image for this C4 calibration.
   - `x4`: Upper amplitude limit shared by both plots.
   - `y4`: Upper probability limit in percent shared by both plots.
-- Source: `Lawler-Fujita Drift Correction.ipf:6474`
+- Source: `Lawler-Fujita Drift Correction.ipf:6478`
 
 #### `rq4AmpRanges`
 
@@ -36401,7 +36477,7 @@ Static Function rq4AmpRanges(src4,top4,x4,y4)
   - `top4`: Receives the larger of the two calibrated amplitude maxima.
   - `x4`: Upper amplitude limit shared by both plots.
   - `y4`: Upper probability limit in percent shared by both plots.
-- Source: `Lawler-Fujita Drift Correction.ipf:6452`
+- Source: `Lawler-Fujita Drift Correction.ipf:6456`
 
 #### `rq4AmpTile`
 
@@ -36418,7 +36494,7 @@ Static Function rq4AmpTile(src4,img4,ix4,title4,cw4,pitch4,mt4,ht4)
   - `pitch4`: Spacing between map rows in points.
   - `mt4`: Top of the map area in points.
   - `ht4`: Height of the full window in points.
-- Source: `Lawler-Fujita Drift Correction.ipf:6517`
+- Source: `Lawler-Fujita Drift Correction.ipf:6521`
 
 #### `rq4AmpUpdate`
 
@@ -36430,7 +36506,7 @@ Static Function rq4AmpUpdate(src4,live4)
 - Parameters:
   - `src4`: Source image for this C4 calibration.
   - `live4`: Use 1 for a linked lock-in update or 0 for a user request in Correct Amp.
-- Source: `Lawler-Fujita Drift Correction.ipf:6602`
+- Source: `Lawler-Fujita Drift Correction.ipf:6606`
 
 #### `rq4RefreshContrast`
 
@@ -36441,7 +36517,7 @@ Static Function rq4RefreshContrast(im)
 - Notes: Ignore waves of the same name in other folders.
 - Parameters:
   - `im`: Igor wave reference.
-- Source: `Lawler-Fujita Drift Correction.ipf:6414`
+- Source: `Lawler-Fujita Drift Correction.ipf:6418`
 
 #### `RQPE_Bare`
 

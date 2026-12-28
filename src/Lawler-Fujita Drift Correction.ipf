@@ -252,7 +252,8 @@ Function LF(name,qx1,qy1,qx2,qy2,avedia,condA,condB,factor)
 			//**$$$$$$$$$$$$$$$$$$$$$ TextBox/C/N=text0/F=0/X=0.00/Y=0.00 "θ\BA"
 //			cnfyj(tphase1w,condA*pi,2*pi)
     SetScale d,0,0,"rad",tphase1w
-			cnfyj(tphase1w,condA*pi,2*pi)
+//			cnfyj(tphase1w,condA*pi,2*pi)
+			cnfyj2D(tphase1w,condA*pi,2*pi,afterup1cw,afterup1sw,afternormw)
 
 
 	//** Q_B ********************************************
@@ -320,7 +321,8 @@ Function LF(name,qx1,qy1,qx2,qy2,avedia,condA,condB,factor)
 			//**$$$$$$$$$$$$$$$$$$$$$ TextBox/C/N=text0/F=0/X=0.00/Y=0.00 "θ\BB"
 //			cnfyj(tphase2w,condB*pi,2*pi)
     SetScale d,0,0,"rad",tphase2w
-			cnfyj(tphase2w,condB*pi,2*pi)
+//			cnfyj(tphase2w,condB*pi,2*pi)
+			cnfyj2D(tphase2w,condB*pi,2*pi,afterup2cw,afterup2sw,afternormw)
 
 	//****************************************************************************
 		String tpc1,tpc2
@@ -6208,6 +6210,8 @@ Function rq4LFOverlay(rawName4,w4,fresh4)
     rq4JumpRange(10,$("jc_"+rawName4+"_phi_B"))
     rq4SharedRanges(rawName4)
     rq4Width("LFInteractiveMultiWin",raw4,w4)
+    JTRings2D(rawName4,"A",5)
+    JTRings2D(rawName4,"B",9)
 End
 
 // A constant zero jump is a valid result. Keep it visible at the centre of a symmetric scale.
@@ -6675,4 +6679,251 @@ Function rq4AmpSetAngle(ctrlName,varNum,varStr,varName) : SetVariableControl
     String ctrlName,varStr,varName
     Variable varNum
     rq4AmpButton("update4")
+End
+
+// C4 phase unwrapping. Use integer lifts only, with no phase inpainting.
+// A unit charge lives on a plaquette, an edge cost on the shared pixel pair.
+// The positive floor discourages very long detours through weak regions.
+// Pairing is greedy in raster order. Each individual path minimizes its own cost.
+
+// Return the nearest opposite residue or the virtual outer face (index n).
+// Queue is a binary min-heap with a reverse index and true decrease-key.
+Static Function JTPath2D(src2,nc,nr,charge,power,floor2,prev2,dist2,heap2,pos2)
+    Wave charge,power,prev2,dist2,heap2,pos2
+    Variable src2,nc,nr,floor2
+    Variable n2=nc*nr,sgn2=(charge[src2]>0 ? 1 : -1),size2=1,at2,k2,child2,u2,v2,last2
+    Variable ix2,iy2,dir2,cost2,nd2,parent2
+    MultiThread pos2=0
+    dist2[src2]=0
+    heap2[1]=src2
+    pos2[src2]=1
+    do
+        u2=heap2[1]
+        if(u2==n2)
+            return u2
+        endif
+        if(charge[u2]*sgn2<0)
+            return u2
+        endif
+        pos2[u2]=-1
+        last2=heap2[size2]
+        size2-=1
+        if(size2>0)
+            at2=1
+            do
+                child2=at2*2
+                if(child2>size2)
+                    break
+                endif
+                if(child2<size2)
+                    if(dist2[heap2[child2+1]]<dist2[heap2[child2]])
+                        child2+=1
+                    endif
+                endif
+                if(dist2[last2]<=dist2[heap2[child2]])
+                    break
+                endif
+                heap2[at2]=heap2[child2]
+                pos2[heap2[at2]]=at2
+                at2=child2
+            while(1)
+            heap2[at2]=last2
+            pos2[last2]=at2
+        endif
+        iy2=floor(u2/nc)
+        ix2=u2-iy2*nc
+        for(dir2=0;dir2<4;dir2+=1)
+            if(dir2==0)
+                v2=ix2>0 ? u2-1 : n2
+                cost2=power[ix2][iy2]+power[ix2][iy2+1]
+            elseif(dir2==1)
+                v2=ix2<nc-1 ? u2+1 : n2
+                cost2=power[ix2+1][iy2]+power[ix2+1][iy2+1]
+            elseif(dir2==2)
+                v2=iy2>0 ? u2-nc : n2
+                cost2=power[ix2][iy2]+power[ix2+1][iy2]
+            else
+                v2=iy2<nr-1 ? u2+nc : n2
+                cost2=power[ix2][iy2+1]+power[ix2+1][iy2+1]
+            endif
+            at2=pos2[v2]
+            if(at2<0)
+                continue
+            endif
+            nd2=dist2[u2]+0.5*cost2+floor2
+            if(at2>0)
+                if(nd2>=dist2[v2])
+                    continue
+                endif
+            else
+                size2+=1
+                at2=size2
+            endif
+            prev2[v2]=4*u2+dir2
+            dist2[v2]=nd2
+            do
+                if(at2<=1)
+                    break
+                endif
+                parent2=floor(at2/2)
+                k2=heap2[parent2]
+                if(dist2[k2]<=nd2)
+                    break
+                endif
+                heap2[at2]=k2
+                pos2[k2]=at2
+                at2=parent2
+            while(1)
+            heap2[at2]=v2
+            pos2[v2]=at2
+        endfor
+    while(size2>0)
+    Abort "No 2D path to the outer face"
+End
+
+Static Function JTRoute2D(charge,ex,ey,power,wrapped2)
+    Wave charge,ex,ey,power,wrapped2
+    Variable nc=DimSize(charge,0),nr=DimSize(charge,1),n2=nc*nr
+    WaveStats/Q/M=1 power
+    if(V_npnts!=numpnts(power) || V_avg<=0)
+        Abort "CNFYJ 2D requires finite, nonzero signal power"
+    endif
+    Variable floor2=0.01*V_avg
+    Redimension/N=(n2) charge
+    Extract/INDX/FREE charge,where2,charge!=0
+    Variable m2=numpnts(where2),i2,idx2,sgn2,target2,step2,d2,ix2,iy2
+    if(m2>4096)
+        Abort "Too many phase residues for sparse 2D unwrapping (limit 4096). Check Q, W and threshold."
+    endif
+    JTCache2D(wrapped2,hits2=where2)
+    Make/FREE/I/N=(n2+2) prev2,heap2,pos2
+    Make/FREE/D/N=(n2+1) dist2
+    Variable routes2=0
+    for(i2=0;i2<m2;i2+=1)
+        idx2=where2[i2]
+        do
+            if(charge[idx2]==0)
+                break
+            endif
+            sgn2=(charge[idx2]>0 ? 1 : -1)
+            routes2+=1
+            if(routes2>2*m2)
+                Abort "Invalid residue routing"
+            endif
+            target2=JTPath2D(idx2,nc,nr,charge,power,floor2,prev2,dist2,heap2,pos2)
+            charge[idx2]-=sgn2
+            if(target2!=n2)
+                charge[target2]+=sgn2
+            endif
+            do
+                step2=prev2[target2]
+                target2=floor(step2/4)
+                d2=step2-4*target2
+                iy2=floor(target2/nc)
+                ix2=target2-iy2*nc
+                if(d2==0)
+                    ey[ix2][iy2]+=sgn2
+                elseif(d2==1)
+                    ey[ix2+1][iy2]-=sgn2
+                elseif(d2==2)
+                    ex[ix2][iy2]-=sgn2
+                else
+                    ex[ix2][iy2+1]+=sgn2
+                endif
+            while(target2!=idx2)
+        while(1)
+    endfor
+    Redimension/N=(nc,nr) charge
+    MultiThread charge=ex[p][q]+ey[p+1][q]-ex[p][q+1]-ey[p][q]
+    WaveStats/Q/M=1 charge
+    if(V_min!=0 || V_max!=0)
+        Abort "CNFYJ 2D did not close every loop"
+    endif
+End
+
+Function cnfyj2D(ph2,threshold,period,c2,s2,norm2)
+    Wave ph2,c2,s2,norm2
+    Variable threshold,period
+    Variable nx=DimSize(ph2,0),ny=DimSize(ph2,1),jj
+    if(nx<2 || ny<2 || period<=0 || threshold<=0 || numtype(period+threshold))
+        Abort "Invalid 2D unwrap parameters"
+    endif
+    Make/FREE/D/N=(nx-1,ny) ex
+    Make/FREE/I/N=(nx,ny-1) ey
+    Make/FREE/I/N=(nx-1,ny-1) charge
+    MultiThread ex=(ph2[p][q]-ph2[p+1][q]>threshold)-(ph2[p+1][q]-ph2[p][q]>threshold)
+    MultiThread ey=(ph2[p][q]-ph2[p][q+1]>threshold)-(ph2[p][q+1]-ph2[p][q]>threshold)
+    MultiThread charge=ex[p][q]+ey[p+1][q]-ex[p][q+1]-ey[p][q]
+    WaveStats/Q/M=1 charge
+    if(V_min!=0 || V_max!=0)
+        Make/FREE/D/N=(nx,ny) power
+        MultiThread power=(c2*c2+s2*s2)/(norm2*norm2)
+        JTRoute2D(charge,ex,ey,power,ph2)
+    else
+        JTCache2D(ph2)
+    endif
+    // Keep the initial offset convention of CNFYJ.
+    Make/FREE/D/N=(ny) origin
+    origin[0]=ph2[0][0]<-0.5 ? 2 : 0
+    for(jj=1;jj<ny;jj+=1)
+        origin[jj]=origin[jj-1]+ey[0][jj-1]
+    endfor
+    String jcname="jc_"+NameOfWave(ph2),unname=NameOfWave(ph2)+"_Corrected"
+    // Rectangular prefix sum of integer turns, starting with a zero column.
+    Integrate/P/DIM=0/METH=2 ex/D=$jcname
+    Wave shifts=$jcname
+    CopyScales/P ph2,shifts
+    MultiThread shifts=(shifts+origin[q])*period
+    Duplicate/O ph2,$unname
+    Wave un2=$unname
+    MultiThread un2=ph2+shifts
+End
+
+
+// Keep the sparse cell centres from the original extraction, before any pairing.
+// Multiple panels can reference different source waves in the same data folder.
+Static Function JTCache2D(ph2,[hits2])
+    Wave ph2,hits2
+    Variable nHits=0,cols2=DimSize(ph2,0)-1
+    if(!ParamIsDefault(hits2))
+        nHits=numpnts(hits2)
+    endif
+    String xName2="jtx_"+NameOfWave(ph2),yName2="jty_"+NameOfWave(ph2)
+    Make/O/D/N=(nHits) $xName2,$yName2
+    Wave mx2=$xName2,my2=$yName2
+    if(nHits>0)
+        mx2=DimOffset(ph2,0)+(mod(hits2[p],cols2)+0.5)*DimDelta(ph2,0)
+        my2=DimOffset(ph2,1)+(floor(hits2[p]/cols2)+0.5)*DimDelta(ph2,1)
+    endif
+End
+
+// Two concentric marker strokes leave the phase visible through the centre.
+// Both traces stay bound to the same sparse waves across changes of W.
+Static Function JTRings2D(raw2,tag2,slot2)
+    String raw2,tag2
+    Variable slot2
+    String panel2="LFInteractiveMultiWin",sub2=panel2+"#G"+num2istr(slot2)
+    String label2="capG"+num2istr(slot2),key2=raw2+"_phi_"+tag2
+    Wave/Z mx2=$("jtx_"+key2),my2=$("jty_"+key2)
+    if(!WaveExists(mx2) || !WaveExists(my2))
+        return 0    // Older experiments acquire the marker waves on the next LF run.
+    endif
+    String kind2="Singularities"
+    Wave/Z info2=$("inforwaveLF_"+raw2)
+    Variable condIdx2=(slot2==5 ? 2 : 3)
+    if(WaveExists(info2))
+        if(numpnts(info2)>condIdx2)
+            if(info2[condIdx2]!=1)
+                kind2="Residues"    // A non-pi threshold changes the jump criterion.
+            endif
+        endif
+    endif
+    String title2="Phase   Q"+tag2+"  (rad)      "+kind2+"   "+num2istr(numpnts(my2))
+    TitleBox $label2,win=$panel2,title=title2
+    if(WhichListItem("jtCircle",TraceNameList(sub2,";",1))<0)
+        AppendToGraph/W=$sub2 my2/TN=jtHalo vs mx2
+        AppendToGraph/W=$sub2 my2/TN=jtCircle vs mx2
+        ModifyGraph/W=$sub2 mode(jtHalo)=3,marker(jtHalo)=8,msize(jtHalo)=5,mrkThick(jtHalo)=3,opaque(jtHalo)=0,rgb(jtHalo)=(0,0,0)
+        ModifyGraph/W=$sub2 mode(jtCircle)=3,marker(jtCircle)=8,msize(jtCircle)=5,mrkThick(jtCircle)=1.45,opaque(jtCircle)=0,rgb(jtCircle)=(65535,65535,65535)
+    endif
 End

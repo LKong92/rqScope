@@ -8,17 +8,20 @@ Work on the Igor procedures began in April 2016. The control panel took the name
 
 ## 2026 · rqScope
 
-### 9.04.43 · Maintenance · 28 Dec 2026 · One manual for both ZIP downloads
+### 9.04.43 · Update · 28 Dec 2026 · C4 phase unwrapping and an offline manual in both ZIPs
 
+- C4 Lawler–Fujita drift correction now unwraps each phase map in two dimensions. The algorithm uses the local lock-in amplitude to route branch cuts through weaker signal where possible. It adds whole turns to the measured phase without interpolating it.
+- Open **Phase** to see separate counts and circles for QA and QB. With **Cond A** and **Cond B** at 1, the circles mark phase singularities. A different threshold labels the affected count **Residues**. The standalone **Jump 2D** control still uses `cnfyj`.
+- This update keeps version 9.04.43. For the earlier build, see [commit 9947e26](https://github.com/LKong92/rqScope/tree/9947e2685c7f34f1aa33c9c444487e36db0ecbbb). Use a fresh copy of the PXP to load the updated procedures.
 - [Complete ZIP](https://github.com/LKong92/rqScope/releases/tag/v9.04.43) uses the same archive as **Source code (zip)**. Both contain the same procedures, tests, PXP template and manual.
 - Extract either ZIP and open `index.html` to search the manual offline. Select a control on the interactive panel map to open its entry in the panel guide or the function book.
 - The standalone PXP matches the copy in `templates/`. Run `DoWindow/F rqScopeUpdateLog` in Igor to read the same 217 entries as in the HTML, Markdown and RTF logs.
-- The analysis routines are unchanged. The [9.04.42 release](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) remains available at the original citation link.
+- The [9.04.42 release](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) remains available at the original citation link.
 
 <details>
-<summary>Files changed (4)</summary>
+<summary>Files changed (5)</summary>
 
-`Kong_Igor_panel.ipf` · `Load_rqScope.ipf` · `scripts/test_color_limits.itx` · `scripts/test_junction.itx`
+`Lawler-Fujita Drift Correction.ipf` · `Kong_Igor_panel.ipf` · `Load_rqScope.ipf` · `scripts/test_color_limits.itx` · `scripts/test_junction.itx`
 
 </details>
 
@@ -1211,4 +1214,4 @@ The May 2024 entries for 9.03.01 through 9.03.04 use the year in the entry headi
 
 The 2026 entries draw on the dated Kong Panel notes, the archived changelog, the preview notes and 44 commits from the earlier repository. The log groups related documentation commits by day and lists the color table fix under its merge date. The file lists identify Igor procedures and tests changed in those commits.
 
-The documentation update on 28 December 2026 kept the analysis code from 27 December unchanged. The research preview and review build were development versions.
+The first 9.04.43 build updated the documentation and packaging. The later build on 28 December 2026 added two-dimensional phase unwrapping for C4 drift correction. The research preview and review build were development versions.

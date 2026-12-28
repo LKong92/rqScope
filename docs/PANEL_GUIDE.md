@@ -18,7 +18,7 @@ rqScope 9.04.43 opens on the right. The panel measures 1,104 × 830 logical poin
 - [**Matrices → Matrix Engineer**](#matrix-engineer) · Pad 2D sits beside 1D. The yellow box groups Shear and Demo.
 - [**Fourier analysis → FFT Engineer**](#fft-engineer) · Choose Launch C4 for the original two directions or Launch C6 for triangular and honeycomb lattices. Mark peaks A and B with separate marquees. C6 derives C and also accepts a third measurement.
 - [**Fourier analysis → 2D Lock-in**](#2d-lock-in) · Use Lckin/Ftd to edit the Q coordinates below each peak. The standalone C4 Old window displays read-only vectors. In C4 Correct Amp, Offset (°) rotates both moving windows relative to their own Q vectors. The standalone Cr dialog takes a QA angle and a common period for perpendicular directions. Map min and Map max adjust both amplitude maps. Gain stays fixed when only the color limits change. Each C4 or C6 contrast map uses its own color scale, including in Correct Amp. Check the limits before comparing colors.
-- [**Fourier analysis → LF drift**](#lf-drift) · Compare the original and corrected images on Results. Inspect Jumps and Padded IFFT in C4 or the three phase residuals in C6.
+- [**Fourier analysis → LF drift**](#lf-drift) · Compare the input and corrected images on Results. In C4, open Phase to locate singularities for QA and QB. In C6, inspect the three phase residuals.
 - [**Fourier analysis → PDW Domain Map**](#pdw-domain-map) · In Move Window Tech., use the pair beside PreFFT with cursors A and B.
 - [**Imaging and plots → Quick Format**](#quick-format) · Find graph formatting above the ARPES tools.
 - [**Models → Chiral Majorana mode**](#chiral-majorana-mode) · Open Qi-Hughes-Zhang and select Pairing. The spin label marks px+ipy, px and py as triplet states. The other five options are singlets. Slab inside that window updates interactively. The main panel’s *(Slab) and the HQ button create independent snapshots with copies in numbered rqBands folders.
@@ -1116,7 +1116,7 @@ Use `RQL_Set(0)` to pause recording, `RQL_Set(1)` for the default level and `RQL
 
 ### `C4 2D`
 
-- Summary: `C4 2D` runs `LawlerFujita()` through `ButtonProc_LF`. Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis; graph display, formatting, or window management.
+- Summary: `C4 2D` runs `LawlerFujita()` through `ButtonProc_LF`. Correct drift using two Bragg peaks and amplitude-guided 2D phase unwrapping. Open Phase to see the QA and QB singularity counts and circles.
 - Control: `Symx23` `Button`
 - Action: `ButtonProc_LF` -> `LawlerFujita()`
 - Source: `Kong_Igor_panel.ipf:1822`
@@ -1621,7 +1621,7 @@ Use `RQL_Set(0)` to pause recording, `RQL_Set(1)` for the default level and `RQL
 
 ### `Jump 2D`
 
-- Summary: `Jump 2D` runs `cnfyjc()` through `ButtonProc_cnfyjc`. Interactive Igor procedure for FFT, QPI, phase, or lock-in analysis; geometric correction, rotation, shear, drift, or strain analysis; smoothing, normalization, or background removal.
+- Summary: `Jump 2D` runs `cnfyjc()` through `ButtonProc_cnfyjc`. Correct jumps in a wave with the original `cnfyj` routine. For amplitude-guided phase unwrapping, use C4 2D under LF drift.
 - Control: `Symx08` `Button`
 - Action: `ButtonProc_cnfyjc` -> `cnfyjc()`
 - Source: `Kong_Igor_panel.ipf:1584`

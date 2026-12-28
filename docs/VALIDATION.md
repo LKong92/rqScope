@@ -15,9 +15,15 @@ Open a fresh copy of the [template](https://github.com/LKong92/rqScope/releases/
 
 Run `python3 -B scripts/check_conventions.py` for a separate check of the gain formula. The synthetic image is 4 cos(u) + cos(3u) + 3 cos(v), with u = 2πi/8 and v = 2πj/10 on an 8 × 10 grid. The half ranges are 5 and 3. The normalized fundamental Fourier magnitudes are 2 and 1.5. The two factors are 2.5 and 2, giving a gain of 2.25 and calibrated magnitudes of 4.5 and 3.375. These values describe ideal full-period Fourier coefficients. Igor uses a finite Gaussian window.
 
+### C4 phase check in the updated 9.04.43 build
+
+In the Igor command line, run `Print Exists("cnfyj2D")`. The updated procedures return 6. In **C4 2D → Phase**, set both thresholds to 1. Check the two counts against the circles on the wrapped phase maps. Change W, then restore the original value and check that the same circles return.
+
+We checked the updated template in Igor Pro 9.04 with a synthetic distorted lattice. The counts and marker coordinates persisted after saving and reopening the experiment. Changing W to a setting with zero winding cleared both sets of markers. The existing `rqScopeTestLF()` checks also passed.
+
 ### Recorded checks for 9.04.42 in Igor Pro 9.04
 
-These measurements were recorded with rqScope 9.04.42. Version 9.04.43 updates the manual and packaging and keeps the same analysis routines. Opening the template directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. Use the [template checksum](https://github.com/LKong92/rqScope/releases/download/v9.04.43/SHA256SUMS.txt) to verify the 9.04.43 PXP.
+These measurements describe 9.04.42, before the C4 phase unwrapping update. Opening the template directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. Use the [template checksum](https://github.com/LKong92/rqScope/releases/download/v9.04.43/SHA256SUMS.txt) to verify the 9.04.43 PXP.
 
 **C4 Correct Amp.** Twelve comparisons against 9.04.41 used the same synthetic image and matched sampling angles, periods and lock-in settings in each pair. Cases included changes to W, QA and QB, a shared offset, manual angles and live refreshes. Both plots used the same 80 bins and identical horizontal and vertical limits. The linked calibration also refreshed with Lawler–Fujita correction enabled.
 

@@ -341,6 +341,14 @@ For a closer look at a peak, draw a small marquee and use **Refine Q**. The calc
 
 Choose **LF drift** in the C4 or C6 FFT window after selecting the Bragg peaks. Open **Results** to compare the input, corrected image and both displacement components. Both symmetries provide **Phase** and **FFT**. C4 adds **Jumps** and **Padded IFFT**. C6 adds **Residual** for the phase left after the displacement fit. Switching tabs only changes what is visible. W edits recalculate the data and keep the active tab.
 
+### Inspect the C4 phase maps
+
+Open **C4 2D → Phase**. The upper maps show the wrapped phases for QA and QB. With **Cond A** and **Cond B** set to 1, a circle marks the center of each pixel cell with nonzero phase winding. The count above each map refers to that direction alone. Changing a threshold from 1 changes its label to **Residues** because the jump criterion then differs from π.
+
+The lower maps show the unwrapped phases. For each direction, `cnfyj2D` routes branch cuts between opposite residues or to the image boundary, favoring paths with low local lock-in amplitude. It adds integer multiples of 2π to the original phase samples. The standalone **Jump 2D** tool still calls `cnfyj`.
+
+Check **Jumps** and compare nearby values of **W** before applying the displacement field. A circle flags a phase winding at the chosen window size. It does not by itself establish a lattice defect. If a map has more than 4096 residue cells, processing stops. Check the Bragg peaks, W and thresholds.
+
 ### Apply the displacement field
 
 1. Run the Lawler–Fujita (LF) correction on the reference image. For C4, the `xx_` and `yy_` coordinates assign a measured point (x, y) to (x − uₓ, y − uᵧ). Keep the signs of both displacement components.

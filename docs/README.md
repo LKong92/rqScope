@@ -2,7 +2,7 @@
 
 [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [Getting started](../README.md#getting-started) · [Complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope-9.04.43.zip) · [Source](../src/) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
 
-In **rqScope 9.04.43**, choose **rqScope → About rqScope… → Documentation** to open the [online manual](https://lkong92.github.io/rqScope/). The [9.04.43 downloads](https://github.com/LKong92/rqScope/releases/tag/v9.04.43) include the full update log. For work citing the previous version, use [9.04.42](https://github.com/LKong92/rqScope/releases/tag/v9.04.42).
+In **rqScope 9.04.43**, choose **rqScope → About rqScope… → Documentation** to open the [online manual](https://lkong92.github.io/rqScope/). C4 Lawler–Fujita correction now unwraps phase in two dimensions and marks singularities separately for QA and QB. [Inspect the C4 phase maps](WORKFLOWS.html#inspect-the-c4-phase-maps). The [9.04.43 downloads](https://github.com/LKong92/rqScope/releases/tag/v9.04.43) include the full update log. For work citing the previous version, use [9.04.42](https://github.com/LKong92/rqScope/releases/tag/v9.04.42).
 
 ## Choosing a tool
 
