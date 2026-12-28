@@ -243,3 +243,16 @@ footer a:hover,.routes a:hover{text-decoration:underline}
  .span,.layout,.prose{width:100%;display:block;max-width:none}
  .entry,table,pre{break-inside:avoid}
 }
+
+.example-band{display:flex;align-items:center;gap:18px;background:#eef7f5;padding:19px 23px;border:1px solid #d5e9e5;border-radius:10px;margin-top:26px}
+.example-band img{border-radius:6px}.example-band h2{font-size:20px}.example-band p{margin:3px 0 0;color:#425f6b;font-size:15px}.example-band a{margin-left:auto;font-weight:650;white-space:nowrap;text-decoration:none}.example-band a:hover{text-decoration:underline}
+@media(max-width:980px) and (min-width:901px){#global{font-size:13px;gap:13px}.brand span{display:none}}
+@media(max-width:710px){.example-band{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;padding:16px;align-items:start}.example-band a{grid-column:2;margin:0}.example-band img{width:42px;height:42px}}
+/* AI & Analysis Log navigation */
+@media(min-width:901px){
+ #global{white-space:nowrap;gap:clamp(13px,1.8vw,28px)}
+}
+@media(min-width:901px) and (max-width:1110px){
+ .brand span{display:none}
+ #global{gap:clamp(12px,1.55vw,17px)}
+}

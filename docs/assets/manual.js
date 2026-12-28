@@ -10,7 +10,7 @@
     if (!local) return url;
     if (url.startsWith(release)) {
       const file = url.slice(release.length);
-      if (file.endsWith('.pxp') || file === 'SHA256SUMS.txt') return '../templates/' + file;
+      if (file === 'rqScope_Template_20261228_v90443.pxp' || file === 'SHA256SUMS.txt') return '../templates/' + file;
     }
     if (url.startsWith(source)) return '../' + url.slice(source.length).split('#')[0];
     if (url === repo + 'tree/v9.04.43/scripts/') return '../scripts/';

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI &amp; Analysis Log · rqScope</title>
+<meta name="description" content="Compare two saved rqScope runs, ask an AI assistant about the recorded events and verify a new command in Igor Pro.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/manual.js"></script>
+<link rel="stylesheet" href="assets/examples/palettes.css">
+<link rel="stylesheet" href="assets/guide/ai-log.css">
+<script defer src="assets/guide/ai-log.js"></script>
+</head>
+<body class="explorer">
+<a href="#main" class="skip">Skip to content</a>
+<header class="top"><div class="bar span">
+<a class="brand" href="index.html" aria-label="rqScope manual home"><img src="assets/brand.svg" width="113" height="32" alt="rqScope"><span>Manual</span></a>
+<button id="nav-open" aria-label="Toggle navigation" type="button" aria-controls="global" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="global" aria-label="Main"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="examples.html">Examples</a><a href="WORKFLOWS.html">Workflows</a><a href="ai-log.html" aria-current="page">AI &amp; Analysis Log</a><a href="FUNCTION_BOOK.html">Function book</a>
+<details id="more"><summary>Reference <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="PANEL_GUIDE.html">Panel guide</a><a href="ANALYSIS_LOG.html">Analysis Log reference</a><a href="OMICRON_MATRIX_LOADER.html">OMICRON MATRIX</a><a href="STARTUP_STATE.html">Startup settings</a><a href="VALIDATION.html">Validation</a><a href="SUMMARY.html">Package summary</a><a href="CHANGELOG.html">Update log</a><a href="start.html#citing-rqscope">Citation</a></div></details>
+<a href="https://github.com/LKong92/rqScope" class="remote">GitHub <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
+</div></header>
+<main id="main" class="span map-frame ai-guide">
+<div class="map-heading"><div><h1>AI &amp; Analysis Log</h1>
+<p>Use the rqScope Analysis Log to check which settings Igor Pro used. You can share selected entries with an external AI assistant to compare runs or draft commands. Direct control of Igor requires a separate connection.</p></div>
+<div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div></div>
+
+<section class="access" aria-label="How an assistant can work with Igor Pro">
+  <section id="windows-mcp" aria-labelledby="windows-title">
+    <h2 id="windows-title">Windows · Official Igor Pro MCP Server</h2>
+    <p>WaveMetrics’ Model Context Protocol (MCP) server requires <strong>Windows 10 or later</strong>, <strong>Igor Pro 10.05 or later</strong> and an AI app that supports MCP. Once connected, the assistant can run commands, call user-defined functions in Igor and read results and error messages.</p>
+    <p class="access-links"><a href="https://docs.wavemetrics.com/igorpro/mcp-server">WaveMetrics setup guide</a> <span aria-hidden="true">·</span> <a href="https://www.wavemetrics.com/forum/news-and-announcements/igor-pro-1005-released">10.05 release announcement</a></p>
+    <details>
+      <summary>How to set up the connection</summary>
+      <ol>
+        <li>In Igor, choose <b>Help → AI Tools → Install/Repair Igor Pro MCP Server</b>.</li>
+        <li>Register the server in your AI app using the WaveMetrics instructions for that app.</li>
+        <li>Open a working copy in Igor. Under <b>Help → AI Tools</b>, enable <b>Allow AI Apps to Connect</b> for this session.</li>
+      </ol>
+      <p>Review proposed commands before allowing them to run. The AI app may send results, code and window images to its provider.</p>
+    </details>
+  </section>
+  <section id="mac-automation" aria-labelledby="mac-title">
+    <h2 id="mac-title">macOS · How we ran this example</h2>
+    <p>The official server is Windows-only. On our Mac, a local Python script opened a copy of the experiment in <strong>Igor Pro 9.04</strong>. A JavaScript for Automation script sent commands through Apple events and read back Igor’s replies. rqScope performed the calculations in Igor.</p>
+    <p class="access-links"><a href="#record">Download the experiment</a> <span aria-hidden="true">·</span> <a href="#verify">Run the commands manually</a></p>
+    <details>
+      <summary>How we checked the results</summary>
+      <p>The scripts checked the experiment name, folder and rqScope version before sending commands. We independently compared the two saved maps with averages of the corresponding input layers and checked the limits and counts in the log.</p>
+      <p>The PXP does not include our automation scripts. With rqScope installed, you can repeat the example manually without an AI connection.</p>
+    </details>
+  </section>
+</section>
+
+<section id="compare" aria-labelledby="cmp-title" class="comparison">
+<div class="evidence">
+  <h2 id="cmp-title">Why is the ring brighter?</h2>
+  <p>Each bias gives one conductance map of the same simulated area. At each pixel, rqScope first averaged seven maps, then averaged the same seven plus four more.</p>
+  <div class="maps">
+    <figure><figcaption>First mean <span>7 maps</span></figcaption>
+    <img width="144" height="144" src="assets/guide/First.png" alt="The first average has a bright centre and a faint surrounding ring.">
+    <div class="map-range">1.00–2.50 mV</div></figure>
+    <figure><figcaption>Second mean <span>11 maps</span></figcaption>
+    <img width="144" height="144" src="assets/guide/Second.png" alt="Averaging over a wider bias range makes the ring around the centre brighter.">
+    <div class="map-range">1.00–3.50 mV</div></figure>
+  </div>
+  <h3>The four maps added to the second average</h3>
+  <div class="extras">
+    <figure><img width="144" height="144" src="assets/guide/layer-51.png" alt="Conductance at 2.75 mV"><figcaption>2.75 mV</figcaption></figure>
+    <figure><img width="144" height="144" src="assets/guide/layer-52.png" alt="Conductance at 3.00 mV"><figcaption>3.00 mV</figcaption></figure>
+    <figure><img width="144" height="144" src="assets/guide/layer-53.png" alt="Conductance at 3.25 mV"><figcaption>3.25 mV</figcaption></figure>
+    <figure><img width="144" height="144" src="assets/guide/layer-54.png" alt="Conductance at 3.50 mV"><figcaption>3.50 mV</figcaption></figure>
+  </div>
+  <div class="scale heat"><div class="ramp"></div><div><span>0.30</span>Conductance (a.u.)<span>1.82</span></div></div>
+  <p>In this simulation, the spectral peak lies at a higher bias in the ring than at the centre. The extra maps therefore make the ring stand out in the second average. <a href="examples.html#log">Inspect all 11 maps</a></p>
+</div>
+
+<div class="trace">
+  <h2>Check the Analysis Log</h2>
+  <p>In Igor, select the highlighted row and choose <b>Compare previous</b>. The lower pane compares the second calculation with the first.</p>
+  <div role="group" aria-label="Choose a log event" class="stages">
+    <button type="button" aria-pressed="true" aria-controls="call" data-stage="call">1. Requested limits</button>
+    <button type="button" aria-pressed="false" aria-controls="axis" data-stage="axis">2. Maps averaged</button>
+  </div>
+  <div id="call" class="stage">
+    <a class="log-shot" href="assets/guide/compare-call.png" data-shot="call" aria-label="Enlarge the Analysis Log showing the requested limits">
+      <img width="1792" height="1236" src="assets/guide/compare-call.png" alt="The selected call in row 5 shows endE=3.4. The previous call in row 1 shows endE=2.4.">
+      <span>Enlarge</span>
+    </a>
+    <h3><code>call</code> What did we change?</h3>
+    <p>Compare <b>Event 5</b> with <b>Previous 1</b>. Both start at 1.10 mV. Only the upper limit changed, from <mark>2.40 mV</mark> to <mark>3.40 mV</mark>.</p>
+    <p>The grid has a map every 0.25 mV. rqScope rounds each limit to the nearest available bias. Select <b>Maps averaged</b> to check the result.</p>
+  </div>
+  <div id="axis" class="stage">
+    <a class="log-shot" href="assets/guide/compare-axis.png" data-shot="axis" aria-label="Enlarge the Analysis Log showing the sampled biases">
+      <img width="1792" height="1236" src="assets/guide/compare-axis.png" alt="The selected axis event in row 7 shows 11 layers. The previous axis event in row 3 shows 7 layers.">
+      <span>Enlarge</span>
+    </a>
+    <h3><code>axis</code> Which maps did Igor use?</h3>
+    <p><b>Previous 3</b> shows layers 44–50, or <mark>7 maps</mark> from 1.00 to 2.50 mV. <b>Event 7</b> shows layers 44–54, or <mark>11 maps</mark> from 1.00 to 3.50 mV.</p>
+    <p>Both runs wrote to <code>vw_G_integ</code>. We saved each map separately because the log keeps the settings but cannot restore an overwritten map.</p>
+  </div>
+</div>
+</section>
+
+<section class="instructions" aria-label="Try the workflow">
+  <section id="record" aria-labelledby="record-title">
+    <div><h2 id="record-title">1. Open the log in Igor Pro</h2>
+    <a class="pxp" href="https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope_analysis_log.pxp" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download experiment <span>.pxp · 11.8 MiB</span></a></div>
+    <div><p>Open the experiment with <a href="start.html">rqScope installed</a>. Choose <strong>rqScope → Analysis Log…</strong> or enter <code>RQL_Open()</code>. Click <strong>Refresh</strong>. Each run here has four events and takes its ID from the first, so the two runs are labelled 1 and 5.</p>
+    <p>For your own analysis, set <strong>Recording</strong> to <strong>Standard</strong> before you run a command or use a panel. Save the experiment to keep the recorded events with the data.</p></div>
+  </section>
+  <section id="assistant" aria-labelledby="assistant-title">
+    <div><h2 id="assistant-title">2. Ask an AI assistant</h2>
+    <p>Ask the assistant to check the two bias ranges against the recorded layer counts. Use <strong>Copy event</strong> for individual rows or <strong>Export CSV…</strong> for the full log. Check for private paths and sample names before sharing anything.</p>
+    <p class="note">These examples only copy text. This page cannot connect to Igor or send data to an AI service.</p></div>
+    <div><div role="group" aria-label="Choose an example prompt" class="stages ai-tasks">
+    <button type="button" aria-pressed="true" data-task="draft" aria-controls="prompt prompt-hint">Draft prompt · Any platform</button>
+    <button type="button" aria-pressed="false" data-task="run" aria-controls="prompt prompt-hint">MCP prompt · Windows</button>
+    </div>
+    <p class="prompt-hint" id="prompt-hint" aria-live="polite"><span data-hint="draft">Paste this into an AI chat. You can review and run the suggested command yourself in Igor.</span><span data-hint="run" hidden>For an assistant already connected through the <a href="#windows-mcp">official Windows MCP server</a>. We tested the commands on macOS. We have not tested this prompt through MCP.</span></p>
+    <template id="run-request">Use the Igor Pro MCP Server to identify the active experiment. If you cannot reach Igor or confirm that I have a working copy of rqScope_analysis_log.pxp open, stop and ask me. Check that recording is set to Standard and that root:vw_G is available.
+
+Show the commands and wait for my approval. Average 1.1–2.75 mV along axis 2 with RQS_MeanLayers(vw_G,1.1,2.75,2) in the root data folder. This replaces vw_G_integ. Copy the result to trialMean without saving over the original file.
+
+Read the new axis and output events in the rqScope Analysis Log. Report the observed limits, indices, layer count and output name. Flag anything you could not verify.</template>
+    <div class="snippet prompt"><div class="copybar"><strong>Example prompt</strong><button type="button" data-copy="prompt">Copy prompt</button></div>
+    <div id="prompt" aria-live="polite">Compare these two rqScope runs on the same grid. Explain why the layer counts differ. Then suggest an Igor Pro command to average up to 2.75 mV, keeping the lower limit and axis unchanged. Predict which layers should appear in the log.
+
+RQS_MeanLayers(data, startE, endE, axis)
+Grid vw_G, axis 2, step 0.25 mV
+Run 1 requested 1.1–2.4 mV, used indices 44–50 (1.00–2.50 mV).
+Run 5 requested 1.1–3.4 mV, used indices 44–54 (1.00–3.50 mV).</div></div></div>
+  </section>
+  <section id="verify" aria-labelledby="verify-title">
+    <div><h2 id="verify-title">3. Run and verify</h2>
+    <p>Review the proposed command against this example. Run each line in a fresh copy of the experiment, or check the log if an assistant has already run it.</p></div>
+    <div><div class="snippet igor"><div class="copybar"><strong>Igor Pro</strong><button type="button" data-copy="commands">Copy commands</button></div>
+    <pre id="commands">SetDataFolder root:
+RQS_MeanLayers(vw_G,1.1,2.75,2)
+Duplicate/O vw_G_integ trialMean
+RQL_Open()
+DoUpdate</pre></div>
+    <p>The calculation replaces <code>vw_G_integ</code>. The two original means are saved as <code>mapFirst</code> and <code>mapSecond</code>. Inspect <code>trialMean</code> and refresh the log. The new <code>axis</code> row should show <strong>8 layers</strong>, indices 44–51, from 1.00 to 2.75 mV.</p></div>
+  </section>
+</section>
+<p class="guide-tail">The log records supported actions in Igor. It does not capture the AI conversation or every edit. <a href="ANALYSIS_LOG.html">Analysis Log reference</a></p>
+<dialog id="panel-preview" aria-label="Analysis Log in Igor Pro"><div class="dialogbar"><strong>Analysis Log in Igor Pro</strong><form method="dialog"><button>Close</button></form></div>
+<img alt="" width="1792" height="1236">
+<p>Same example shown in <code>root:GridPreview:</code>. The downloadable experiment uses <code>root:</code>. <a href="assets/guide/compare-call.png">Full-size image</a></p></dialog>
+</main>
+<footer><div class="span"><span>rqScope manual 9.04.43 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/v9.04.43/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>

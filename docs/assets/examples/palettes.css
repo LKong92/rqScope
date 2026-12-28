@@ -1,0 +1,6 @@
+.scale.height .ramp{background:linear-gradient(90deg,#16143e,#393779,#6b6baf,#a1aad5,#dfebfa,#fbfcfe)}
+.scale.signed .ramp{background:linear-gradient(90deg,#042450,#266fab,#7fbede,#fbfbf7,#f4ad6f,#d46026,#9c2718)}
+.scale.heat .ramp{background:linear-gradient(90deg,#150f37,#48246a,#922c6b,#d64555,#f5803b,#fcc85e,#fff7cb)}
+.scale.blue .ramp{background:linear-gradient(90deg,#091632,#133061,#146298,#169eb5,#7dd7bf,#e7f5a3,#fffde8)}
+.scale.moss .ramp{background:linear-gradient(90deg,#102338,#12405a,#1a797c,#6cb398,#e4dc8c,#fff1cb)}
+.scale.phase .ramp{background:linear-gradient(90deg,#4a3284,#944789,#db5b55,#f2a746,#eee07f,#80cb83,#249b9f,#3265a4,#4a3284)}
