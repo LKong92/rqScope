@@ -10,7 +10,8 @@ Work on the Igor procedures began in April 2016. The control panel took the name
 
 ### 9.04.42-web · Manual build · 28 Dec 2026 · Direct access to the web manual
 
-- In the web manual build, **About rqScope → Documentation** opens the [online manual](https://lkong92.github.io/rqScope/) directly. The [original 9.04.42 package](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) opens the GitHub docs folder. Choose **Online manual** there to reach the same site.
+- In the [9.04.42 ZIP and PXP](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) and the web manual build, **About rqScope → Documentation** opens the [online manual](https://lkong92.github.io/rqScope/) directly. Earlier downloads and the source snapshot at the original tag still open the GitHub docs folder.
+- The refreshed 9.04.42 downloads include the full update log. In the PXP, run `DoWindow/F rqScopeUpdateLog` in the Igor command line to read it offline. In the ZIP, open `docs/CHANGELOG.html` or `docs/rqScope-update-log.rtf`.
 - The [web manual package](https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web) includes an offline copy of the manual. The [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) connects controls to their procedures. Search covers workflows, instrument guides, the panel guide and the function book.
 - The analysis routines are identical in both packages.
 
