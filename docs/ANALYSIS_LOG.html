@@ -59,7 +59,7 @@
 <p>The <code>args</code> entries retain their original parameter order. For the Gaussian workflows, <code>avedia</code> is W in spatial axis units. Selected <code>call</code> entries, including <code>lockinpnew</code> and <code>FTnew</code>, also report <code>FWHM_real</code> as W/π. The two empirical spectroscopy buttons add <code>model=empirical_real_numerator</code> to their <code>button</code> entries. A direct call can omit the button event. Record the procedure name, fixed coefficients and input waves as well as the fitted values.</p>
 <p>The suggested command uses only the original <code>args</code> fields. <a href="https://github.com/LKong92/rqScope/blob/main/scripts/test_width_log.itx">Check the suggestions</a> for an example with W = 40. See the <a href="WORKFLOWS.html#gaussian-width">Gaussian width convention</a> and <a href="WORKFLOWS.html#spectral-fits">empirical fit parameters</a>.</p>
 <h2 id="check-a-layer-mean">Check a layer mean</h2>
-<p>To see the difference between requested coordinates and sampled layers, use a fresh copy of the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp">template</a>. Enter each line in Igor. The example creates a small test cube and a result wave.</p>
+<p>To see the difference between requested coordinates and sampled layers, use a fresh copy of the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp">template</a>. Enter each line in Igor. The example creates a small test cube and a result wave.</p>
 <pre class="igorpro"><code>Make/D/N=(4,3,5) logCube=2*r+10*p+100*q
 SetScale/P z,-2,1,&quot;mV&quot;,logCube
 RQS_MeanLayers(logCube,1,-1,2)

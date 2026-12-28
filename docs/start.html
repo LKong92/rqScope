@@ -26,7 +26,7 @@
 <p>You can run rqScope in a single packed experiment or install the source for use across multiple experiments. Both use <a href="https://www.wavemetrics.com/support/versions">Igor Pro 9.04</a> from WaveMetrics. Choose one setup per experiment to avoid duplicate definitions.</p>
 <h2 id="open-the-template">Open the template</h2>
 <ol type="1">
-<li><a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp">Download the packed experiment</a>. Keep the original blank.</li>
+<li><a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp">Download the packed experiment</a>. Keep the original blank.</li>
 <li>Make a copy for your data, then open the copy in Igor. The procedures and 47 color tables are already inside.</li>
 <li>Return to the panel with <strong>rqScope → Open rqScope</strong>. Choose <strong>rqScope → About rqScope… → Documentation</strong> to open this manual.</li>
 </ol>
@@ -46,16 +46,16 @@ Print logCube_integ[0][0], logCube_integ[3][2]</code></pre>
 <li><strong>Igor waves</strong> · Use <a href="explorer.html#Map88">3D Multifunc. Displayer</a> for a cube. Confirm the energy dimension before <a href="WORKFLOWS.html#linecut-paths">drawing a linecut</a>.</li>
 </ul>
 <h2 id="install-the-source-package">Install the source package</h2>
-<p>Download the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip">complete ZIP</a> and extract it. In Igor, choose <strong>Help → Show Igor Pro User Files</strong>. Copy the complete <code>src</code> directory into <code>User Procedures</code> and rename the copy <code>rqScope</code>. Keep <code>KP_NewColorTables.itx</code> next to the procedure files.</p>
+<p>Download the <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope-9.04.42.zip">complete ZIP</a> and extract it. In Igor, choose <strong>Help → Show Igor Pro User Files</strong>. Copy the complete <code>src</code> directory into <code>User Procedures</code> and rename the copy <code>rqScope</code>. Keep <code>KP_NewColorTables.itx</code> next to the procedure files.</p>
 <p>Open a blank experiment. Under <strong>Windows → Procedure Windows → Procedure Window</strong>, add this line at the left margin and click <strong>Compile</strong>.</p>
 <pre class="igorpro"><code>#include &quot;Load_rqScope&quot;</code></pre>
 <p>Choose <strong>rqScope → Open rqScope</strong> or enter <code>rqScope()</code>. Check for version <strong>9.04.42</strong> under <strong>About rqScope…</strong>. If Igor reports a missing <code>Resize Controls</code>, <code>Peak AutoFind</code> or <code>Global Fit 2</code> procedure, check the WaveMetrics procedure libraries.</p>
 <p>For an upgrade, back up the previous installation outside Igor’s procedure search path. Keep only one copy of the source there. An older Kong Panel script can still call <code>Kong_Igor_panel()</code> through <code>Load_KongPanel</code> or <code>KongPanel</code>.</p>
 <h2 id="use-the-manual-offline">Use the manual offline</h2>
-<p>Extract the complete ZIP and open its top-level <code>index.html</code>. Keep the <code>docs</code> directory intact. Search, the panel map, formulas and cross-references work locally. Downloads and links to source lines on GitHub require internet access. For local source inspection, use the filename and line number printed with each procedure.</p>
+<p>Extract the complete ZIP and open its top-level <code>index.html</code>. Keep the <code>docs</code> directory intact. You can search the panel guide, function book and update log offline. Open the online manual for the interactive panel map. Some equations and GitHub links require an internet connection.</p>
 <h2 id="citing-rqscope">Citing rqScope</h2>
 <p>Kong, Lingyuan (2026). <em>rqScope</em> (version 9.04.42) [Computer software]. <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42">GitHub release</a>.</p>
-<p>Record the version you used. The <a href="https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web">web manual build</a> changes the Documentation shortcut and manual. Its analysis routines match 9.04.42. See the <a href="https://github.com/LKong92/rqScope/blob/main/CITATION.cff">citation file</a>, <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/SHA256SUMS.txt">checksums</a> and <a href="https://github.com/LKong92/rqScope#credits">credits</a>.</p>
+<p>Record the version you used. See the <a href="https://github.com/LKong92/rqScope/blob/main/CITATION.cff">citation file</a>, <a href="https://github.com/LKong92/rqScope/releases/download/v9.04.42/SHA256SUMS.txt">checksums</a> and <a href="https://github.com/LKong92/rqScope#credits">credits</a>.</p>
 
 <div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
 <footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>

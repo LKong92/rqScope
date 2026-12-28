@@ -8,12 +8,12 @@ Work on the Igor procedures began in April 2016. The control panel took the name
 
 ## 2026 · rqScope
 
-### 9.04.42-web · Manual build · 28 Dec 2026 · Direct access to the web manual
+### 9.04.42 · Documentation · 28 Dec 2026 · Direct access to the web manual
 
-- In the [9.04.42 ZIP and PXP](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) and the web manual build, **About rqScope → Documentation** opens the [online manual](https://lkong92.github.io/rqScope/) directly. Earlier downloads and the source snapshot at the original tag still open the GitHub docs folder.
-- The refreshed 9.04.42 downloads include the full update log. In the PXP, run `DoWindow/F rqScopeUpdateLog` in the Igor command line to read it offline. In the ZIP, open `docs/CHANGELOG.html` or `docs/rqScope-update-log.rtf`.
-- The [web manual package](https://github.com/LKong92/rqScope/releases/tag/v9.04.42-web) includes an offline copy of the manual. The [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) connects controls to their procedures. Search covers workflows, instrument guides, the panel guide and the function book.
-- The analysis routines are identical in both packages.
+- In the [9.04.42 ZIP and PXP](https://github.com/LKong92/rqScope/releases/tag/v9.04.42), **About rqScope → Documentation** opens the [online manual](https://lkong92.github.io/rqScope/) directly. Earlier downloads and the source snapshot at the original tag still open the GitHub docs folder.
+- The 9.04.42 downloads include the full update log. In the PXP, run `DoWindow/F rqScopeUpdateLog` in the Igor command line to read it offline. In the ZIP, open `docs/CHANGELOG.html` or `docs/rqScope-update-log.rtf`.
+- The [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) connects controls to their procedures. Search covers workflows, instrument guides, the panel guide and the function book.
+- The version number, citation and analysis routines are unchanged.
 
 <details>
 <summary>File changed (1)</summary>
@@ -30,7 +30,7 @@ Work on the Igor procedures began in April 2016. The control panel took the name
 - Each plot reports its effective angle and scale factor. **Gain** is the mean of the two factors, applied once to each amplitude map.
 - Editing W or either Q vector in **C4 Lckin/Ftd** refreshes the linked calibration. **Offset (°)** rotates both sampling directions while preserving the selected vectors and periods. The standalone **Cr** window accepts a QA angle.
 
-[Original release](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) · [Workflow guide](WORKFLOWS.md) · [Validation](VALIDATION.md)
+[Release files](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) · [Workflow guide](WORKFLOWS.md) · [Validation](VALIDATION.md)
 
 <details>
 <summary>Files changed (6)</summary>
@@ -1197,4 +1197,4 @@ The May 2024 entries for 9.03.01 through 9.03.04 use the year in the entry headi
 
 The 2026 entries draw on the dated Kong Panel notes, the archived changelog, the preview notes and 44 commits from the earlier repository. The log groups related documentation commits by day and lists the color table fix under its merge date. The file lists identify Igor procedures and tests changed in those commits.
 
-The original 9.04.42 package and the web manual build share the analysis code dated 27 December 2026. The research preview and review build were development versions.
+The documentation update on 28 December 2026 kept the analysis code from 27 December unchanged. The research preview and review build were development versions.

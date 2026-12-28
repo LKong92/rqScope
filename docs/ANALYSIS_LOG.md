@@ -26,7 +26,7 @@ The suggested command uses only the original `args` fields. [Check the suggestio
 
 ## Check a layer mean
 
-To see the difference between requested coordinates and sampled layers, use a fresh copy of the [template](../templates/rqScope_Template_20261227_v90442.pxp). Enter each line in Igor. The example creates a small test cube and a result wave.
+To see the difference between requested coordinates and sampled layers, use a fresh copy of the [template](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp). Enter each line in Igor. The example creates a small test cube and a result wave.
 
 ```igorpro
 Make/D/N=(4,3,5) logCube=2*r+10*p+100*q

@@ -6,7 +6,7 @@ rqScope brings scanning tunneling microscopy and spectroscopy into one Igor Pro 
 
 Developed by [Lingyuan Kong](https://www.westlake.edu.cn/faculty/lingyuan-kong.html) · **Version 9.04.42** · 27 December 2026 · [MIT license](LICENSE)
 
-[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [**Download the PXP template**](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp) · [**Download the complete package**](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip) · [Citation](#citing-rqscope) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
+[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [**Download the PXP template**](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp) · [**Download the complete package**](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope-9.04.42.zip) · [Citation](#citing-rqscope) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
 
 [![rqScope main panel in Igor Pro, with six columns for Workspace, Spectroscopy, Matrices, Fourier analysis, Imaging and plots, and Models](docs/assets/rqscope_main.png)](https://lkong92.github.io/rqScope/explorer.html)
 
@@ -29,13 +29,13 @@ Use [Igor Pro 9.04](https://www.wavemetrics.com/support/versions) from WaveMetri
 
 ### Open a self-contained experiment
 
-1. Download the [packed Igor experiment](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope_Template_20261227_v90442.pxp). Keep the original as a blank template.
+1. Download the [packed Igor experiment](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp). Keep the original as a blank template.
 2. Copy it into your project folder, rename the copy and open it in Igor Pro. The experiment contains the procedures and color tables.
 3. Choose **rqScope → Open rqScope** to bring the panel back at any time. Choose **rqScope → About rqScope… → Documentation** to open the [online manual](https://lkong92.github.io/rqScope/).
 
 ### Install the source package
 
-For a shared installation, extract the [complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42-web/rqScope-9.04.42-web.zip). Choose **Help → Show Igor Pro User Files** and copy the entire [src](src/) folder into `User Procedures`. Name the copy `rqScope` and keep `KP_NewColorTables.itx` beside the procedure files.
+For a shared installation, extract the [complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope-9.04.42.zip). Choose **Help → Show Igor Pro User Files** and copy the entire [src](src/) folder into `User Procedures`. Name the copy `rqScope` and keep `KP_NewColorTables.itx` beside the procedure files.
 
 In a blank experiment, choose **Windows → Procedure Windows → Procedure Window**. Add this line at the left margin and click **Compile**.
 

@@ -4,7 +4,7 @@ For a quick check, load [test_color_limits.itx](../scripts/test_color_limits.itx
 
 ## Panel and viewers
 
-Open a fresh copy of the [template](../templates/rqScope_Template_20261227_v90442.pxp) in Igor Pro 9.04. See the [workflow guide](WORKFLOWS.md) for the controls and their conventions.
+Open a fresh copy of the [template](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp) in Igor Pro 9.04. See the [workflow guide](WORKFLOWS.md) for the controls and their conventions.
 
 1. Open the main panel and check its position, dimensions, version, separator and “Developed by Lingyuan Kong” footer. Inspect all five tabs and the single-line **3D to 2Ds (Grid Map)** button. The panel contains 431 controls and 420 callback bindings. With an internet connection, choose **rqScope → About rqScope... → Documentation** and check that the [web manual](https://lkong92.github.io/rqScope/) opens in the browser.
 2. Run **C4 Lckin/Ftd → Correct Amp** on a periodic test image with fixed W and Q vectors. Start at zero offset. Check the two factors and their mean, then confirm that the gain is applied once to each amplitude map. Check that all four displayed distributions use the same 80 bins, sum to 100% individually and share axis ranges.
@@ -17,7 +17,7 @@ Run `python3 -B scripts/check_conventions.py` for a separate check of the gain f
 
 ### Recorded checks for 9.04.42 in Igor Pro 9.04
 
-The following measurements come from the original 9.04.42 validation run, before the Documentation link was updated. Opening the template directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. Use the [template checksum](../templates/SHA256SUMS.txt) to verify the file distributed with this manual.
+The following measurements come from the original 9.04.42 validation run, before the Documentation link was updated. Opening the template directly and reopening the panel from the menu both gave a 1,104 × 830 panel with 431 controls and 420 callback bindings. Use the [template checksum](https://github.com/LKong92/rqScope/releases/download/v9.04.42/SHA256SUMS.txt) to verify the file distributed with this manual.
 
 **C4 Correct Amp.** Twelve comparisons against 9.04.41 used the same synthetic image and matched sampling angles, periods and lock-in settings in each pair. Cases included changes to W, QA and QB, a shared offset, manual angles and live refreshes. Both plots used the same 80 bins and identical horizontal and vertical limits. The linked calibration also refreshed with Lawler–Fujita correction enabled.
 

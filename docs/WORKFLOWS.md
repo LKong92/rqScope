@@ -1,6 +1,6 @@
 # rqScope analysis workflows
 
-This guide follows an STM/STS measurement from the instrument file to a spectrum, map or Fourier analysis in rqScope 9.04.42. For a first run, open a copy of the [experiment template](../templates/rqScope_Template_20261227_v90442.pxp) and try the [five-layer example](#a-five-layer-example) without loading any data. See the [README](../README.md) for installation and the [panel guide](PANEL_GUIDE.md) for individual controls.
+This guide follows an STM/STS measurement from the instrument file to a spectrum, map or Fourier analysis in rqScope 9.04.42. For a first run, open a copy of the [experiment template](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp) and try the [five-layer example](#a-five-layer-example) without loading any data. See the [README](../README.md) for installation and the [panel guide](PANEL_GUIDE.md) for individual controls.
 
 | I want to… | Start here | Check before interpreting the result |
 |---|---|---|
