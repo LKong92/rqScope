@@ -1,5 +1,5 @@
 IGOR
-X Print "Run once in a disposable 9.04.42 template with P(E) closed."
+X Print "Run once in a disposable 9.04.43 template with P(E) closed."
 X SetDataFolder root:
 X ButtonProc_CalculateP0Ec("SMap0")
 X Variable/G rqPEFailures=0

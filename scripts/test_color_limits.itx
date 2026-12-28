@@ -1,5 +1,5 @@
 IGOR
-X Print "Run once in a disposable 9.04.42 template with the main panel open."
+X Print "Run once in a disposable 9.04.43 template with the main panel open."
 X SetDataFolder root:
 X Variable/G rqRangeFailed=0
 X Make/O/D/N=(128,128) rqRangeTest=gnoise(1)

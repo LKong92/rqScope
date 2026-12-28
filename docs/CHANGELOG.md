@@ -1,6 +1,6 @@
 # rqScope update log
 
-[Search the update log](https://lkong92.github.io/rqScope/CHANGELOG.html) · [Download the edited RTF](https://lkong92.github.io/rqScope/rqScope-update-log.rtf) · [Online manual](https://lkong92.github.io/rqScope/) · [Release files](https://github.com/LKong92/rqScope/releases/tag/v9.04.42)
+[Search the update log](CHANGELOG.html) · [RTF copy](rqScope-update-log.rtf) · [Online manual](https://lkong92.github.io/rqScope/) · [Release files](https://github.com/LKong92/rqScope/releases/tag/v9.04.43)
 
 Work on the Igor procedures began in April 2016. The control panel took the name Kong Panel in November 2023 and became rqScope in December 2026.
 
@@ -8,9 +8,23 @@ Work on the Igor procedures began in April 2016. The control panel took the name
 
 ## 2026 · rqScope
 
+### 9.04.43 · Maintenance · 28 Dec 2026 · One manual for both ZIP downloads
+
+- [Complete ZIP](https://github.com/LKong92/rqScope/releases/tag/v9.04.43) uses the same archive as **Source code (zip)**. Both contain the same procedures, tests, PXP template and manual.
+- Extract either ZIP and open `index.html` to search the manual offline. Select a control on the interactive panel map to open its entry in the panel guide or the function book.
+- The standalone PXP matches the copy in `templates/`. Run `DoWindow/F rqScopeUpdateLog` in Igor to read the same 217 entries as in the HTML, Markdown and RTF logs.
+- The analysis routines are unchanged. The [9.04.42 release](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) remains available at the original citation link.
+
+<details>
+<summary>Files changed (4)</summary>
+
+`Kong_Igor_panel.ipf` · `Load_rqScope.ipf` · `scripts/test_color_limits.itx` · `scripts/test_junction.itx`
+
+</details>
+
 ### 9.04.42 · Documentation · 28 Dec 2026 · Direct access to the web manual
 
-- In the [9.04.42 ZIP and PXP](https://github.com/LKong92/rqScope/releases/tag/v9.04.42), **About rqScope → Documentation** opens the [online manual](https://lkong92.github.io/rqScope/) directly. Earlier downloads and the source snapshot at the original tag still open the GitHub docs folder.
+- The updated [9.04.42 ZIP and PXP](https://github.com/LKong92/rqScope/releases/tag/v9.04.42) opened the [online manual](https://lkong92.github.io/rqScope/) directly from **About rqScope → Documentation**. The source archives later received the same PXP. Copies saved before the update may still open the GitHub docs folder.
 - The 9.04.42 downloads include the full update log. In the PXP, run `DoWindow/F rqScopeUpdateLog` in the Igor command line to read it offline. In the ZIP, open `docs/CHANGELOG.html` or `docs/rqScope-update-log.rtf`.
 - The [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) connects controls to their procedures. Search covers workflows, instrument guides, the panel guide and the function book.
 - The version number, citation and analysis routines are unchanged.

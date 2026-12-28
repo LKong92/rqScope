@@ -1,6 +1,30 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
+  // Keep the release URLs on Pages. In the extracted manual, use the files beside docs/.
+  const local = location.protocol === 'file:';
+  const repo = 'https://github.com/LKong92/rqScope/';
+  const release = repo + 'releases/download/v9.04.43/';
+  const source = repo + 'blob/v9.04.43/';
+  function destination(url) {
+    if (!local) return url;
+    if (url.startsWith(release)) {
+      const file = url.slice(release.length);
+      if (file.endsWith('.pxp') || file === 'SHA256SUMS.txt') return '../templates/' + file;
+    }
+    if (url.startsWith(source)) return '../' + url.slice(source.length).split('#')[0];
+    if (url === repo + 'tree/v9.04.43/scripts/') return '../scripts/';
+    if (url === repo + 'tree/v9.04.43#credits') return '../README.md';
+    return url;
+  }
+  if (local) {
+    for (const a of document.querySelectorAll('a[href^="https://github.com/LKong92/rqScope/"]')) {
+      const url = a.href;
+      const href = destination(url);
+      if (href !== url) a.setAttribute('href', href);
+      if (href === '../templates/SHA256SUMS.txt' && a.textContent.includes('SHA-256')) a.textContent = 'PXP checksum';
+    }
+  }
   const more = $('#more'), menu = $('#nav-open'), jump = $('#jump'), input = $('#lookup');
   const open = (el, yes) => el && el.setAttribute('aria-expanded', yes ? 'true' : 'false');
   for (const btn of [menu, jump]) if (btn) btn.onclick = () => {
@@ -68,7 +92,7 @@
     let i=0;
     for(const [,it] of ranked.slice(0,limit)){
       const a=document.createElement('a'), kind=document.createElement('small'), label=document.createElement('strong'), desc=document.createElement('span');
-      a.href=it.u;a.id='match-'+i++;a.setAttribute('role','option');a.setAttribute('aria-selected','false');a.tabIndex=-1;
+      a.href=destination(it.u);a.id='match-'+i++;a.setAttribute('role','option');a.setAttribute('aria-selected','false');a.tabIndex=-1;
       kind.textContent=it.k;label.textContent=it.t;desc.textContent=it.s;
       a.append(kind,label,desc);a.addEventListener('click',()=>{close();input.blur()});matches.append(a);
     }

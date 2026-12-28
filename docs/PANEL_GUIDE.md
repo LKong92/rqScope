@@ -1,6 +1,6 @@
 # rqScope Guide
 
-rqScope 9.04.42 · 2026-12-27 · Developed by Lingyuan Kong
+rqScope 9.04.43 · 2026-12-28 · Developed by Lingyuan Kong
 
 For new installations, include `Load_rqScope` and run `rqScope()`. Existing projects can keep `Load_KongPanel`, `KongPanel` and `Kong_Igor_panel()`. See [Upgrading from Kong Panel](../README.md#install-the-source-package).
 
@@ -10,7 +10,7 @@ Use the [interactive panel map](https://lkong92.github.io/rqScope/explorer.html)
 
 ![rqScope main interface](assets/rqscope_main.png)
 
-rqScope 9.04.42 opens on the right. The panel measures 1,104 × 830 logical points including the footer.
+rqScope 9.04.43 opens on the right. The panel measures 1,104 × 830 logical points including the footer.
 
 - [**Workspace → Utilities**](#utilities) · Jump Cal is the pink button above CtG and LtE. It opens stepmove for signed X and Y distances in nm.
 - [**Workspace → Smart Displayer**](#smart-displayer) · Choose Launch Linecut in the 3D viewer to see the path beside the extracted spectra. Choose FreeHand, draw with A and click Go. Multi-map compares g, I, T, Z, signed R, ρ and L with their FFTs at the bias set in the viewer.

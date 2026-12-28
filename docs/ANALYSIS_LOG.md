@@ -1,4 +1,4 @@
-# Analysis Log in rqScope 9.04.42
+# Analysis Log in rqScope 9.04.43
 
 Choose **rqScope → Analysis Log…** or enter `RQL_Open()` in Igor. The log opens in a separate window. You can work with the window closed, open it after a calculation and click **Refresh** to see the latest entries. Save the packed experiment (PXP) to keep the records and the selected level.
 
@@ -26,7 +26,7 @@ The suggested command uses only the original `args` fields. [Check the suggestio
 
 ## Check a layer mean
 
-To see the difference between requested coordinates and sampled layers, use a fresh copy of the [template](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp). Enter each line in Igor. The example creates a small test cube and a result wave.
+To see the difference between requested coordinates and sampled layers, use a fresh copy of the [template](https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope_Template_20261228_v90443.pxp). Enter each line in Igor. The example creates a small test cube and a result wave.
 
 ```igorpro
 Make/D/N=(4,3,5) logCube=2*r+10*p+100*q

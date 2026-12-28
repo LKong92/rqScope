@@ -1,6 +1,6 @@
 # rqScope Function Index
 
-rqScope 9.04.42 · 2026-12-27 · Developed by Lingyuan Kong
+rqScope 9.04.43 · 2026-12-28 · Developed by Lingyuan Kong
 
 Browse the procedure library by workflow or search by command name. [Upgrading from Kong Panel](../README.md#install-the-source-package) lists the original entry points.
 

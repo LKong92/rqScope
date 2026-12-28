@@ -56,7 +56,7 @@ Function RQS_About()
 //	DrawText 22,99,"Version 9.04.39    /    2026-12-27"
 //	DrawText 22,99,"Version 9.04.40    /    2026-12-27"
 //	DrawText 22,99,"Version 9.04.41    /    2026-12-27"
-	DrawText 22,99,"Version 9.04.42    /    2026-12-27"
+	DrawText 22,99,"Version 9.04.43    /    2026-12-28"
 	SetDrawEnv fname= "Helvetica",fsize= 14,fstyle= 1,textrgb= (5911,12079,17990),textrot= 0
 	DrawText 22,132,"Developed by Lingyuan Kong"
 	SetDrawEnv fname= "Helvetica",fsize= 12,fstyle= 0,textrgb= (4369,26728,24415),textrot= 0
@@ -83,7 +83,7 @@ Function RQS_AboutAction(ctrlName) : ButtonControl
 //			DoAlert 0, "Kong, Lingyuan (2026). rqScope, version 9.04.39 [Computer software].\rhttps://github.com/LKong92/rqScope\r\rCite the version used in your analysis."
 //			DoAlert 0, "Kong, Lingyuan (2026). rqScope, version 9.04.40 [Computer software].\rhttps://github.com/LKong92/rqScope\r\rCite the version used in your analysis."
 //			DoAlert 0, "Kong, Lingyuan (2026). rqScope, version 9.04.41 [Computer software].\rhttps://github.com/LKong92/rqScope\r\rCite the version used in your analysis."
-			DoAlert 0, "Kong, Lingyuan (2026). rqScope, version 9.04.42 [Computer software].\rhttps://github.com/LKong92/rqScope\r\rCite the version used in your analysis."
+			DoAlert 0, "Kong, Lingyuan (2026). rqScope, version 9.04.43 [Computer software].\rhttps://github.com/LKong92/rqScope/releases/tag/v9.04.43\r\rCite the version used in your analysis."
 			break
 		case "rqsCredit":
 			DoAlert 0, "Developed by Lingyuan Kong.\r\rEarlier template: Pierre Richard and Hong Ding.\rCurvature analysis: Peng Zhang.\rEarlier Nanonis routines: Yuhki Kohsaka.\rMATRIX format reference: access2theMatrix.\rPackaging assistance: Codex.\r\rSee the README for sources and acknowledgements."

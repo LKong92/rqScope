@@ -4,9 +4,9 @@
 
 rqScope brings scanning tunneling microscopy and spectroscopy into one Igor Pro experiment. Open a spectroscopic grid, move a cursor across a map to inspect local spectra, then follow a scattering peak through the Fourier maps of the same grid. The maps, spectra and fitted results remain available as Igor waves for plotting and further calculations.
 
-Developed by [Lingyuan Kong](https://www.westlake.edu.cn/faculty/lingyuan-kong.html) · **Version 9.04.42** · 27 December 2026 · [MIT license](LICENSE)
+Developed by [Lingyuan Kong](https://www.westlake.edu.cn/faculty/lingyuan-kong.html) · **Version 9.04.43** · 28 December 2026 · [MIT license](LICENSE)
 
-[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [**Download the PXP template**](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp) · [**Download the complete package**](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope-9.04.42.zip) · [Citation](#citing-rqscope) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
+[**Online manual**](https://lkong92.github.io/rqScope/) · [**Interactive panel map**](https://lkong92.github.io/rqScope/explorer.html) · [**Download the PXP template**](https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope_Template_20261228_v90443.pxp) · [**Download the complete package**](https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope-9.04.43.zip) · [Citation](#citing-rqscope) · [Update log](https://lkong92.github.io/rqScope/CHANGELOG.html)
 
 [![rqScope main panel in Igor Pro, with six columns for Workspace, Spectroscopy, Matrices, Fourier analysis, Imaging and plots, and Models](docs/assets/rqscope_main.png)](https://lkong92.github.io/rqScope/explorer.html)
 
@@ -29,13 +29,13 @@ Use [Igor Pro 9.04](https://www.wavemetrics.com/support/versions) from WaveMetri
 
 ### Open a self-contained experiment
 
-1. Download the [packed Igor experiment](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope_Template_20261227_v90442.pxp). Keep the original as a blank template.
+1. Download the [packed Igor experiment](https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope_Template_20261228_v90443.pxp). Keep the original as a blank template.
 2. Copy it into your project folder, rename the copy and open it in Igor Pro. The experiment contains the procedures and color tables.
 3. Choose **rqScope → Open rqScope** to bring the panel back at any time. Choose **rqScope → About rqScope… → Documentation** to open the [online manual](https://lkong92.github.io/rqScope/).
 
 ### Install the source package
 
-For a shared installation, extract the [complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.42/rqScope-9.04.42.zip). Choose **Help → Show Igor Pro User Files** and copy the entire [src](src/) folder into `User Procedures`. Name the copy `rqScope` and keep `KP_NewColorTables.itx` beside the procedure files.
+For a shared installation, extract the [complete package](https://github.com/LKong92/rqScope/releases/download/v9.04.43/rqScope-9.04.43.zip). Choose **Help → Show Igor Pro User Files** and copy the entire [src](src/) folder into `User Procedures`. Name the copy `rqScope` and keep `KP_NewColorTables.itx` beside the procedure files.
 
 In a blank experiment, choose **Windows → Procedure Windows → Procedure Window**. Add this line at the left margin and click **Compile**.
 
@@ -61,19 +61,21 @@ To try rqScope without a measurement file, [create a small test cube and check a
 
 [Open the online manual](https://lkong92.github.io/rqScope/) and search by a button label, task or Igor procedure. Use the [interactive panel map](https://lkong92.github.io/rqScope/explorer.html) to select a control, follow a [workflow](https://lkong92.github.io/rqScope/WORKFLOWS.html) or look up a signature in the [function book](https://lkong92.github.io/rqScope/FUNCTION_BOOK.html).
 
-For offline use, extract the complete ZIP and open `index.html` in a browser. See [validation notes](https://lkong92.github.io/rqScope/VALIDATION.html) for the checks supplied with this release.
+For offline use, extract **Complete ZIP** or **Source code (zip)** from the [9.04.43 release](https://github.com/LKong92/rqScope/releases/tag/v9.04.43) and open `index.html`. Both archives contain the same files. Keep the folders together to search the manual, select a control on the [panel map](docs/explorer.html) and follow its links to the [function book](docs/FUNCTION_BOOK.html). The experiment is in `templates/`. Verify it with [SHA-256](templates/SHA256SUMS.txt).
+
+Read the [update log](docs/CHANGELOG.html) or its [RTF copy](docs/rqScope-update-log.rtf). In the packed experiment, run `DoWindow/F rqScopeUpdateLog` in the Igor command line to read the same history. The [validation notes](docs/VALIDATION.md) describe the included checks.
 
 ## Citing rqScope
 
-> Kong, Lingyuan (2026). *rqScope* (version 9.04.42) [Computer software]. [GitHub](https://github.com/LKong92/rqScope/releases/tag/v9.04.42).
+> Kong, Lingyuan (2026). *rqScope* (version 9.04.43) [Computer software]. [GitHub](https://github.com/LKong92/rqScope/releases/tag/v9.04.43).
 
-Use the version you ran. [CITATION.cff](CITATION.cff) provides the software metadata.
+Cite the version you used for the analysis. [CITATION.cff](CITATION.cff) provides the metadata for this release. To reproduce work citing **9.04.42**, download [the archived 9.04.42 release](https://github.com/LKong92/rqScope/releases/tag/v9.04.42).
 
 Several imaging, Fourier analysis and spectroscopic mapping routines grew out of the work reported in [Kong et al., *Nature* **640**, 55–61 (2025)](https://doi.org/10.1038/s41586-025-08703-x). The experimental data accompany that article. Please cite the article when using those data.
 
 ## Credits
 
-Lingyuan Kong began developing rqScope in 2016 under the name **Kong Panel**. The [WaveMetrics author page](https://www.wavemetrics.com/user/lykong) lists related display and simulation tools.
+Lingyuan Kong began developing the Igor procedures in 2016. The control panel took the name **Kong Panel** in 2023 and became **rqScope** in 2026. The [WaveMetrics author page](https://www.wavemetrics.com/user/lykong) lists related display and simulation tools.
 
 - Pierre Richard and Hong Ding wrote the early Igor template on which parts of the package are based.
 - The Nanonis reader draws on the loading conventions of Yuhki Kohsaka’s [Kohsaka Macro](http://www2.riken.jp/lab/magmatlab/kohsaka/km/cmdlist.html). The signal enhancement tools draw on Peng Zhang’s [curvature analysis](https://github.com/zhangpengphi/curvature).

@@ -125,7 +125,7 @@ Window Kong_Igor_panel() : Panel
 	SetDrawEnv fname= "Helvetica",fsize= 13,fstyle= 0,textrgb= (44461,51400,54741)
 	DrawText 147,29,"Igor Pro"
 	SetDrawEnv fname= "Helvetica",fsize= 13,fstyle= 1,textrgb= (56797,60652,62451)
-	DrawText 1026,29,"v9.04.42"
+	DrawText 1026,29,"v9.04.43"
 	SetDrawEnv linethick= 0,linefgc= (49858,53970,56283),fillfgc= (49858,53970,56283),fillbgc= (49858,53970,56283)
 	DrawRect 8,808,1096,809
 	SetDrawEnv fname= "Helvetica",fsize= 11,fstyle= 0,textrgb= (17476,24415,28784)
@@ -2408,7 +2408,7 @@ Function/S RQS_PanelBuild()
 //	return "9.04.39"
 //	return "9.04.40"
 //	return "9.04.41"
-	return "9.04.42"
+	return "9.04.43"
 End
 
 // The November template saved a second panel under this macro name.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Startup settings and constants · rqScope</title>
-<meta name="description" content="Startup settings and constants for rqScope 9.04.42 in Igor Pro.">
+<meta name="description" content="Startup settings and constants for rqScope 9.04.43 in Igor Pro.">
 <link rel="canonical" href="https://lkong92.github.io/rqScope/STARTUP_STATE.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/manual.css">
@@ -22,12 +22,12 @@
 <aside class="side"><div class="sidebox"><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="lookup" aria-label="Search the manual" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" placeholder="Search tools, workflows and functions"><kbd>/</kbd><div class="hits" hidden><div class="feedback" role="status"></div><div role="listbox" id="matches" aria-label="Search results"></div></div></div><button id="jump" type="button" aria-expanded="false" aria-controls="chapters">On this page <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <div id="chapters"><div class="side-title">On this page</div><nav aria-label="Contents"><a href="#startup-entry-point" class="major">Startup entry point</a><a href="#physical-constants" class="major">Physical Constants</a><a href="#template-numeric-globals" class="major">Template Numeric Globals</a><a href="#template-string-globals" class="major">Template String Globals</a><a href="#validation-commands" class="major">Validation Commands</a></nav>
 <div class="side-title">Browse the manual</div><nav aria-label="Related"><a href="start.html">Get started</a><a href="explorer.html">Panel map</a><a href="WORKFLOWS.html">Analysis workflows</a><a href="PANEL_GUIDE.html">Panel guide</a><a href="FUNCTION_BOOK.html">Function book</a><a href="ANALYSIS_LOG.html">Analysis Log</a><a href="VALIDATION.html">Validation</a></nav></div></div></aside>
-<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.42 </div><h1>Startup settings and constants</h1>
+<article class="prose"><div class="crumb"><a href="index.html">Manual</a> <span>/</span> 9.04.43 </div><h1>Startup settings and constants</h1>
 <p>The initial σ in <strong>Matrix color scale</strong> is 3. This page lists the values rqScope sets when it creates the main panel and explains which settings carry over from an existing experiment.</p>
 <h2 id="startup-entry-point">Startup entry point</h2>
 <p>For a source installation, add <code>#include "Load_rqScope"</code> to the procedure window, compile and run <code>rqScope()</code>. If the panel is already open, the command brings it to the front. When creating the panel, <code>Kong_Igor_panel()</code> first calls <code>KP_EnsureNewColorTables()</code>, then <code>KP_EnsureStartupGlobals()</code>.</p>
-<p><code>KP_EnsureNewColorTables()</code> checks for 47 named color-table waves in <code>root:Packages:NewColortable</code>. It keeps existing tables and loads missing ones from <code>KP_NewColorTables.itx</code>. Keep that file beside <a href="https://github.com/LKong92/rqScope/blob/main/src/KP_ColorTables.ipf">KP_ColorTables.ipf</a>.</p>
-<p><code>KP_EnsureStartupGlobals()</code> calls two routines in <a href="https://github.com/LKong92/rqScope/blob/main/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a>.</p>
+<p><code>KP_EnsureNewColorTables()</code> checks for 47 named color-table waves in <code>root:Packages:NewColortable</code>. It keeps existing tables and loads missing ones from <code>KP_NewColorTables.itx</code>. Keep that file beside <a href="https://github.com/LKong92/rqScope/blob/v9.04.43/src/KP_ColorTables.ipf">KP_ColorTables.ipf</a>.</p>
+<p><code>KP_EnsureStartupGlobals()</code> calls two routines in <a href="https://github.com/LKong92/rqScope/blob/v9.04.43/src/KP_GlobalState.ipf">KP_GlobalState.ipf</a>.</p>
 <ul>
 <li><code>KP_EnsurePhysicalConstants()</code> assigns the listed physical constants each time it runs.</li>
 <li><code>KP_EnsureTemplateRootGlobals()</code> creates missing graph, color, and popup settings while preserving existing values of those settings.</li>
@@ -284,5 +284,5 @@ print topgraphcolor, S_info
 <p>Repeat the checks in a separate blank experiment using <code>Load_KongPanel</code> or <code>KongPanel</code> and the original <code>Kong_Igor_panel()</code> command to check the legacy entry point.</p>
 
 <div class="tail"><a href="#main">Back to top</a> <a href="index.html">Manual home</a></div></article></main>
-<footer><div class="span"><span>rqScope 9.04.42 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
-<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/main/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>
+<footer><div class="span"><span>rqScope 9.04.43 · Developed by <a href="https://www.westlake.edu.cn/faculty/lingyuan-kong.html">Lingyuan Kong</a></span>
+<nav aria-label="Footer"><a href="start.html#citing-rqscope">Cite rqScope</a><a href="CHANGELOG.html">Update log</a><a href="https://github.com/LKong92/rqScope/blob/v9.04.43/LICENSE">MIT license</a><a href="https://github.com/LKong92/rqScope/issues">Report an issue <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></div></footer></body></html>
