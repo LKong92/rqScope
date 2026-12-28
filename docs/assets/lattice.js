@@ -42,7 +42,7 @@
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){
       const i=y*n+x,u=(x-h)*c+(y-h)*s,v=-(x-h)*s+(y-h)*c;
       const f=Math.cos(w*u)+Math.cos(w*v);
-      wav[i]=Math.exp(.86*(f-2))+.055*Math.cos(w*u/3.9+.8)*Math.sin(w*v/4.7);
+      wav[i]=Math.exp(.86*(f-2));
       avg+=wav[i];
     }
     avg/=n*n;
