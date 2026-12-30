@@ -286,23 +286,100 @@
 [906,803,48,16,"Map60cpr8","*(Slab)","Models","Chiral Majorana mode","ButtonProc_Solveedgestate_QHZc","chiral-majorana-mode-map60cpr8-1802","buttonproc-solveedgestate-qhzc-models-ipf-8736","Solve the Qi–Hughes–Zhang slab model for edge states."],
 [956,803,52,16,"Map60cpr9","*(LDOS)","Models","Chiral Majorana mode","ButtonProc_QHZLDOSCall","chiral-majorana-mode-map60cpr9-1798","buttonproc-qhzldoscall-models-ipf-9195","Inspect the layer-resolved local density of states."],
 [1009,803,85,16,"Map60cpr0","*(A[k,ω,L])","Models","Chiral Majorana mode","ButtonProc_QHZslabcutc","chiral-majorana-mode-map60cpr0-1806","buttonproc-qhzslabcutc-models-ipf-9719","Calculate a layer-resolved slab spectral function."],
-[107,652,311,21,"tab_matrices","Lower-left tabs","Lower-left tabs","Tab selector","TabProc_main","tab-selector-tab-matrices-880","tabproc-main-pierre-s-template-ipf-2813","Switch between the five lower-left tabs in Igor. This map shows the tab labelled 2."],
-[195,684,69,17,"setvargrnum1","σ","Lower-left tabs","2 tab","SetVarProc_changeds","2-tab-setvargrnum1-1559","setvarproc-changeds-smartdisplay-ipf-663","Set the number of standard deviations used to determine the display range."],
-[269,684,230,17,"setvarsetciu","Color table number","Lower-left tabs","2 tab","SetVarProc_colormatmorevv","2-tab-setvarsetciu-1622","setvarproc-colormatmorevv-smartdisplay-ipf-1159","Choose a color table by number. The current palette name appears beside the input."],
-[140,703,229,20,"popupmatcolor","Color table","Lower-left tabs","2 tab","PopMenuProc_colormat","2-tab-popupmatcolor-1118","popmenuproc-colormat-pierre-s-template-ipf-13001","Choose a color table from the popup menu."],
-[375,703,89,20,"popupinvmatcolor","Normal inverse","Lower-left tabs","2 tab","PopMenuProc_colormatinv","2-tab-popupinvmatcolor-1121","popmenuproc-colormatinv-pierre-s-template-ipf-13025","Switch between normal and reversed color scales."],
-[22,705,60,17,"button74","Capture","Lower-left tabs","2 tab","ButtonProc_Capturename","2-tab-button74-1080","buttonproc-capturename-pierre-s-template-ipf-783","Read the image and its display limits from the front graph."],
-[140,725,242,20,"popuptest1","Palette","Lower-left tabs","2 tab","PopMenuProc_colormatmore2","2-tab-popuptest1-1569","popmenuproc-colormatmore2-smartdisplay-ipf-1132","Choose a palette from the alternative list of color tables."],
-[23,726,60,16,"buttoncg","Cap#G*","Lower-left tabs","2 tab","ButtonProc_Capturename_child","2-tab-buttoncg-2119","buttonproc-capturename-child-smartdisplay-ipf-5562","Capture the image from a child graph."],
-[93,726,37,16,"button96","FFT","Lower-left tabs","2 tab","ButtonProc_colorFFT","2-tab-button96-1556","buttonproc-colorfft-smartdisplay-ipf-695","Apply the Fourier image color settings."],
-[386,727,75,16,"b98","Cycle Color","Lower-left tabs","2 tab","ButtonProc_cyclecolorwavec","2-tab-b98-2106","buttonproc-cyclecolorwavec-smartdisplay-ipf-5195","Cycle through the color tables."],
-[458,749,20,14,"button_a_up","A","Lower-left tabs","2 tab","Button_image_auto_up","2-tab-button-a-up-1097","button-image-auto-up-pierre-s-template-ipf-12860","Set the upper color limit automatically."],
-[479,749,20,14,"button_0_up","0","Lower-left tabs","2 tab","Button_image_0_up","2-tab-button-0-up-1105","button-image-0-up-pierre-s-template-ipf-12945","Set the upper color limit to zero."],
-[22,751,431,24,"topimagetop","Upper limit","Lower-left tabs","2 tab","SliderProc_topmax","2-tab-topimagetop-1088","sliderproc-topmax-pierre-s-template-ipf-12808","Adjust the upper color limit while preserving the lower limit."],
-[458,772,39,16,"button_a_both","Auto","Lower-left tabs","2 tab","Button_image_auto_both","2-tab-button-a-both-1113","button-image-auto-both-pierre-s-template-ipf-12888","Set both color limits automatically."],
-[458,795,20,14,"button_a_down","A","Lower-left tabs","2 tab","Button_image_auto_down","2-tab-button-a-down-1101","button-image-auto-down-pierre-s-template-ipf-12917","Set the lower color limit automatically."],
-[479,795,20,14,"button_0_down","0","Lower-left tabs","2 tab","Button_image_0_down","2-tab-button-0-down-1109","button-image-0-down-pierre-s-template-ipf-12973","Set the lower color limit to zero."],
-[22,797,431,17,"topimagebot","Lower limit","Lower-left tabs","2 tab","SliderProc_topmin","2-tab-topimagebot-1093","sliderproc-topmin-pierre-s-template-ipf-12834","Adjust the lower color limit while preserving the upper limit."]
+[107.5,652,65,21,"tab-matrices","Matrices","Lower-left tabs","Tab selector","TabProc_main","matrices-tab","tabproc-main-pierre-s-template-ipf-2813","Smooth, rotate or resample a matrix, calculate derivatives and align spectra to a Fermi edge."],
+[172.5,652,59,21,"tab-traces","Traces","Lower-left tabs","Tab selector","TabProc_main","traces-tab","tabproc-main-pierre-s-template-ipf-2813","Work with individual curves. Normalize a wave, copy traces from a graph or subtract a background."],
+[231.5,652,61,21,"tab-pres-1","Pres. 1","Lower-left tabs","Tab selector","TabProc_main","pres-1-tab","tabproc-main-pierre-s-template-ipf-2813","Set axis labels, ticks and trace colors. Add a Fermi level marker or offset a group of curves."],
+[292.5,652,31,21,"tab-2","2","Lower-left tabs","Tab selector","TabProc_main","2-tab","tabproc-main-pierre-s-template-ipf-2813","Adjust the matrix color scale. Capture an image from the front graph, then select a palette or set the display limits."],
+[323.5,652,94,21,"tab-miscellaneous","Miscellaneous","Lower-left tabs","Tab selector","TabProc_main","miscellaneous-tab","tabproc-main-pierre-s-template-ipf-2813","Save and load waves, trace a dispersion, remove a background or recover values from a color image."],
+[17,680,139,16,"button93","Peng's Curvature","Lower-left tabs","Matrices tab","ButtonProc_curv_Zhang","matrices-tab-button93-1187","buttonproc-curv-zhang-pierre-s-template-ipf-14758","Open the curvature panel to analyze EDCs, MDCs or the full 2D matrix.","tab-matrices"],
+[159,681,62,16,"button36","Smooth","Lower-left tabs","Matrices tab","ButtonProc_smoothmat_k","matrices-tab-button36-842","buttonproc-smoothmat-k-pierre-s-template-ipf-837","Smooth a matrix vertically, horizontally or in both directions.","tab-matrices"],
+[225,681,55,16,"button53","Sm_BS","Lower-left tabs","Matrices tab","ButtonProc_SmoothMat_k23","matrices-tab-button53-1268","buttonproc-smoothmat-k23-pierre-s-template-ipf-8150","Smooth a matrix vertically and then horizontally using the same box width and pass count.","tab-matrices"],
+[287,681,53,16,"button8","Cb all","Lower-left tabs","Matrices tab","ButtonProc_combineall","matrices-tab-button8-765","buttonproc-combineall-pierre-s-template-ipf-1027","Average all spectra across the x axis and plot the resulting wave.","tab-matrices"],
+[363,681,85,16,"button4","Equiv. mat","Lower-left tabs","Matrices tab","ButtonProc_trans2equiv_mat","matrices-tab-button4-1031","buttonproc-trans2equiv-mat-pierre-s-template-ipf-867","Resample a matrix in place to match the grid of a reference matrix.","tab-matrices"],
+[472,681,28,16,"buttonhelptools1","?","Lower-left tabs","Matrices tab","Button_Help_tab_matrices","matrices-tab-buttonhelptools1-1016","button-help-tab-matrices-pierre-s-template-ipf-10713","Open the Matrices help window in Igor.","tab-matrices"],
+[17,703,115,16,"button21","2nd derivative","Lower-left tabs","Matrices tab","ButtonProc_derivmat","matrices-tab-button21-794","buttonproc-derivmat-pierre-s-template-ipf-1046","Smooth the matrix and calculate vertical, horizontal or mixed second derivatives.","tab-matrices"],
+[139,704,74,16,"button2001","0 to NaN","Lower-left tabs","Matrices tab","ButtonProc_zeronan","matrices-tab-button2001-833","buttonproc-zeronan-pierre-s-template-ipf-1082","Replace zero values in the matrix with NaN.","tab-matrices"],
+[229,704,79,16,"button7","Cb krange","Lower-left tabs","Matrices tab","ButtonProc_comb_krange","matrices-tab-button7-762","buttonproc-comb-krange-pierre-s-template-ipf-1021","Average spectra over a momentum interval defined by its center and full width.","tab-matrices"],
+[363,723,115,16,"button31","New-stepsize","Lower-left tabs","Matrices tab","ButtonProc_new_step","matrices-tab-button31-830","buttonproc-new-step-pierre-s-template-ipf-1316","Resample the matrix at a new vertical or horizontal step size.","tab-matrices"],
+[17,725,103,16,"button23","Rotate image","Lower-left tabs","Matrices tab","ButtonProc_rot2d_pi","matrices-tab-button23-800","buttonproc-rot2d-pi-pierre-s-template-ipf-1003","Rotate the image clockwise by a specified angle about a chosen pivot.","tab-matrices"],
+[139,727,74,16,"button20","NaN to 0","Lower-left tabs","Matrices tab","ButtonProc_nan0","matrices-tab-button20-791","buttonproc-nan0-pierre-s-template-ipf-1076","Replace NaN values in the matrix with zero.","tab-matrices"],
+[229,727,79,16,"button6","Cb range","Lower-left tabs","Matrices tab","ButtonProc_combine_range","matrices-tab-button6-759","buttonproc-combine-range-pierre-s-template-ipf-1009","Average spectra between two x coordinates and save the result as a named wave.","tab-matrices"],
+[349,747,68,16,"button16","E-comb","Lower-left tabs","Matrices tab","ButtonProc_new_eres_pi","matrices-tab-button16-777","buttonproc-new-eres-pi-pierre-s-template-ipf-1052","Average adjacent energy steps into wider bins, with the option to replace the original matrix.","tab-matrices"],
+[427,747,68,16,"button17","M-comb","Lower-left tabs","Matrices tab","ButtonProc_new_kres_pi","matrices-tab-button17-780","buttonproc-new-kres-pi-pierre-s-template-ipf-1058","Average adjacent momentum steps into wider bins, with the option to replace the original matrix.","tab-matrices"],
+[17,748,59,16,"button19","(mat)^n","Lower-left tabs","Matrices tab","ButtonProc_mat_n_pi","matrices-tab-button19-787","buttonproc-mat-n-pi-pierre-s-template-ipf-1070","Raise each matrix value to a chosen power and display the result.","tab-matrices"],
+[78,748,59,16,"button18","Ln(mat)","Lower-left tabs","Matrices tab","ButtonProc_ln_mat_pi","matrices-tab-button18-783","buttonproc-ln-mat-pi-pierre-s-template-ipf-1088","Take the natural logarithm of each matrix value and display the result.","tab-matrices"],
+[140,748,92,16,"button43","NaN0mat3d","Lower-left tabs","Matrices tab","ButtonProc_NaN0mat3d","matrices-tab-button43-858","buttonproc-nan0mat3d-pierre-s-template-ipf-789","In mat3d, set each spectrum to zero if its first value is NaN.","tab-matrices"],
+[234,748,102,16,"button89","CutNaNedges","Lower-left tabs","Matrices tab","ButtonProcCutNaNedges","matrices-tab-button89-1174","buttonproccutnanedges-pierre-s-template-ipf-2456","Trim rows and columns of NaNs from the outer edges of the matrix in place.","tab-matrices"],
+[17,772,103,16,"button41","Norm matrix","Lower-left tabs","Matrices tab","ButtonProc_normcut","matrices-tab-button41-975","buttonproc-normcut-pierre-s-template-ipf-1094","Divide each spectrum in the matrix by its mean over a specified index range.","tab-matrices"],
+[123,772,62,16,"button42","Fermi P","Lower-left tabs","Matrices tab","ButtonProc_get_fermi_profile","matrices-tab-button42-978","buttonproc-get-fermi-profile-pierre-s-template-ipf-885","Trace the Fermi edge across the matrix within the energy range marked by cursors A and B.","tab-matrices"],
+[189,772,62,16,"button91","Fix FP 1","Lower-left tabs","Matrices tab","Button_adjust_to_fp","matrices-tab-button91-1181","button-adjust-to-fp-pierre-s-template-ipf-609","Align one matrix to a chosen Fermi level using a measured Fermi profile.","tab-matrices"],
+[254,772,27,16,"button92","All","Lower-left tabs","Matrices tab","Button_adjust_all_to_fp","matrices-tab-button92-1184","button-adjust-all-to-fp-pierre-s-template-ipf-615","Apply the same Fermi profile correction to a range of numbered data matrices.","tab-matrices"],
+[391,793,79,16,"button72","ShiftNsym","Lower-left tabs","Matrices tab","ButtonProc_shiftNsym","matrices-tab-button72-1074","buttonproc-shiftnsym-pierre-s-template-ipf-1015","Shift the chosen Fermi level to zero and symmetrize each energy distribution curve.","tab-matrices"],
+[17,796,97,16,"button50","Divide by FD","Lower-left tabs","Matrices tab","ButtonProc_dividematrixbyfermi","matrices-tab-button50-990","buttonproc-dividematrixbyfermi-pierre-s-template-ipf-1334","Divide the matrix by a Fermi–Dirac distribution using convolution or an effective temperature.","tab-matrices"],
+[120,796,56,16,"button51","Keep +","Lower-left tabs","Matrices tab","ButtonProc_keep_positive","matrices-tab-button51-993","buttonproc-keep-positive-pierre-s-template-ipf-1310","Replace negative matrix values with NaN or zero.","tab-matrices"],
+[181,796,56,16,"button52","Keep -","Lower-left tabs","Matrices tab","ButtonProc_keep_negative","matrices-tab-button52-996","buttonproc-keep-negative-pierre-s-template-ipf-1304","Replace positive matrix values with NaN or zero.","tab-matrices"],
+[244,796,142,16,"button48","Symmetrize EDC mat","Lower-left tabs","Matrices tab","ButtonProc_sym_edc_matrix","matrices-tab-button48-984","buttonproc-sym-edc-matrix-pierre-s-template-ipf-1346","Symmetrize each energy distribution curve about zero energy and display the new matrix.","tab-matrices"],
+[469,682,27,16,"buttonhelptools2","?","Lower-left tabs","Traces tab","Button_help_tab_traces","traces-tab-buttonhelptools2-1021","button-help-tab-traces-pierre-s-template-ipf-10407","Open the Traces help window in Igor.","tab-traces"],
+[14,686,68,16,"but_sym_edc","Sym EDC","Lower-left tabs","Traces tab","ButtonProc_sym_one_edc","traces-tab-but-sym-edc-871","buttonproc-sym-one-edc-pierre-s-template-ipf-879","Symmetrize one energy distribution curve about a specified Fermi level.","tab-traces"],
+[86,686,79,16,"button34","Normwave","Lower-left tabs","Traces tab","ButtonProc_normwave","traces-tab-button34-839","buttonproc-normwave-pierre-s-template-ipf-1100","Divide a wave by its mean over the selected x range.","tab-traces"],
+[170,686,115,16,"button_copy_traces","Copy all traces","Lower-left tabs","Traces tab","ButtonProc_Copytraces","traces-tab-button-copy-traces-877","buttonproc-copytraces-pierre-s-template-ipf-741","Duplicate all traces from the front graph with a chosen name prefix and plot them in a new graph.","tab-traces"],
+[289,686,57,16,"button47","Rotate","Lower-left tabs","Traces tab","ButtonProc_rot_vector","traces-tab-button47-981","buttonproc-rot-vector-pierre-s-template-ipf-1298","Rotate the trace coordinates counterclockwise about a chosen pivot, updating the waves in place.","tab-traces"],
+[349,686,103,16,"button49","Divide by FD","Lower-left tabs","Traces tab","ButtonProc_dividewavebyfermi","traces-tab-button49-987","buttonproc-dividewavebyfermi-pierre-s-template-ipf-1340","Divide one wave by a Fermi–Dirac distribution using convolution or an effective temperature.","tab-traces"],
+[14,711,154,16,"button58","Background remover","Lower-left tabs","Traces tab","ButtonProc_openbkgndremover","traces-tab-button58-1005","buttonproc-openbkgndremover-pierre-s-template-ipf-579","Open the background remover to mark background points and subtract a baseline from a trace.","tab-traces"],
+[174,711,131,16,"button59","Equivalent waves","Lower-left tabs","Traces tab","ButtonProc_trans2equiv_waves","traces-tab-button59-1008","buttonproc-trans2equiv-waves-pierre-s-template-ipf-861","Resample a wave in place to match the x scale and point count of a reference wave.","tab-traces"],
+[15,736,108,16,"button94","E-Resolution","Lower-left tabs","Traces tab","ButtonProc_findEres","traces-tab-button94-1192","buttonproc-finderes-pierre-s-template-ipf-8928","Estimate the energy resolution by fitting a Fermi edge at the specified temperature.","tab-traces"],
+[211,697,139,20,"edccolorset","Trace color table","Lower-left tabs","Pres. 1 tab","PopMenuProc_1","pres-1-tab-edccolorset-919","popmenuproc-1-pierre-s-template-ipf-640","Choose an Igor color table for the traces. Apply it with the upper Color button.","tab-pres-1"],
+[356,698,48,16,"coloredcnow","Color","Lower-left tabs","Pres. 1 tab","ButtonProc_color_edc","pres-1-tab-coloredcnow-913","buttonproc-color-edc-pierre-s-template-ipf-747","Apply the selected Igor color table across the traces in the front graph.","tab-pres-1"],
+[114,699,80,16,"buttonintke","Int. vs KE","Lower-left tabs","Pres. 1 tab","ButtonProc_legend_int_vs_KE","pres-1-tab-buttonintke-931","buttonproc-legend-int-vs-ke-pierre-s-template-ipf-14806","Label the axes for intensity in arbitrary units versus kinetic energy in eV.","tab-pres-1"],
+[22,701,79,16,"buttonintbe","Int. vs BE","Lower-left tabs","Pres. 1 tab","ButtonProc_legend_int_vs_BE","pres-1-tab-buttonintbe-928","buttonproc-legend-int-vs-be-pierre-s-template-ipf-14797","Label the axes for intensity versus energy in eV relative to the Fermi level.","tab-pres-1"],
+[410,707,77,20,"inversecoloredc","Normal / inverse","Lower-left tabs","Pres. 1 tab","PopMenuProc_2","pres-1-tab-inversecoloredc-916","popmenuproc-2-pierre-s-template-ipf-631","Use the normal or reversed palette order the next time you color the traces.","tab-pres-1"],
+[211,719,139,20,"popuptest","Custom trace palette","Lower-left tabs","Pres. 1 tab","PopMenuProc_more2","pres-1-tab-popuptest-1563","popmenuproc-more2-smartdisplay-ipf-958","Choose a custom palette for the traces. Apply it with the lower Color button.","tab-pres-1"],
+[357,719,48,16,"C","Color","Lower-left tabs","Pres. 1 tab","ButtonProc_color_edc_more2","pres-1-tab-c-1566","buttonproc-color-edc-more2-smartdisplay-ipf-966","Apply the selected custom palette across the traces in the front graph.","tab-pres-1"],
+[22,721,79,16,"buttonbeangle","BE vs θ","Lower-left tabs","Pres. 1 tab","ButtonProc_legend_BE_vs_angle","pres-1-tab-buttonbeangle-934","buttonproc-legend-be-vs-angle-pierre-s-template-ipf-14815","Label the axes for energy relative to the Fermi level in eV versus angle in degrees.","tab-pres-1"],
+[114,721,80,16,"buttonKEangle","KE vs θ","Lower-left tabs","Pres. 1 tab","ButtonProc_legend_KE_vs_angle","pres-1-tab-buttonkeangle-937","buttonproc-legend-ke-vs-angle-pierre-s-template-ipf-14824","Label the axes for kinetic energy in eV versus angle in degrees.","tab-pres-1"],
+[214,740,231,17,"setvarsetciu1","Trace color table number","Lower-left tabs","Pres. 1 tab","SetVarProc_colormatmorevvline","pres-1-tab-setvarsetciu1-1627","setvarproc-colormatmorevvline-smartdisplay-ipf-1020","Enter a color table number to recolor the traces and show the palette name.","tab-pres-1"],
+[22,743,172,15,"buttonBEvsmom_pi","BE vs Momentum (π/a)","Lower-left tabs","Pres. 1 tab","ButtonProc_legendBEvsmompia","pres-1-tab-buttonbevsmom-pi-940","buttonproc-legendbevsmompia-pierre-s-template-ipf-14833","Label the axes for energy relative to the Fermi level in eV versus momentum in units of π/a.","tab-pres-1"],
+[23,762,172,15,"buttonBEvsmom_pi1","BE vs Momentum (Å⁻¹)","Lower-left tabs","Pres. 1 tab","ButtonProc_legendBEvsmomang","pres-1-tab-buttonbevsmom-pi1-945","buttonproc-legendbevsmomang-pierre-s-template-ipf-14842","Label the axes for energy relative to the Fermi level in eV versus momentum in inverse ångströms.","tab-pres-1"],
+[23,780,130,20,"popupthicks_inout","Tick direction","Lower-left tabs","Pres. 1 tab","PopMenuProc_6","pres-1-tab-popupthicks-inout-957","popmenuproc-6-pierre-s-template-ipf-1358","Point the graph’s tick marks inward or outward.","tab-pres-1"],
+[211,787,114,16,"buttonEFimage","EF line (image)","Lower-left tabs","Pres. 1 tab","ButtonProc_put_fermi_image","pres-1-tab-buttonefimage-910","buttonproc-put-fermi-image-pierre-s-template-ipf-807","Draw a horizontal line at the specified Fermi energy across the image.","tab-pres-1"],
+[326,787,103,16,"buttonefedc","EF line (EDC)","Lower-left tabs","Pres. 1 tab","ButtonProc_put_fermi_edc","pres-1-tab-buttonefedc-907","buttonproc-put-fermi-edc-pierre-s-template-ipf-801","Draw a vertical line of the chosen height at the specified Fermi energy on an EDC plot.","tab-pres-1"],
+[431,787,74,16,"button14","ConstOff","Lower-left tabs","Pres. 1 tab","ButtonProc_ConstOffset","pres-1-tab-button14-747","buttonproc-constoffset-pierre-s-template-ipf-1250","Apply a fixed vertical offset between successive traces or groups of traces.","tab-pres-1"],
+[23,803,105,20,"mirror_onoff","Mirror axes","Lower-left tabs","Pres. 1 tab","PopMenuProc_mirroronoff","pres-1-tab-mirror-onoff-954","popmenuproc-mirroronoff-pierre-s-template-ipf-1370","Show or hide mirrored axes on the opposite sides of the graph.","tab-pres-1"],
+[134,805,63,16,"button90","Auto axes","Lower-left tabs","Pres. 1 tab","Button_set_auto_axis","pres-1-tab-button90-1178","button-set-auto-axis-pierre-s-template-ipf-10010","Restore automatic scaling for the left and bottom axes.","tab-pres-1"],
+[195,684,69,17,"setvargrnum1","σ","Lower-left tabs","2 tab","SetVarProc_changeds","2-tab-setvargrnum1-1559","setvarproc-changeds-smartdisplay-ipf-663","Set the color range in standard deviations around the fitted center of the image histogram.","tab-2"],
+[269,684,230,17,"setvarsetciu","Color table number","Lower-left tabs","2 tab","SetVarProc_colormatmorevv","2-tab-setvarsetciu-1622","setvarproc-colormatmorevv-smartdisplay-ipf-1159","Enter a color table number to recolor the captured image and show the palette name.","tab-2"],
+[140,703,229,20,"popupmatcolor","Color table","Lower-left tabs","2 tab","PopMenuProc_colormat","2-tab-popupmatcolor-1118","popmenuproc-colormat-pierre-s-template-ipf-13001","Apply an Igor color table to the captured image.","tab-2"],
+[375,703,89,20,"popupinvmatcolor","Normal / inverse","Lower-left tabs","2 tab","PopMenuProc_colormatinv","2-tab-popupinvmatcolor-1121","popmenuproc-colormatinv-pierre-s-template-ipf-13025","Switch the captured image between normal and reversed color order.","tab-2"],
+[22,705,60,17,"button74","Capture","Lower-left tabs","2 tab","ButtonProc_Capturename","2-tab-button74-1080","buttonproc-capturename-pierre-s-template-ipf-783","Read the selected image’s color table and display limits from the front graph.","tab-2"],
+[83,705,50,17,"setvargrnum","# · Image index","Lower-left tabs","2 tab","","2-tab-setvargrnum-1084","","Choose which image Capture reads from the front graph. The first image is 0.","tab-2"],
+[140,725,242,20,"popuptest1","Palette","Lower-left tabs","2 tab","PopMenuProc_colormatmore2","2-tab-popuptest1-1569","popmenuproc-colormatmore2-smartdisplay-ipf-1132","Apply a custom palette to the captured image.","tab-2"],
+[23,726,60,16,"buttoncg","Cap#G*","Lower-left tabs","2 tab","ButtonProc_Capturename_child","2-tab-buttoncg-2119","buttonproc-capturename-child-smartdisplay-ipf-5562","Read the image and its color limits from a child graph.","tab-2"],
+[93,726,37,16,"button96","FFT","Lower-left tabs","2 tab","ButtonProc_colorFFT","2-tab-button96-1556","buttonproc-colorfft-smartdisplay-ipf-695","Apply the inverted VioletOrangeYellow color table and FFT display limits to the active image.","tab-2"],
+[386,727,75,16,"b98","Cycle Color","Lower-left tabs","2 tab","ButtonProc_cyclecolorwavec","2-tab-b98-2106","buttonproc-cyclecolorwavec-smartdisplay-ipf-5195","Repeat a chosen color table across the image’s value range for the specified number of cycles.","tab-2"],
+[458,749,20,14,"button_a_up","A","Lower-left tabs","2 tab","Button_image_auto_up","2-tab-button-a-up-1097","button-image-auto-up-pierre-s-template-ipf-12860","Set the upper color limit automatically.","tab-2"],
+[479,749,20,14,"button_0_up","0","Lower-left tabs","2 tab","Button_image_0_up","2-tab-button-0-up-1105","button-image-0-up-pierre-s-template-ipf-12945","Set the upper color limit to zero.","tab-2"],
+[22,751,431,24,"topimagetop","Upper limit","Lower-left tabs","2 tab","SliderProc_topmax","2-tab-topimagetop-1088","sliderproc-topmax-pierre-s-template-ipf-12808","Adjust the upper color limit while keeping the lower limit fixed.","tab-2"],
+[458,772,39,16,"button_a_both","Auto","Lower-left tabs","2 tab","Button_image_auto_both","2-tab-button-a-both-1113","button-image-auto-both-pierre-s-template-ipf-12888","Set both color limits automatically.","tab-2"],
+[458,795,20,14,"button_a_down","A","Lower-left tabs","2 tab","Button_image_auto_down","2-tab-button-a-down-1101","button-image-auto-down-pierre-s-template-ipf-12917","Set the lower color limit automatically.","tab-2"],
+[479,795,20,14,"button_0_down","0","Lower-left tabs","2 tab","Button_image_0_down","2-tab-button-0-down-1109","button-image-0-down-pierre-s-template-ipf-12973","Set the lower color limit to zero.","tab-2"],
+[22,797,431,17,"topimagebot","Lower limit","Lower-left tabs","2 tab","SliderProc_topmin","2-tab-topimagebot-1093","sliderproc-topmin-pierre-s-template-ipf-12834","Adjust the lower color limit while keeping the upper limit fixed.","tab-2"],
+[466,680,28,16,"buttonhelptools4","?","Lower-left tabs","Miscellaneous tab","Button_Help_tab_Misc","miscellaneous-tab-buttonhelptools4-1026","button-help-tab-misc-pierre-s-template-ipf-10087","Open the Miscellaneous help window in Igor.","tab-miscellaneous"],
+[390,699,79,16,"button37","Give area","Lower-left tabs","Miscellaneous tab","ButtonProc_give_area","miscellaneous-tab-button37-846","buttonproc-give-area-pierre-s-template-ipf-855","Estimate the area enclosed by x and y waves on a grid, closing the curve if needed.","tab-miscellaneous"],
+[233,703,28,16,"button38","V-","Lower-left tabs","Miscellaneous tab","ButtonProc_finddispersion_min","miscellaneous-tab-button38-849","buttonproc-finddispersion-min-pierre-s-template-ipf-813","Trace the positions of minima along vertical cuts in the region between cursors A and B.","tab-miscellaneous"],
+[266,703,27,16,"button39","H-","Lower-left tabs","Miscellaneous tab","ButtonProc_finddispersionHD_min","miscellaneous-tab-button39-852","buttonproc-finddispersionhd-min-pierre-s-template-ipf-819","Trace the positions of minima along horizontal cuts in the region between cursors A and B.","tab-miscellaneous"],
+[305,703,28,16,"button55","V+","Lower-left tabs","Miscellaneous tab","ButtonProc_finddispersion_plus","miscellaneous-tab-button55-999","buttonproc-finddispersion-plus-pierre-s-template-ipf-825","Trace the positions of maxima along vertical cuts in the region between cursors A and B.","tab-miscellaneous"],
+[337,703,28,16,"button56","H+","Lower-left tabs","Miscellaneous tab","ButtonProc_finddispersionHDplus","miscellaneous-tab-button56-1002","buttonproc-finddispersionhdplus-pierre-s-template-ipf-831","Trace the positions of maxima along horizontal cuts in the region between cursors A and B.","tab-miscellaneous"],
+[22,704,85,16,"button12","File 2 wave","Lower-left tabs","Miscellaneous tab","ButtonProc_file2wave","miscellaneous-tab-button12-768","buttonproc-file2wave-pierre-s-template-ipf-28583","Load a named .ibw file from the experiment’s home folder, replacing any wave of the same name.","tab-miscellaneous"],
+[114,704,93,16,"button13","Wave 2 file","Lower-left tabs","Miscellaneous tab","ButtonProc_wave2file","miscellaneous-tab-button13-771","buttonproc-wave2file-pierre-s-template-ipf-28571","Save the wave as an .ibw file in the experiment’s home folder, then remove it from memory.","tab-miscellaneous"],
+[391,723,79,16,"button95","AVG_tool","Lower-left tabs","Miscellaneous tab","ButtonProcAVG_tool","miscellaneous-tab-button95-1196","buttonprocavg-tool-pierre-s-template-ipf-13592","Open the averaging tool to measure values inside or outside a circular image region.","tab-miscellaneous"],
+[231,724,93,16,"button40","Bands table","Lower-left tabs","Miscellaneous tab","ButtonProc_showpntreader","miscellaneous-tab-button40-855","buttonproc-showpntreader-pierre-s-template-ipf-649","Open Point Reader to record band coordinates and edit the point table.","tab-miscellaneous"],
+[22,728,138,17,"button15","Wave2file (no kill)","Lower-left tabs","Miscellaneous tab","ButtonProc_wave2filenokill","miscellaneous-tab-button15-774","buttonproc-wave2filenokill-pierre-s-template-ipf-28577","Save the wave as an .ibw file in the experiment’s home folder and keep it in memory.","tab-miscellaneous"],
+[31,775,57,16,"but_rm_simpleedc","EDC","Lower-left tabs","Miscellaneous tab","ButtonProc_Rm_simplebgnd_edc","miscellaneous-tab-but-rm-simpleedc-865","buttonproc-rm-simplebgnd-edc-pierre-s-template-ipf-891","Subtract a flat or linear background from a single energy distribution curve.","tab-miscellaneous"],
+[100,775,57,16,"but_rm_mat","Matrix","Lower-left tabs","Miscellaneous tab","ButtonProc_Rm_simplebgnd_mat","miscellaneous-tab-but-rm-mat-868","buttonproc-rm-simplebgnd-mat-pierre-s-template-ipf-903","Subtract a flat or linear background from each spectrum in the matrix.","tab-miscellaneous"],
+[237,775,33,16,"button10","Flip","Lower-left tabs","Miscellaneous tab","ButtonProc_FlipRGBimage","miscellaneous-tab-button10-1034","buttonproc-fliprgbimage-pierre-s-template-ipf-687","Flip the RGB image vertically in place.","tab-miscellaneous"],
+[273,775,92,16,"button60","Image2RGB","Lower-left tabs","Miscellaneous tab","ButtonProc_RGBimagetoRGB","miscellaneous-tab-button60-1037","buttonproc-rgbimagetorgb-pierre-s-template-ipf-693","Split an RGB image into separate red, green and blue matrices.","tab-miscellaneous"],
+[373,775,62,16,"button61","RGB2Int","Lower-left tabs","Miscellaneous tab","ButtonProc_RGBimagetoIntensity","miscellaneous-tab-button61-1040","buttonproc-rgbimagetointensity-pierre-s-template-ipf-699","Estimate intensities from 0 to 1 by matching RGB pixels to an Igor color table.","tab-miscellaneous"],
+[238,798,197,16,"button73","Extract Image Data From Paper","Lower-left tabs","Miscellaneous tab","ButtonProc_RGBimagetoIntensity2","miscellaneous-tab-button73-1632","buttonproc-rgbimagetointensity2-pierre-s-template-ipf-7060","Estimate data values from a figure’s RGB pixels using a supplied color table and color bar limits.","tab-miscellaneous"]
 ];
   host.innerHTML = `
     <div class="pm-tools">
@@ -318,7 +395,8 @@
     <div class="pm-grid">
       <div class="pm-frame" tabindex="-1">
         <div class="pm-stage" role="group" aria-label="Main panel. Use arrow keys to move between controls.">
-          <img width="2208" height="1716" src="assets/rqscope_main.png" alt="rqScope main panel with its six work areas and the Matrix color scale tab selected" draggable="false">
+          <img width="2208" height="1716" src="assets/rqscope_main.png" alt="rqScope main panel with six work areas and five tabs at the lower left" draggable="false">
+          <div class="pm-tabs" role="tablist" aria-label="Lower-left tabs"></div>
         </div>
       </div>
       <div class="pm-inspector">
@@ -330,28 +408,71 @@
           <a class="pm-action"></a>
           <a class="pm-link">Open in panel guide →</a>
         </div>
-        <div class="pm-guide">Select a control on the image or search by name. Use + to zoom, then scroll to pan. The arrow keys move between controls.</div>
+        <div class="pm-guide">Search across all five tabs or select a control on the panel. Use + to zoom, scroll to pan and the arrow keys to move between controls.</div>
       </div>
     </div>`;
   const $ = s => host.querySelector(s);
   const q = $('#pm-find'), list = $('#pm-results'), frame = $('.pm-frame'), stage = $('.pm-stage');
   const [less,fit,more] = host.querySelectorAll('.pm-zoom button');
   const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_.\s\/()–-]+/g,'');
-  const entries = rows.map(([x,y,w,h,id,title,col,group,fn,panel,book,desc]) => {
+  // The default "2" page is part of the main screenshot. The other four
+  // screenshots cover only the tab area. All hit boxes use the same origin.
+  const tabs = new Map();
+  const sheet = [4,648,518,184];
+  const place = (el, [x,y,w,h], [ox,oy,width,height]=[0,0,1104,858]) => {
+    el.style.cssText = `left:${100*(x-ox)/width}%;top:${100*(y-oy)/height}%;width:${100*w/width}%;height:${100*h/height}%`;
+  };
+  const entries = rows.map(([x,y,w,h,id,title,col,group,fn,panel,book,desc,owner]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className='pm-key'; b.tabIndex=-1;
-    b.style.cssText = `left:${100*x/1104}%;top:${100*y/858}%;width:${100*w/1104}%;height:${100*h/858}%`;
-    b.title = title + ' · ' + group + ' · ' + id;
-    b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed','false');
-    stage.append(b);
-    const entry = {x:x+w/2,y:y+h/2,b,id,title,col,group,fn,panel,book,desc,
+    place(b, [x,y,w,h], owner ? sheet : undefined);
+    const isTab = group==='Tab selector';
+    b.title = isTab ? title + ' · ' + desc : title + ' · ' + group + ' · ' + id;
+    b.setAttribute('aria-label', isTab ? title : b.title);
+    const entry = {x:x+w/2,y:y+h/2,b,id,title,col,group,fn,panel,book,desc,isTab,owner,
       label:norm(title), key:norm([title,id,col,group,fn,desc].join(' '))};
+    if (isTab) {
+      const pane = document.createElement('div');
+      place(pane, sheet);
+      pane.id = 'pm-page-' + id;
+      pane.setAttribute('role','tabpanel');
+      pane.hidden = true;
+      b.id = 'pm-' + id;
+      b.setAttribute('role','tab');
+      b.setAttribute('aria-controls',pane.id);
+      pane.setAttribute('aria-labelledby',b.id);
+      if (id!=='tab-2') {
+        const img = document.createElement('img');
+        img.src = 'assets/'+id+'.png';
+        img.alt = ''; img.draggable = false;
+        pane.append(img);
+      }
+      $('.pm-tabs').append(b);
+      stage.append(pane);
+      tabs.set(id,{entry,pane});
+    } else {
+      b.setAttribute('aria-pressed','false');
+      (owner ? tabs.get(owner).pane : stage).append(b);
+    }
     b.addEventListener('click', () => select(entry,false));
     return entry;
   });
   const start = entries.find(e => e.id==='Map88');
-  const byHash = () => entries.find(e => e.id.toLowerCase()===location.hash.substring(1).toLowerCase());
-  let active, scale = 1, matches = [], pos = 0;
+  const byHash = () => {
+    const id=location.hash.substring(1).toLowerCase();
+    if(id==='tab_matrices') return tabs.get('tab-2').entry;
+    return entries.find(e => e.id.toLowerCase()===id);
+  };
+  let active, currentTab, scale = 1, matches = [], pos = 0;
+  function showTab(id) {
+    if (id===currentTab) return;
+    currentTab=id;
+    for (const [key,{entry,pane}] of tabs) {
+      pane.hidden=key!==id;
+      entry.b.setAttribute('aria-selected',String(key===id));
+      entry.b.tabIndex=key===id ? 0 : -1;
+    }
+  }
   const center = () => {
     if (!active) return;
     frame.scrollLeft = stage.offsetWidth*active.x/1104 - frame.clientWidth/2;
@@ -367,27 +488,51 @@
   }
   function select(e, move=true, update=true) {
     closeList();
-    if (active) { active.b.tabIndex=-1; active.b.setAttribute('aria-pressed','false'); }
-    active = e; e.b.tabIndex=0; e.b.setAttribute('aria-pressed','true');
+    if (active && !active.isTab) { active.b.tabIndex=-1; active.b.setAttribute('aria-pressed','false'); }
+    showTab(e.isTab ? e.id : e.owner || currentTab || 'tab-2');
+    active = e;
+    if (!e.isTab) { e.b.tabIndex=0; e.b.setAttribute('aria-pressed','true'); }
     $('.pm-path').textContent = e.col+'  /  '+e.group;
     $('.pm-title').textContent=e.title;
     $('.pm-desc').textContent=e.desc;
-    $('.pm-id').textContent='Control  ·  '+e.id;
-    $('.pm-action').textContent=e.fn+'()';
-    $('.pm-action').href='FUNCTION_BOOK.html#'+e.book;
+    $('.pm-id').textContent='Control  ·  '+(e.isTab?'tab_matrices':e.id);
+    const action=$('.pm-action');
+    action.hidden=!e.fn;
+    action.textContent=e.fn ? e.fn+'()' : '';
+    if(e.fn) action.href='FUNCTION_BOOK.html#'+e.book;
+    else action.removeAttribute('href');
     $('.pm-link').href='PANEL_GUIDE.html#'+e.panel;
     if (move) center();
+    if (e.isTab) {
+      // Reveal the controls when the tab strip is near the bottom of the frame.
+      const unit=stage.offsetHeight/858;
+      frame.scrollTop=Math.max(frame.scrollTop, Math.min(sheet[1]*unit,
+        (sheet[1]+sheet[3])*unit-frame.clientHeight));
+    }
     if (update) {
       try { history.replaceState(history.state,'','#'+e.id); } catch (_) {}
     }
   }
   stage.addEventListener('keydown',ev=>{
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const from=entries.find(e=>e.b===ev.target);
+    if (!from) return;
+    if (from.isTab && ['ArrowLeft','ArrowRight','Home','End'].includes(ev.key)) {
+      ev.preventDefault(); ev.stopPropagation();
+      const keys=Array.from(tabs.keys()), i=keys.indexOf(from.id);
+      const next=ev.key==='Home' ? 0 : ev.key==='End' ? keys.length-1 :
+        (i+keys.length+(ev.key==='ArrowRight'?1:-1))%keys.length;
+      const tab=tabs.get(keys[next]).entry;
+      select(tab); tab.b.focus({preventScroll:true});
+      return;
+    }
     const vector = {ArrowDown:[0,1], ArrowUp:[0,-1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[ev.key];
-    if (!vector || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (!vector) return;
     ev.preventDefault(); ev.stopPropagation();
     let score=Infinity, picked;
     for (const e of entries) {
-      const x=e.x-active.x, y=e.y-active.y;
+      if (e.owner && e.owner!==currentTab) continue;
+      const x=e.x-from.x, y=e.y-from.y;
       const forward=x*vector[0]+y*vector[1], drift=Math.abs(x*vector[1]-y*vector[0]);
       if(forward<5) continue;
       const distance=forward+drift*(vector[0]?4:1.1);
@@ -419,7 +564,7 @@
   }
   function showList() {
     const text=q.value.trim(), words=text.split(/\s+/).map(norm).filter(Boolean), term=norm(text);
-    const rank=e=>e.title.toLowerCase()===text.toLowerCase()?0:e.label===term?1:e.label.startsWith(term)?2:e.label.includes(term)?3:4;
+    const rank=e=>e.id.toLowerCase()===text.toLowerCase()?-1:e.title.toLowerCase()===text.toLowerCase()?0:e.label===term?1:e.label.startsWith(term)?2:e.label.includes(term)?3:4;
     matches=entries.filter(e=>words.every(w=>e.key.includes(w))).sort((a,b)=>rank(a)-rank(b));
     list.replaceChildren();
     matches.forEach((e,i)=>{
@@ -429,7 +574,7 @@
       opt.append(meta); opt.onclick=()=>choose(i);
       list.append(opt);
     });
-    if (!matches.length) list.textContent='No visible control matches. Try a shorter term.';
+    if (!matches.length) list.textContent='No matching control. Try a shorter term.';
     list.hidden=false; q.setAttribute('aria-expanded','true'); list.scrollTop=0;
     q.removeAttribute('aria-activedescendant'); highlight(0);
   }

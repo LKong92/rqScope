@@ -21,6 +21,11 @@
 #panel-map .pm-frame {max-height:72vh;overflow:auto;overscroll-behavior-x:contain;border:1px solid var(--pm-rule);border-radius:10px;background:#edf4f6;min-width:0}
 #panel-map .pm-stage {position:relative;width:100%;aspect-ratio:1104/858;isolation:isolate}
 #panel-map .pm-stage img {display:block;height:100%;width:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0}
+#panel-map [role=tabpanel][hidden], #panel-map .pm-action[hidden] {display:none}
+#panel-map [role=tabpanel] {position:absolute;pointer-events:none}
+#panel-map [role=tabpanel] button {pointer-events:auto}
+#panel-map .pm-tabs button {z-index:1}
+#panel-map .pm-tabs button[aria-selected=true] {outline:2px solid var(--pm-teal);outline-offset:1px}
 #panel-map button.pm-key {position:absolute;display:block;appearance:none;transform:none;border:none;background:transparent;color:transparent;border-radius:3px;padding:0;min-inline-size:0;min-block-size:0;box-shadow:none;margin:0;transition:none}
 #panel-map button.pm-key:hover {outline:2px solid var(--pm-teal);outline-offset:0;background:#51ceba2a;z-index:1}
 #panel-map button.pm-key[aria-pressed=true] {box-shadow:0 0 0 1px #fff,0 0 0 4px var(--pm-teal),0 0 0 6px #fff,0 0 12px 5px #092e4350;z-index:2;background:#45d4bf22}
